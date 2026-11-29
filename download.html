@@ -79,9 +79,9 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
     <h1>download guvercin</h1>
     <p class="lede">free and open source. no account, no tracking, no strings.</p>
     <div class="btn-row">
-      <a class="btn btn--primary btn--lg" href="https://github.com/guvercin-email/guvercin-desktop/releases" data-release-link data-os-button="long" target="_blank" rel="noopener">Download guvercin</a>
+      <a class="btn btn--primary btn--lg" href="https://github.com/guvercin-email/guvercin-desktop/releases/latest" data-release-link data-os-button="long" target="_blank" rel="noopener">Download guvercin</a>
     </div>
-    <p class="small">version 0.1.0 · released 29 July 2026 · about 28 MB · macOS 11 or later</p>
+    <p class="small">version 0.2.0 · latest release</p>
     <p class="small"><a href="#all-downloads">not your system? see all downloads ↓</a></p>
     <p class="small">not ready to install? <a href="https://try.guvercin.email" target="_blank" rel="noopener">try guvercin online →</a></p>
   </div>
@@ -90,8 +90,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
 <section class="section" id="all-downloads">
   <div class="wrap">
     <h2>all downloads</h2>
-    <p class="note">every build comes from the same public repository, and every link below points at
-      the GitHub releases page.</p>
+    <p class="note">Download installers for the latest release directly from GitHub.</p>
     <div class="grid grid--3" style="margin-top:32px">
 
       <div class="card" data-os-card="macos">
@@ -101,7 +100,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
         <p>a disk image you drag into Applications. one universal build — the same file runs
           on Apple Silicon and Intel, so there is nothing to choose.</p>
         <div class="btn-row" style="flex-direction:column;align-items:stretch;gap:12px">
-          <a class="btn btn--primary" href="https://github.com/guvercin-email/guvercin-desktop/releases" data-release-link target="_blank" rel="noopener">Download (.dmg)</a>
+          <a class="btn btn--primary" href="https://github.com/guvercin-email/guvercin-desktop/releases/download/v0.2.0/guvercin_0.2.0_universal.dmg" data-release-link target="_blank" rel="noopener">Download (.dmg)</a>
         </div>
         <p class="small" style="margin-top:16px">format: .dmg</p>
       </div>
@@ -113,7 +112,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
         <p>an NSIS installer that puts guvercin in your Start menu and registers it for mailto:
           links if you want it to.</p>
         <div class="btn-row" style="flex-direction:column;align-items:stretch;gap:12px">
-          <a class="btn btn--primary" href="https://github.com/guvercin-email/guvercin-desktop/releases" data-release-link target="_blank" rel="noopener">Installer (.exe)</a>
+          <a class="btn btn--primary" href="https://github.com/guvercin-email/guvercin-desktop/releases/download/v0.2.0/guvercin_0.2.0_x64-setup.exe" data-release-link target="_blank" rel="noopener">Installer (.exe)</a>
         </div>
         <p class="small" style="margin-top:16px">format: .exe · Windows may show a SmartScreen
           warning because the installer is not code-signed yet — choose More info → Run anyway.</p>
@@ -126,31 +125,23 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
         <p>native packages for the two common families. you will need WebKitGTK 4.1 and libsecret,
           which most desktops already ship.</p>
         <div class="btn-row" style="flex-direction:column;align-items:stretch;gap:12px">
-          <a class="btn btn--primary" href="https://github.com/guvercin-email/guvercin-desktop/releases" data-release-link target="_blank" rel="noopener">Debian / Ubuntu (.deb)</a>
-          <a class="btn btn--secondary" href="https://github.com/guvercin-email/guvercin-desktop/releases" data-release-link target="_blank" rel="noopener">Fedora / RHEL (.rpm)</a>
+          <a class="btn btn--primary" href="https://github.com/guvercin-email/guvercin-desktop/releases/download/v0.2.0/guvercin_0.2.0_amd64.deb" data-release-link target="_blank" rel="noopener">Debian / Ubuntu (.deb)</a>
+          <a class="btn btn--secondary" href="https://github.com/guvercin-email/guvercin-desktop/releases/download/v0.2.0/guvercin-0.2.0-1.x86_64.rpm" data-release-link target="_blank" rel="noopener">Fedora / RHEL (.rpm)</a>
+          <a class="btn btn--secondary" href="https://github.com/guvercin-email/guvercin-desktop/releases/download/v0.2.0/guvercin_0.2.0_amd64.AppImage" target="_blank" rel="noopener">AppImage</a>
         </div>
-        <p class="small" style="margin-top:16px">formats: .deb and .rpm</p>
+        <p class="small" style="margin-top:16px">formats: .deb, .rpm and AppImage</p>
       </div>
 
     </div>
   </div>
 </section>
 
-<section class="section section--alt" id="beta">
+<section class="section section--alt" id="whats-new">
   <div class="wrap">
-    <div class="callout">
-      <p><span class="pill pill--blue">beta</span></p>
-      <h2 style="font-size:28px">beta channel</h2>
-      <p>beta builds get new features first and may be unstable. they can also change how data is
-        stored, so keep a backup of anything you care about. if something breaks, please tell us on
-        GitHub — that is what beta is for.</p>
-      <div class="btn-row">
-        <a class="btn btn--secondary btn--sm" href="https://github.com/guvercin-email/guvercin-desktop/releases" data-release-link target="_blank" rel="noopener">beta for macOS</a>
-        <a class="btn btn--secondary btn--sm" href="https://github.com/guvercin-email/guvercin-desktop/releases" data-release-link target="_blank" rel="noopener">beta for Windows</a>
-        <a class="btn btn--secondary btn--sm" href="https://github.com/guvercin-email/guvercin-desktop/releases" data-release-link target="_blank" rel="noopener">beta for Linux</a>
-      </div>
-      <p style="margin-top:16px"><a href="https://github.com/guvercin-email/guvercin-desktop/releases" target="_blank" rel="noopener">see every pre-release on GitHub →</a></p>
-    </div>
+    <h2>What’s new in 0.2.0</h2>
+    <p>Scheduled sending, a unified inbox, improved mail search and sync, and expanded calendar, contacts and task tools.</p>
+    <p>Quit Guvercin and install the new package over 0.1.0. Replace the file if you use AppImage. Updates are installed manually.</p>
+    <p><a href="https://github.com/guvercin-email/guvercin-desktop/releases/latest">Release notes</a></p>
   </div>
 </section>
 
@@ -182,8 +173,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
         <ol class="steps">
           <li>open the .dmg</li>
           <li>drag guvercin into Applications</li>
-          <li>the first time, right-click the app and choose Open, then confirm — the build is not
-            notarized yet, so a normal double-click will be blocked.</li>
+          <li>If macOS blocks the first launch of the official download, follow <a href="https://support.apple.com/en-us/102445">Apple’s instructions</a> for System Settings → Privacy &amp; Security → Open Anyway.</li>
         </ol>
       </div>
       <div class="card">
@@ -197,10 +187,8 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
       <div class="card">
         <h3>Linux</h3>
         <ol class="steps">
-          <li>install with <code>sudo dpkg -i guvercin_0.1.0_amd64.deb</code> or
-            <code>sudo rpm -i guvercin-0.1.0.x86_64.rpm</code></li>
-          <li>if dependencies are missing, run <code>sudo apt -f install</code></li>
-          <li>launch guvercin from your application menu.</li>
+          <li>Install the package with <code>sudo apt install ./guvercin_0.2.0_amd64.deb</code> or <code>sudo dnf install ./guvercin-0.2.0-1.x86_64.rpm</code>. For AppImage, make the file executable and open it.</li>
+          <li>Make sure Secret Service is running and your system keyring is unlocked.</li>
         </ol>
       </div>
     </div>
@@ -255,7 +243,7 @@ npm run app:build</code></pre>
       <a class="btn btn--secondary btn--lg" href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">view on GitHub</a>
     </div>
     <p class="small"><a href="https://try.guvercin.email" target="_blank" rel="noopener">or try it in your browser first →</a></p>
-    <p class="small">macOS · Windows · Linux — version 0.1.0</p>
+    <p class="small">macOS · Windows · Linux — version 0.2.0</p>
   </div>
 </section>
 <footer class="site-footer">
@@ -267,7 +255,7 @@ npm run app:build</code></pre>
           <li><a href="features.html">Features</a></li>
           <li><a href="download.html">Download</a></li>
           <li><a href="https://try.guvercin.email" target="_blank" rel="noopener">Try online</a></li>
-          <li><a href="download.html#beta">Beta channel</a></li>
+          <li><a href="download.html#whats-new">What’s new</a></li>
           <li><a href="https://github.com/guvercin-email/guvercin-desktop/releases" target="_blank" rel="noopener">Changelog</a></li>
         </ul>
       </div>

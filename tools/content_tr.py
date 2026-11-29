@@ -27,10 +27,10 @@ S = {
     "cta_primary": "guvercin'i indir",
     "cta_secondary": "GitHub'da incele",
     "cta_try": "ya da önce tarayıcında dene →",
-    "cta_small": "macOS · Windows · Linux — sürüm 0.1.0",
+    "cta_small": f"macOS · Windows · Linux — sürüm {VERSION}",
     "f_product": "Ürün", "f_project": "Proje", "f_support": "Destek",
     "f_legal": "Yasal",
-    "f_features": "Özellikler", "f_download": "İndir", "f_beta": "Beta kanalı",
+    "f_features": "Özellikler", "f_download": "İndir", "f_beta": "Yenilikler",
     "f_changelog": "Değişiklik günlüğü", "f_try": "Çevrimiçi dene",
     "f_github": "GitHub", "f_contribute": "Katkıda bulun", "f_roadmap": "Yol haritası",
     "f_license": "Lisans", "f_faq": "SSS", "f_contact": "İletişim",
@@ -51,9 +51,9 @@ INDEX = f"""<main id="main">
 
 <section class="hero">
   <div class="wrap center">
-    <p class="overline"><span class="pill pill--yellow pill--dot">v0.1.0 · ücretsiz ve açık kaynak</span></p>
+    <p class="overline"><span class="pill pill--yellow pill--dot">v{VERSION} · ücretsiz, kaynak kodu erişilebilir</span></p>
     <h1>gelen kutun, kendi masaüstünde</h1>
-    <p class="lede">macOS, Windows ve Linux için ücretsiz ve açık kaynak bir e-posta uygulaması —
+    <p class="lede">macOS, Windows ve Linux için ücretsiz, kaynak kodu erişilebilir bir e-posta uygulaması —
       takvim, kişiler ve görevler de içinde. postan bizim değil, senin makinende durur.</p>
     <div class="btn-row">
       <a class="btn btn--primary btn--lg" href="download.html" data-os-button="long">Ücretsiz indir</a>
@@ -160,7 +160,7 @@ INDEX = f"""<main id="main">
       <details>
         <summary>guvercin gerçekten ücretsiz mi?</summary>
         <div class="answer">
-          <p>evet. ücretsiz ve açık kaynak; abonelik yok, ücretli sürüm yok, yükseltilecek bir şey
+          <p>evet. ücretsiz, kaynak kodu erişilebilir; abonelik yok, ücretli sürüm yok, yükseltilecek bir şey
             yok. yapamayacağın tek şey onu satmak.</p>
         </div>
       </details>
@@ -192,11 +192,11 @@ DOWNLOAD = f"""<main id="main">
 <section class="section section--cream">
   <div class="wrap center">
     <h1>guvercin'i indir</h1>
-    <p class="lede">ücretsiz ve açık kaynak. hesap yok, takip yok, şart yok.</p>
+    <p class="lede">ücretsiz, kaynak kodu erişilebilir. hesap yok, takip yok, şart yok.</p>
     <div class="btn-row">
-      <a class="btn btn--primary btn--lg" href="{RELEASES}" data-release-link data-os-button="long" target="_blank" rel="noopener">guvercin'i indir</a>
+      <a class="btn btn--primary btn--lg" href="{LATEST_RELEASE}" data-release-link data-os-button="long" target="_blank" rel="noopener">guvercin'i indir</a>
     </div>
-    <p class="small">sürüm {VERSION} · yayın tarihi {RELEASE_DATE[LANG]} · yaklaşık {DMG_MB} MB · macOS 11 veya üzeri</p>
+    <p class="small">sürüm {VERSION} · son sürüm</p>
     <p class="small"><a href="#all-downloads">sistemin bu değil mi? bütün indirmeler ↓</a></p>
     <p class="small">kurmaya hazır değil misin? <a href="{TRY}" target="_blank" rel="noopener">guvercin'i çevrimiçi dene →</a></p>
   </div>
@@ -216,7 +216,7 @@ DOWNLOAD = f"""<main id="main">
         <p>Applications klasörüne sürüklediğin bir disk kalıbı. tek bir universal paket —
           aynı dosya hem Apple Silicon hem Intel'de çalışıyor, seçim yapman gerekmiyor.</p>
         <div class="btn-row" style="flex-direction:column;align-items:stretch;gap:12px">
-          <a class="btn btn--primary" href="{RELEASES}" data-release-link target="_blank" rel="noopener">İndir (.dmg)</a>
+          <a class="btn btn--primary" href="{ASSET_BASE}/{DMG}" data-release-link target="_blank" rel="noopener">İndir (.dmg)</a>
         </div>
         <p class="small" style="margin-top:16px">biçim: .dmg</p>
       </div>
@@ -228,7 +228,7 @@ DOWNLOAD = f"""<main id="main">
         <p>guvercin'i Başlat menüne koyan ve istersen mailto: bağlantıları için kaydeden bir NSIS
           yükleyicisi.</p>
         <div class="btn-row" style="flex-direction:column;align-items:stretch;gap:12px">
-          <a class="btn btn--primary" href="{RELEASES}" data-release-link target="_blank" rel="noopener">Yükleyici (.exe)</a>
+          <a class="btn btn--primary" href="{ASSET_BASE}/{EXE}" data-release-link target="_blank" rel="noopener">Yükleyici (.exe)</a>
         </div>
         <p class="small" style="margin-top:16px">biçim: .exe · yükleyici henüz kod imzalı olmadığı
           için Windows bir SmartScreen uyarısı gösterebilir — Ek bilgi → Yine de çalıştır'ı seç.</p>
@@ -241,31 +241,23 @@ DOWNLOAD = f"""<main id="main">
         <p>iki yaygın dağıtım ailesi için yerel paketler. WebKitGTK 4.1 ve libsecret gerekiyor,
           ki çoğu masaüstünde zaten var.</p>
         <div class="btn-row" style="flex-direction:column;align-items:stretch;gap:12px">
-          <a class="btn btn--primary" href="{RELEASES}" data-release-link target="_blank" rel="noopener">Debian / Ubuntu (.deb)</a>
-          <a class="btn btn--secondary" href="{RELEASES}" data-release-link target="_blank" rel="noopener">Fedora / RHEL (.rpm)</a>
+          <a class="btn btn--primary" href="{ASSET_BASE}/{DEB}" data-release-link target="_blank" rel="noopener">Debian / Ubuntu (.deb)</a>
+          <a class="btn btn--secondary" href="{ASSET_BASE}/{RPM}" data-release-link target="_blank" rel="noopener">Fedora / RHEL (.rpm)</a>
+          <a class="btn btn--secondary" href="{ASSET_BASE}/{APPIMAGE}" target="_blank" rel="noopener">AppImage</a>
         </div>
-        <p class="small" style="margin-top:16px">biçimler: .deb ve .rpm</p>
+        <p class="small" style="margin-top:16px">biçimler: .deb, .rpm ve AppImage</p>
       </div>
 
     </div>
   </div>
 </section>
 
-<section class="section section--alt" id="beta">
+<section class="section section--alt" id="whats-new">
   <div class="wrap">
-    <div class="callout">
-      <p><span class="pill pill--blue">beta</span></p>
-      <h2 style="font-size:28px">beta kanalı</h2>
-      <p>beta paketleri yeni özellikleri önce alır ve kararsız olabilir. verinin nasıl saklandığını
-        da değiştirebilirler, o yüzden önemsediğin şeylerin yedeğini al. bir şey bozulursa lütfen
-        GitHub'da bize söyle — beta zaten bunun için var.</p>
-      <div class="btn-row">
-        <a class="btn btn--secondary btn--sm" href="{PRERELEASES}" data-release-link target="_blank" rel="noopener">macOS için beta</a>
-        <a class="btn btn--secondary btn--sm" href="{PRERELEASES}" data-release-link target="_blank" rel="noopener">Windows için beta</a>
-        <a class="btn btn--secondary btn--sm" href="{PRERELEASES}" data-release-link target="_blank" rel="noopener">Linux için beta</a>
-      </div>
-      <p style="margin-top:16px"><a href="{PRERELEASES}" target="_blank" rel="noopener">GitHub'daki bütün ön sürümler →</a></p>
-    </div>
+    <h2>0.2.0’da neler yeni?</h2>
+    <p>Zamanlı gönderim, birleşik gelen kutusu, iyileştirilmiş arama ve eşitleme, genişletilmiş takvim, kişi ve görev araçları.</p>
+    <p>Güvercin’den çık ve 0.2.0 paketini 0.1.0’ın üzerine kur. AppImage kullanıyorsan dosyayı değiştir. Güncellemeler elle kurulur.</p>
+    <p><a href="{LATEST_RELEASE}">Yayın notları</a></p>
   </div>
 </section>
 
@@ -297,8 +289,7 @@ DOWNLOAD = f"""<main id="main">
         <ol class="steps">
           <li>.dmg dosyasını aç</li>
           <li>guvercin'i Applications klasörüne sürükle</li>
-          <li>ilk açılışta uygulamaya sağ tıklayıp Aç'ı seç ve onayla — paket henüz noter onaylı
-            olmadığı için normal çift tıklama engellenir.</li>
+          <li>macOS resmî paketin ilk açılışını engellerse <a href="https://support.apple.com/tr-tr/102445">Apple’ın kılavuzundaki</a> Sistem Ayarları → Gizlilik ve Güvenlik → Yine de Aç adımlarını izle.</li>
         </ol>
       </div>
       <div class="card">
@@ -312,10 +303,8 @@ DOWNLOAD = f"""<main id="main">
       <div class="card">
         <h3>Linux</h3>
         <ol class="steps">
-          <li><code>sudo dpkg -i guvercin_0.1.0_amd64.deb</code> ya da
-            <code>sudo rpm -i guvercin-0.1.0.x86_64.rpm</code> ile kur</li>
-          <li>bağımlılıklar eksikse <code>sudo apt -f install</code> çalıştır</li>
-          <li>guvercin'i uygulama menünden aç.</li>
+          <li>Paketi <code>sudo apt install ./{DEB}</code> veya <code>sudo dnf install ./{RPM}</code> komutuyla kur. AppImage kullanıyorsan dosyayı çalıştırılabilir yap ve aç.</li>
+          <li>Secret Service’in çalıştığından ve sistem anahtarlığının açık olduğundan emin ol.</li>
         </ol>
       </div>
     </div>
@@ -460,9 +449,7 @@ FEATURES_BODY = "".join([
     feature("privacy", "hiçbir şey görmeyelim diye tasarlandı",
             shot("privacy", "saklanan verinin SQLCipher ve XChaCha20 üzerinden AES-256 ile şifrelendiğini gösteren, açık konumdaki şifreleme ayarı"),
             ["her veritabanı SQLCipher ile şifrelidir, önbelleğe alınan dosyalar da "
-             "XChaCha20-Poly1305 ile mühürlenir; bu kapatılamaz. onları açan anahtar, kullanıcı "
-             "profilindeki bir dosyadır ve senin adına çalışan her şey onu okuyabilir — bu yüzden "
-             "tam disk şifrelemesini açık tut; ayrıntısı SECURITY.md'de.",
+             "XChaCha20-Poly1305 ile mühürlenir; bu kapatılamaz. anahtar işletim sisteminin anahtarlığında saklanır. Ayrıntılar SECURITY.md'de.",
              "uzak görseller sen istemeden yüklenmez; yani bir iletiyi açmak gönderene hiçbir şey "
              "söylemez. uygulamanın hiçbir yerinde telemetri, çökme raporu ya da reklam yoktur. "
              "kaldırırken guvercin yerel verini silmeyi önerir — ya da yeniden kurulum için "
@@ -550,7 +537,7 @@ OPEN_SOURCE = f"""<main id="main">
         <span class="pill">yıldız: GitHub'da</span>
         <span class="pill">çatal: GitHub'da</span>
         <span class="pill">konu: GitHub'da</span>
-        <span class="pill">v0.1.0</span>
+        <span class="pill">v{VERSION}</span>
       </p>
       <div class="btn-row" style="margin-top:8px">
         <a class="btn btn--primary" href="{REPO}" target="_blank" rel="noopener">depoyu aç</a>
@@ -651,7 +638,7 @@ OPEN_SOURCE = f"""<main id="main">
 FAQ_GROUPS = [
     ("temeller", [
         ("guvercin gerçekten ücretsiz mi?",
-         ["evet. ücretsiz ve açık kaynak; abonelik yok, ücretli sürüm yok, yükseltilecek bir şey "
+         ["evet. ücretsiz, kaynak kodu erişilebilir; abonelik yok, ücretli sürüm yok, yükseltilecek bir şey "
           "yok. yeniden satamazsın, ama istediğin kadar kullanabilirsin."]),
         ("hangi e-posta sağlayıcıları çalışıyor?",
          ["IMAP ve SMTP konuşan her sağlayıcı — Gmail, Outlook ve Hotmail, Yandex, iCloud, Fastmail, "
@@ -661,7 +648,7 @@ FAQ_GROUPS = [
         ("“guvercin” ne demek?",
          ["Türkçede posta taşıyan kuşun adı. marka da bundan geliyor."]),
         ("ne kadar bitmiş durumda?",
-         ["sürüm 0.1.0 erken bir sürüm. yapan insanlar her gün kullanıyor, ama pürüzler bekle ve "
+         [f"sürüm {VERSION} erken bir sürüm. yapan insanlar her gün kullanıyor, ama pürüzler bekle ve "
           "lütfen bildir."]),
     ]),
     ("gizlilik ve güvenlik", [
@@ -669,14 +656,10 @@ FAQ_GROUPS = [
          ["kendi bilgisayarındaki yerel bir veritabanında. hiçbir şey sunucularımıza ulaşmaz, çünkü "
           "sunucu diye bir şey yok."]),
         ("analitik topluyor musunuz?",
-         ["telemetri yok, kullanım istatistiği yok, çökme raporu yok, reklam yok, hiçbir türden takip "
-          "kodu yok — ne uygulamada ne bu sitede."]),
+         ["Masaüstü uygulaması kullanım veya çökme verisi toplamaz. Bu site, sayfa görüntülemelerini ve tahmini tekil ziyaretçi sayısını ölçmek için Google Analytics 4 kullanır."]),
         ("parolam güvende mi?",
          ["kimlik bilgileri ve OAuth jetonları SQLCipher ile şifreli yerel veritabanında tutulur, "
-          "hiçbir zaman düz metin olarak değil. Google girişinde uygulama parolanı hiç görmez. şunu "
-          "bil: o veritabanının anahtarı işletim sistemi anahtarlığında değil, kullanıcı profilindeki "
-          "bir dosyadadır; yani kaybolan bir diske karşı korur, senin adına çalışan bir şeye karşı "
-          "değil."]),
+          "hiçbir zaman düz metin olarak değil. Google girişinde uygulama parolanı hiç görmez. Veritabanı anahtarı işletim sisteminin anahtarlığında saklanır."]),
         ("gönderenler e-postalarını açtığımı anlayabilir mi?",
          ["hayır — uzak görseller sen \"görselleri yükle\" diyene kadar tutulur, dolayısıyla bir "
           "iletiyi açmak gönderene hiçbir şey göndermez. takip pikselini etkisiz kılan da budur."]),
@@ -689,16 +672,14 @@ FAQ_GROUPS = [
          ["evet. eşitlenmiş posta, ekler ve arama bağlantı olmadan çalışır; yaptığın her şey yeniden "
           "bağlandığında tekrar oynatılır."]),
         ("macOS geliştirici doğrulanamadığı için uygulamayı açamıyorum diyor.",
-         ["uygulamaya sağ tıklayıp Aç'ı seç ve bir kez onayla. paketler henüz noter onaylı değil; "
-          "imzalama yol haritasında."]),
+         ["Resmî paketi açmayı denedikten sonra Sistem Ayarları → Gizlilik ve Güvenlik → Yine de Aç yolunu izle."]),
         ("Windows bir SmartScreen uyarısı gösteriyor.",
          ["Ek bilgi, sonra Yine de çalıştır'ı seç. sebebi aynı: yükleyici henüz kod imzalı değil."]),
         ("Linux'ta kullanabilir miyim?",
          ["evet, .deb ya da .rpm paketiyle. WebKitGTK ve libsecret gerekiyor, ki çoğu masaüstünde "
           "zaten var."]),
-        ("kararlı ile beta arasındaki fark ne?",
-         ["beta özellikleri önce alır, bozulabilir ya da verinin nasıl saklandığını değiştirebilir; "
-          "gerçekten güvendiğin posta için kararlı sürümü öneriyoruz."]),
+        ("0.1.0’dan nasıl yükseltirim?",
+         ["Güvercin’den çık ve yeni paketi mevcut kurulumun üzerine kur. AppImage kullanıyorsan dosyayı değiştir. Güncellemeler elle kurulur."]),
         ("guvercin'i işte ya da şirketimde kullanabilir miyim?",
          ["evet, kurum içi kullanım için. yapamayacağın tek şey onu satmak ya da üzerine ücretli bir "
           "hizmet kurmak."]),
@@ -837,7 +818,7 @@ PRIVACY = """<main id="main">
     <h1>Gizlilik Politikası</h1>
     <p class="note">sade özet: guvercin'in sunucusu yok, dolayısıyla toplayabileceğimiz bir şey de
       yok. bu sayfa bunu ayrıntılı anlatıyor.</p>
-    <p class="small">son güncelleme 26 Temmuz 2026</p>
+    <p class="small">son güncelleme 29 Kasım 2026</p>
 
     <div class="toc" style="margin:32px 0">
       <h2 style="font-size:16px;margin-bottom:12px">bu sayfada</h2>
@@ -860,8 +841,7 @@ PRIVACY = """<main id="main">
     <p>guvercin tamamen kendi bilgisayarınızda çalışır. İletileriniz, taslaklarınız, ekleriniz,
       takvim etkinlikleriniz, kişileriniz ve görevleriniz cihazınızdaki yerel bir veritabanında
       saklanır. Hesap kimlik bilgileriniz ve OAuth jetonlarınız da hiçbir zaman düz metin olarak
-      değil, bu şifreli veritabanının içinde tutulur; onu açan anahtar kullanıcı profilinizdeki bir
-      dosyadır. Hiçbir sunucu, hesap ya da bulut depolama işletmiyoruz —
+      değil, bu şifreli veritabanının içinde tutulur; veritabanı anahtarı işletim sisteminin anahtarlığında saklanır. Hiçbir sunucu, hesap ya da bulut depolama işletmiyoruz —
       verileriniz bize hiçbir zaman yüklenmez, çünkü gidebileceği bir yer yok.</p>
 
     <h2 id="third-parties" style="font-size:24px">Üçüncü taraflar</h2>
@@ -967,9 +947,8 @@ NOTFOUND = """<main id="main">
 
 PAGES = [
     ("index.html",
-     "guvercin — macOS, Windows ve Linux için ücretsiz açık kaynak e-posta uygulaması",
-     "guvercin, macOS, Windows ve Linux için ücretsiz ve açık kaynak bir masaüstü e-posta "
-     "uygulaması. takvim, kişiler, görevler dahil. postan kendi makinende kalır.",
+     "guvercin — macOS, Windows ve Linux için ücretsiz e-posta uygulaması",
+     "macOS, Windows ve Linux için kaynak kodu erişilebilir e-posta uygulaması. Posta, takvim, kişiler ve görevler kendi bilgisayarında kalır.",
      "index.html", INDEX, JSONLD, True),
     ("download.html",
      "guvercin'i indir — macOS, Windows ve Linux",

@@ -27,10 +27,10 @@ S = {
     "cta_primary": "Download guvercin",
     "cta_secondary": "view on GitHub",
     "cta_try": "or try it in your browser first \u2192",
-    "cta_small": "macOS \u00b7 Windows \u00b7 Linux \u2014 version 0.1.0",
+    "cta_small": f"macOS \u00b7 Windows \u00b7 Linux \u2014 version {VERSION}",
     "f_product": "Product", "f_project": "Project", "f_support": "Support",
     "f_legal": "Legal",
-    "f_features": "Features", "f_download": "Download", "f_beta": "Beta channel",
+    "f_features": "Features", "f_download": "Download", "f_beta": "What’s new",
     "f_changelog": "Changelog", "f_try": "Try online",
     "f_github": "GitHub", "f_contribute": "Contribute", "f_roadmap": "Roadmap",
     "f_license": "License", "f_faq": "FAQ", "f_contact": "Contact",
@@ -51,8 +51,8 @@ JSONLD = """<script type="application/ld+json">
   "name": "guvercin",
   "applicationCategory": "EmailApplication",
   "operatingSystem": "macOS, Windows, Linux",
-  "softwareVersion": "0.1.0",
-  "description": "a free and open source desktop email client with a calendar, contacts and tasks, storing everything in a local database on your own computer",
+  "softwareVersion": "__VERSION__",
+  "description": "a free, source-available desktop email client with a calendar, contacts and tasks, storing everything in a local database on your own computer",
   "url": "https://guvercin.email/",
   "downloadUrl": "https://github.com/guvercin-email/guvercin-desktop/releases",
   "license": "https://github.com/guvercin-email/guvercin-desktop/blob/main/LICENSE",
@@ -60,15 +60,15 @@ JSONLD = """<script type="application/ld+json">
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
 }
 </script>
-"""
+""".replace("__VERSION__", VERSION)
 
 INDEX = f"""<main id="main">
 
 <section class="hero">
   <div class="wrap center">
-    <p class="overline"><span class="pill pill--yellow pill--dot">v0.1.0 · free &amp; open source</span></p>
+    <p class="overline"><span class="pill pill--yellow pill--dot">v{VERSION} · free &amp; source-available</span></p>
     <h1>your inbox, on your desktop</h1>
-    <p class="lede">a free, open source email client for macOS, Windows and Linux — with a calendar,
+    <p class="lede">a free, source-available email client for macOS, Windows and Linux — with a calendar,
       contacts and tasks built in. your mail lives on your machine, not on ours.</p>
     <div class="btn-row">
       <a class="btn btn--primary btn--lg" href="download.html" data-os-button="long">Download free</a>
@@ -209,9 +209,9 @@ DOWNLOAD = f"""<main id="main">
     <h1>download guvercin</h1>
     <p class="lede">free and open source. no account, no tracking, no strings.</p>
     <div class="btn-row">
-      <a class="btn btn--primary btn--lg" href="{RELEASES}" data-release-link data-os-button="long" target="_blank" rel="noopener">Download guvercin</a>
+      <a class="btn btn--primary btn--lg" href="{LATEST_RELEASE}" data-release-link data-os-button="long" target="_blank" rel="noopener">Download guvercin</a>
     </div>
-    <p class="small">version {VERSION} · released {RELEASE_DATE[LANG]} · about {DMG_MB} MB · macOS 11 or later</p>
+    <p class="small">version {VERSION} · latest release</p>
     <p class="small"><a href="#all-downloads">not your system? see all downloads ↓</a></p>
     <p class="small">not ready to install? <a href="{TRY}" target="_blank" rel="noopener">try guvercin online →</a></p>
   </div>
@@ -220,8 +220,7 @@ DOWNLOAD = f"""<main id="main">
 <section class="section" id="all-downloads">
   <div class="wrap">
     <h2>all downloads</h2>
-    <p class="note">every build comes from the same public repository, and every link below points at
-      the GitHub releases page.</p>
+    <p class="note">Download installers for the latest release directly from GitHub.</p>
     <div class="grid grid--3" style="margin-top:32px">
 
       <div class="card" data-os-card="macos">
@@ -231,7 +230,7 @@ DOWNLOAD = f"""<main id="main">
         <p>a disk image you drag into Applications. one universal build — the same file runs
           on Apple Silicon and Intel, so there is nothing to choose.</p>
         <div class="btn-row" style="flex-direction:column;align-items:stretch;gap:12px">
-          <a class="btn btn--primary" href="{RELEASES}" data-release-link target="_blank" rel="noopener">Download (.dmg)</a>
+          <a class="btn btn--primary" href="{ASSET_BASE}/{DMG}" data-release-link target="_blank" rel="noopener">Download (.dmg)</a>
         </div>
         <p class="small" style="margin-top:16px">format: .dmg</p>
       </div>
@@ -243,7 +242,7 @@ DOWNLOAD = f"""<main id="main">
         <p>an NSIS installer that puts guvercin in your Start menu and registers it for mailto:
           links if you want it to.</p>
         <div class="btn-row" style="flex-direction:column;align-items:stretch;gap:12px">
-          <a class="btn btn--primary" href="{RELEASES}" data-release-link target="_blank" rel="noopener">Installer (.exe)</a>
+          <a class="btn btn--primary" href="{ASSET_BASE}/{EXE}" data-release-link target="_blank" rel="noopener">Installer (.exe)</a>
         </div>
         <p class="small" style="margin-top:16px">format: .exe · Windows may show a SmartScreen
           warning because the installer is not code-signed yet — choose More info → Run anyway.</p>
@@ -256,31 +255,23 @@ DOWNLOAD = f"""<main id="main">
         <p>native packages for the two common families. you will need WebKitGTK 4.1 and libsecret,
           which most desktops already ship.</p>
         <div class="btn-row" style="flex-direction:column;align-items:stretch;gap:12px">
-          <a class="btn btn--primary" href="{RELEASES}" data-release-link target="_blank" rel="noopener">Debian / Ubuntu (.deb)</a>
-          <a class="btn btn--secondary" href="{RELEASES}" data-release-link target="_blank" rel="noopener">Fedora / RHEL (.rpm)</a>
+          <a class="btn btn--primary" href="{ASSET_BASE}/{DEB}" data-release-link target="_blank" rel="noopener">Debian / Ubuntu (.deb)</a>
+          <a class="btn btn--secondary" href="{ASSET_BASE}/{RPM}" data-release-link target="_blank" rel="noopener">Fedora / RHEL (.rpm)</a>
+          <a class="btn btn--secondary" href="{ASSET_BASE}/{APPIMAGE}" target="_blank" rel="noopener">AppImage</a>
         </div>
-        <p class="small" style="margin-top:16px">formats: .deb and .rpm</p>
+        <p class="small" style="margin-top:16px">formats: .deb, .rpm and AppImage</p>
       </div>
 
     </div>
   </div>
 </section>
 
-<section class="section section--alt" id="beta">
+<section class="section section--alt" id="whats-new">
   <div class="wrap">
-    <div class="callout">
-      <p><span class="pill pill--blue">beta</span></p>
-      <h2 style="font-size:28px">beta channel</h2>
-      <p>beta builds get new features first and may be unstable. they can also change how data is
-        stored, so keep a backup of anything you care about. if something breaks, please tell us on
-        GitHub — that is what beta is for.</p>
-      <div class="btn-row">
-        <a class="btn btn--secondary btn--sm" href="{PRERELEASES}" data-release-link target="_blank" rel="noopener">beta for macOS</a>
-        <a class="btn btn--secondary btn--sm" href="{PRERELEASES}" data-release-link target="_blank" rel="noopener">beta for Windows</a>
-        <a class="btn btn--secondary btn--sm" href="{PRERELEASES}" data-release-link target="_blank" rel="noopener">beta for Linux</a>
-      </div>
-      <p style="margin-top:16px"><a href="{PRERELEASES}" target="_blank" rel="noopener">see every pre-release on GitHub →</a></p>
-    </div>
+    <h2>What’s new in 0.2.0</h2>
+    <p>Scheduled sending, a unified inbox, improved mail search and sync, and expanded calendar, contacts and task tools.</p>
+    <p>Quit Guvercin and install the new package over 0.1.0. Replace the file if you use AppImage. Updates are installed manually.</p>
+    <p><a href="{LATEST_RELEASE}">Release notes</a></p>
   </div>
 </section>
 
@@ -312,8 +303,7 @@ DOWNLOAD = f"""<main id="main">
         <ol class="steps">
           <li>open the .dmg</li>
           <li>drag guvercin into Applications</li>
-          <li>the first time, right-click the app and choose Open, then confirm — the build is not
-            notarized yet, so a normal double-click will be blocked.</li>
+          <li>If macOS blocks the first launch of the official download, follow <a href="https://support.apple.com/en-us/102445">Apple’s instructions</a> for System Settings → Privacy &amp; Security → Open Anyway.</li>
         </ol>
       </div>
       <div class="card">
@@ -327,10 +317,8 @@ DOWNLOAD = f"""<main id="main">
       <div class="card">
         <h3>Linux</h3>
         <ol class="steps">
-          <li>install with <code>sudo dpkg -i guvercin_0.1.0_amd64.deb</code> or
-            <code>sudo rpm -i guvercin-0.1.0.x86_64.rpm</code></li>
-          <li>if dependencies are missing, run <code>sudo apt -f install</code></li>
-          <li>launch guvercin from your application menu.</li>
+          <li>Install the package with <code>sudo apt install ./{DEB}</code> or <code>sudo dnf install ./{RPM}</code>. For AppImage, make the file executable and open it.</li>
+          <li>Make sure Secret Service is running and your system keyring is unlocked.</li>
         </ol>
       </div>
     </div>
@@ -475,9 +463,7 @@ FEATURES_BODY = "".join([
     feature("privacy", "designed so we never see anything",
             shot("privacy", "the encryption setting, with stored data encrypted using AES-256 through SQLCipher and XChaCha20, switched on"),
             ["every database is SQLCipher-encrypted and cached files are sealed with "
-             "XChaCha20-Poly1305. that cannot be switched off. the key that unlocks them is a file "
-             "in your user profile, readable by anything running as you, so keep full-disk "
-             "encryption on — the details are in SECURITY.md.",
+             "XChaCha20-Poly1305. that cannot be switched off. the operating system’s credential store holds the key. See SECURITY.md for details.",
              "remote images are not loaded until you ask for them, so opening a message tells the "
              "sender nothing. there is no telemetry, no crash reporting and no advertising anywhere "
              "in the app. when you uninstall, guvercin offers to erase its local data — or to keep "
@@ -565,7 +551,7 @@ OPEN_SOURCE = f"""<main id="main">
         <span class="pill">stars: see GitHub</span>
         <span class="pill">forks: see GitHub</span>
         <span class="pill">issues: see GitHub</span>
-        <span class="pill">v0.1.0</span>
+        <span class="pill">v{VERSION}</span>
       </p>
       <div class="btn-row" style="margin-top:8px">
         <a class="btn btn--primary" href="{REPO}" target="_blank" rel="noopener">open the repository</a>
@@ -677,7 +663,7 @@ FAQ_GROUPS = [
         ("what does “guvercin” mean?",
          ["it is Turkish for pigeon — the bird that used to carry your mail."]),
         ("how finished is it?",
-         ["version 0.1.0 is an early release. it is used daily by the people who make it, but expect "
+         [f"version {VERSION} is an early release. it is used daily by the people who make it, but expect "
           "rough edges and please report them."]),
     ]),
     ("privacy &amp; security", [
@@ -685,13 +671,10 @@ FAQ_GROUPS = [
          ["in a local database on your own computer. nothing reaches our servers, because there are "
           "no servers."]),
         ("do you collect analytics?",
-         ["no telemetry, no usage statistics, no crash reporting, no ads, no tracking code of any "
-          "kind — in the app or on this website."]),
+         ["The desktop app collects no usage or crash telemetry. This website uses Google Analytics 4 to measure page views and estimate unique visitors."]),
         ("is my password safe?",
          ["credentials and OAuth tokens live in the SQLCipher-encrypted local database, never in "
-          "plain text. with Google sign-in, the app never sees your password at all. note that the "
-          "key to that database is a file in your user profile rather than the OS keychain, so it "
-          "protects you against a lost disk, not against something already running as you."]),
+          "plain text. with Google sign-in, the app never sees your password at all. the operating system’s credential store holds the database key."]),
         ("can senders tell that I opened their email?",
          ["no — remote images are withheld until you click load images, so opening a message sends "
           "the sender nothing at all. that is what defeats a tracking pixel."]),
@@ -704,16 +687,14 @@ FAQ_GROUPS = [
          ["yes. synced mail, attachments and search work with no connection, and anything you do is "
           "replayed when you reconnect."]),
         ("macOS says the app cannot be opened because the developer cannot be verified.",
-         ["right-click the app, choose Open, and confirm once. the builds are not notarized yet; "
-          "signing is on the roadmap."]),
+         ["For the official download, use System Settings → Privacy &amp; Security → Open Anyway after the first launch attempt."]),
         ("Windows shows a SmartScreen warning.",
          ["choose More info, then Run anyway. same reason: the installer is not code-signed yet."]),
         ("can I use it on Linux?",
          ["yes, with the .deb or .rpm package. you will need WebKitGTK and libsecret, which most "
           "desktops already have."]),
-        ("what is the difference between stable and beta?",
-         ["beta gets features first and may break or change how data is stored; stable is what we "
-          "recommend for the mail you actually rely on."]),
+        ("how do I upgrade from 0.1.0?",
+         ["Quit Guvercin and install the new package over the existing installation. Replace the file if you use AppImage. Updates are installed manually."]),
         ("can I use guvercin at work or in my company?",
          ["yes, for internal use. the only thing you may not do is sell it or build a paid service out "
           "of it."]),
@@ -851,7 +832,7 @@ PRIVACY = """<main id="main">
     <h1>Privacy Policy</h1>
     <p class="note">plain-language summary: guvercin has no servers, so there is nothing for us to
       collect. this page explains that in more detail.</p>
-    <p class="small">last updated 26 July 2026</p>
+    <p class="small">last updated 29 November 2026</p>
 
     <div class="toc" style="margin:32px 0">
       <h2 style="font-size:16px;margin-bottom:12px">on this page</h2>
@@ -874,7 +855,7 @@ PRIVACY = """<main id="main">
     <p>guvercin runs entirely on your own computer. Your messages, drafts, attachments, calendar
       events, contacts and tasks are stored in a local database on your device. Your account
       credentials and OAuth tokens are stored inside that encrypted database, never in plain text.
-      The key that unlocks it is a file in your user profile. We operate no servers, no accounts and
+      The operating system’s credential store holds the database key. We operate no servers, no accounts and
       no cloud storage — your data is never uploaded to us, because there is nowhere for it to go.</p>
 
     <h2 id="third-parties" style="font-size:24px">Third parties</h2>
@@ -979,9 +960,8 @@ NOTFOUND = f"""<main id="main">
 
 PAGES = [
     ("index.html",
-     "guvercin — free &amp; open source desktop email client for macOS, Windows and Linux",
-     "guvercin is a free, open source desktop email client for macOS, Windows and Linux, with "
-     "calendar, contacts and tasks. your mail stays on your own machine.",
+     "guvercin — free &amp; source-available desktop email client for macOS, Windows and Linux",
+     "A source-available email client for macOS, Windows and Linux. Keep mail, calendar, contacts and tasks on your own computer.",
      "index.html", INDEX, JSONLD, True),
     ("download.html",
      "download guvercin — macOS, Windows and Linux",

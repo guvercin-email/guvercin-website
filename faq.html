@@ -104,7 +104,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
       </details>
       <details>
         <summary>how finished is it?</summary>
-        <div class="answer"><p>version 0.1.0 is an early release. it is used daily by the people who make it, but expect rough edges and please report them.</p></div>
+        <div class="answer"><p>version 0.2.0 is an early release. it is used daily by the people who make it, but expect rough edges and please report them.</p></div>
       </details>
     </div>
     <h2>privacy &amp; security</h2>
@@ -115,11 +115,11 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
       </details>
       <details>
         <summary>do you collect analytics?</summary>
-        <div class="answer"><p>no telemetry, no usage statistics, no crash reporting, no ads, no tracking code of any kind — in the app or on this website.</p></div>
+        <div class="answer"><p>The desktop app collects no usage or crash telemetry. This website uses Google Analytics 4 to measure page views and estimate unique visitors.</p></div>
       </details>
       <details>
         <summary>is my password safe?</summary>
-        <div class="answer"><p>credentials and OAuth tokens live in the SQLCipher-encrypted local database, never in plain text. with Google sign-in, the app never sees your password at all. note that the key to that database is a file in your user profile rather than the OS keychain, so it protects you against a lost disk, not against something already running as you.</p></div>
+        <div class="answer"><p>credentials and OAuth tokens live in the SQLCipher-encrypted local database, never in plain text. with Google sign-in, the app never sees your password at all. the operating system’s credential store holds the database key.</p></div>
       </details>
       <details>
         <summary>can senders tell that I opened their email?</summary>
@@ -138,7 +138,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
       </details>
       <details>
         <summary>macOS says the app cannot be opened because the developer cannot be verified.</summary>
-        <div class="answer"><p>right-click the app, choose Open, and confirm once. the builds are not notarized yet; signing is on the roadmap.</p></div>
+        <div class="answer"><p>For the official download, use System Settings → Privacy &amp; Security → Open Anyway after the first launch attempt.</p></div>
       </details>
       <details>
         <summary>Windows shows a SmartScreen warning.</summary>
@@ -149,8 +149,8 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
         <div class="answer"><p>yes, with the .deb or .rpm package. you will need WebKitGTK and libsecret, which most desktops already have.</p></div>
       </details>
       <details>
-        <summary>what is the difference between stable and beta?</summary>
-        <div class="answer"><p>beta gets features first and may break or change how data is stored; stable is what we recommend for the mail you actually rely on.</p></div>
+        <summary>how do I upgrade from 0.1.0?</summary>
+        <div class="answer"><p>Quit Guvercin and install the new package over the existing installation. Replace the file if you use AppImage. Updates are installed manually.</p></div>
       </details>
       <details>
         <summary>can I use guvercin at work or in my company?</summary>
@@ -206,7 +206,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
       <a class="btn btn--secondary btn--lg" href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">view on GitHub</a>
     </div>
     <p class="small"><a href="https://try.guvercin.email" target="_blank" rel="noopener">or try it in your browser first →</a></p>
-    <p class="small">macOS · Windows · Linux — version 0.1.0</p>
+    <p class="small">macOS · Windows · Linux — version 0.2.0</p>
   </div>
 </section>
 <footer class="site-footer">
@@ -218,7 +218,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
           <li><a href="features.html">Features</a></li>
           <li><a href="download.html">Download</a></li>
           <li><a href="https://try.guvercin.email" target="_blank" rel="noopener">Try online</a></li>
-          <li><a href="download.html#beta">Beta channel</a></li>
+          <li><a href="download.html#whats-new">What’s new</a></li>
           <li><a href="https://github.com/guvercin-email/guvercin-desktop/releases" target="_blank" rel="noopener">Changelog</a></li>
         </ul>
       </div>

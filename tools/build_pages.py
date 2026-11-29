@@ -221,7 +221,7 @@ def footer(mod, page):
           <li><a href="features.html">{S["f_features"]}</a></li>
           <li><a href="download.html">{S["f_download"]}</a></li>
           <li><a href="{TRY}" target="_blank" rel="noopener">{S["f_try"]}</a></li>
-          <li><a href="download.html#beta">{S["f_beta"]}</a></li>
+          <li><a href="download.html#whats-new">{S["f_beta"]}</a></li>
           <li><a href="{RELEASES}" target="_blank" rel="noopener">{S["f_changelog"]}</a></li>
         </ul>
       </div>

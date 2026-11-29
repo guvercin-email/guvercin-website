@@ -88,7 +88,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
     <div class="accordion" style="margin-bottom:48px">
       <details>
         <summary>guvercin gerçekten ücretsiz mi?</summary>
-        <div class="answer"><p>evet. ücretsiz ve açık kaynak; abonelik yok, ücretli sürüm yok, yükseltilecek bir şey yok. yeniden satamazsın, ama istediğin kadar kullanabilirsin.</p></div>
+        <div class="answer"><p>evet. ücretsiz, kaynak kodu erişilebilir; abonelik yok, ücretli sürüm yok, yükseltilecek bir şey yok. yeniden satamazsın, ama istediğin kadar kullanabilirsin.</p></div>
       </details>
       <details>
         <summary>hangi e-posta sağlayıcıları çalışıyor?</summary>
@@ -104,7 +104,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
       </details>
       <details>
         <summary>ne kadar bitmiş durumda?</summary>
-        <div class="answer"><p>sürüm 0.1.0 erken bir sürüm. yapan insanlar her gün kullanıyor, ama pürüzler bekle ve lütfen bildir.</p></div>
+        <div class="answer"><p>sürüm 0.2.0 erken bir sürüm. yapan insanlar her gün kullanıyor, ama pürüzler bekle ve lütfen bildir.</p></div>
       </details>
     </div>
     <h2>gizlilik ve güvenlik</h2>
@@ -115,11 +115,11 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
       </details>
       <details>
         <summary>analitik topluyor musunuz?</summary>
-        <div class="answer"><p>telemetri yok, kullanım istatistiği yok, çökme raporu yok, reklam yok, hiçbir türden takip kodu yok — ne uygulamada ne bu sitede.</p></div>
+        <div class="answer"><p>Masaüstü uygulaması kullanım veya çökme verisi toplamaz. Bu site, sayfa görüntülemelerini ve tahmini tekil ziyaretçi sayısını ölçmek için Google Analytics 4 kullanır.</p></div>
       </details>
       <details>
         <summary>parolam güvende mi?</summary>
-        <div class="answer"><p>kimlik bilgileri ve OAuth jetonları SQLCipher ile şifreli yerel veritabanında tutulur, hiçbir zaman düz metin olarak değil. Google girişinde uygulama parolanı hiç görmez. şunu bil: o veritabanının anahtarı işletim sistemi anahtarlığında değil, kullanıcı profilindeki bir dosyadadır; yani kaybolan bir diske karşı korur, senin adına çalışan bir şeye karşı değil.</p></div>
+        <div class="answer"><p>kimlik bilgileri ve OAuth jetonları SQLCipher ile şifreli yerel veritabanında tutulur, hiçbir zaman düz metin olarak değil. Google girişinde uygulama parolanı hiç görmez. Veritabanı anahtarı işletim sisteminin anahtarlığında saklanır.</p></div>
       </details>
       <details>
         <summary>gönderenler e-postalarını açtığımı anlayabilir mi?</summary>
@@ -138,7 +138,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
       </details>
       <details>
         <summary>macOS geliştirici doğrulanamadığı için uygulamayı açamıyorum diyor.</summary>
-        <div class="answer"><p>uygulamaya sağ tıklayıp Aç'ı seç ve bir kez onayla. paketler henüz noter onaylı değil; imzalama yol haritasında.</p></div>
+        <div class="answer"><p>Resmî paketi açmayı denedikten sonra Sistem Ayarları → Gizlilik ve Güvenlik → Yine de Aç yolunu izle.</p></div>
       </details>
       <details>
         <summary>Windows bir SmartScreen uyarısı gösteriyor.</summary>
@@ -149,8 +149,8 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
         <div class="answer"><p>evet, .deb ya da .rpm paketiyle. WebKitGTK ve libsecret gerekiyor, ki çoğu masaüstünde zaten var.</p></div>
       </details>
       <details>
-        <summary>kararlı ile beta arasındaki fark ne?</summary>
-        <div class="answer"><p>beta özellikleri önce alır, bozulabilir ya da verinin nasıl saklandığını değiştirebilir; gerçekten güvendiğin posta için kararlı sürümü öneriyoruz.</p></div>
+        <summary>0.1.0’dan nasıl yükseltirim?</summary>
+        <div class="answer"><p>Güvercin’den çık ve yeni paketi mevcut kurulumun üzerine kur. AppImage kullanıyorsan dosyayı değiştir. Güncellemeler elle kurulur.</p></div>
       </details>
       <details>
         <summary>guvercin'i işte ya da şirketimde kullanabilir miyim?</summary>
@@ -207,7 +207,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
       <a class="btn btn--secondary btn--lg" href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">GitHub'da incele</a>
     </div>
     <p class="small"><a href="https://try.guvercin.email" target="_blank" rel="noopener">ya da önce tarayıcında dene →</a></p>
-    <p class="small">macOS · Windows · Linux — sürüm 0.1.0</p>
+    <p class="small">macOS · Windows · Linux — sürüm 0.2.0</p>
   </div>
 </section>
 <footer class="site-footer">
@@ -219,7 +219,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
           <li><a href="features.html">Özellikler</a></li>
           <li><a href="download.html">İndir</a></li>
           <li><a href="https://try.guvercin.email" target="_blank" rel="noopener">Çevrimiçi dene</a></li>
-          <li><a href="download.html#beta">Beta kanalı</a></li>
+          <li><a href="download.html#whats-new">Yenilikler</a></li>
           <li><a href="https://github.com/guvercin-email/guvercin-desktop/releases" target="_blank" rel="noopener">Değişiklik günlüğü</a></li>
         </ul>
       </div>

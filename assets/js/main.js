@@ -3,7 +3,7 @@
 (function () {
   "use strict";
 
-  var RELEASES = "https://github.com/herdem-herdem/guvercin-desktop/releases";
+  var RELEASES = "https://github.com/guvercin-email/guvercin-desktop/releases/latest";
 
   /* ------------------------------------------------------------ platform -- */
   function detect() {
@@ -14,8 +14,6 @@
     if (s.indexOf("android") > -1) return null;
     if (s.indexOf("win") > -1) return "windows";
     if (s.indexOf("mac") > -1 || s.indexOf("iphone") > -1 || s.indexOf("ipad") > -1) {
-      // Apple Silicon Macs cannot be told apart reliably; offer the common case
-      // and leave both builds one click away on download.html.
       return "macos";
     }
     if (s.indexOf("linux") > -1 || s.indexOf("x11") > -1) return "linux";
@@ -26,14 +24,14 @@
   var LANG = document.documentElement.lang === "tr" ? "tr" : "en";
   var T = {
     en: {
-      macos: "Download for macOS — Apple Silicon",
+      macos: "Download for macOS",
       windows: "Download for Windows",
       linux: "Download for Linux",
       recommended: "recommended for you",
       copied: "copied"
     },
     tr: {
-      macos: "macOS için indir — Apple Silicon",
+      macos: "macOS için indir",
       windows: "Windows için indir",
       linux: "Linux için indir",
       recommended: "senin için önerilen",
