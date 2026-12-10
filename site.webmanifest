@@ -1,7 +1,7 @@
 {
   "name": "guvercin",
   "short_name": "guvercin",
-  "description": "open source email, on your own machine",
+  "description": "source-available email, on your own machine",
   "start_url": "/",
   "display": "browser",
   "background_color": "#FFFFFF",

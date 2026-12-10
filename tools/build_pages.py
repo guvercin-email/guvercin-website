@@ -64,19 +64,25 @@ def head(mod, page, title, desc, extra=""):
 <link rel="apple-touch-icon" href="{up}assets/img/apple-touch-icon.png">
 <link rel="manifest" href="{up}site.webmanifest">
 <link rel="stylesheet" href="{up}assets/css/style.css">
-<!-- Optional Google Analytics 4. Set GA_MEASUREMENT_ID to your G-... ID to enable. -->
+<!-- Google Analytics 4 loads only after the visitor accepts it in the consent banner
+     (assets/js/main.js). Without a stored "granted" choice nothing is requested from Google. -->
 <script>
   window.GA_MEASUREMENT_ID = "G-8LWJP0L3E1";
-  if (/^G-[A-Z0-9]+$/.test(window.GA_MEASUREMENT_ID)) {{
+  window.guvercinLoadAnalytics = function () {{
+    if (window.guvercinAnalyticsLoaded || !/^G-[A-Z0-9]+$/.test(window.GA_MEASUREMENT_ID)) return;
+    window.guvercinAnalyticsLoaded = true;
     var gaScript = document.createElement("script");
     gaScript.async = true;
     gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + window.GA_MEASUREMENT_ID;
     document.head.appendChild(gaScript);
     window.dataLayer = window.dataLayer || [];
-    function gtag(){{dataLayer.push(arguments);}}
-    gtag("js", new Date());
-    gtag("config", window.GA_MEASUREMENT_ID);
-  }}
+    window.gtag = function () {{ window.dataLayer.push(arguments); }};
+    window.gtag("js", new Date());
+    window.gtag("config", window.GA_MEASUREMENT_ID, {{ anonymize_ip: true }});
+  }};
+  try {{
+    if (localStorage.getItem("guvercin-analytics") === "granted") window.guvercinLoadAnalytics();
+  }} catch (e) {{}}
 </script>
 <script>
 /* Theme and language, settled before first paint so nothing flashes and nobody
@@ -290,7 +296,7 @@ if __name__ == "__main__":
     manifest = """{
   "name": "guvercin",
   "short_name": "guvercin",
-  "description": "open source email, on your own machine",
+  "description": "source-available email, on your own machine",
   "start_url": "/",
   "display": "browser",
   "background_color": "#FFFFFF",

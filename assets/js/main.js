@@ -28,14 +28,24 @@
       windows: "Download for Windows",
       linux: "Download for Linux",
       recommended: "recommended for you",
-      copied: "copied"
+      copied: "copied",
+      consentText: "May we count this visit with Google Analytics? It only measures page views. The app itself never collects anything.",
+      consentLink: "privacy policy",
+      consentAccept: "Allow",
+      consentDecline: "No thanks",
+      consentChanged: "Your analytics choice was cleared. You will be asked again."
     },
     tr: {
       macos: "macOS için indir",
       windows: "Windows için indir",
       linux: "Linux için indir",
       recommended: "senin için önerilen",
-      copied: "kopyalandı"
+      copied: "kopyalandı",
+      consentText: "Bu ziyareti Google Analytics ile sayabilir miyiz? Yalnızca sayfa görüntülemelerini ölçer. Uygulamanın kendisi hiçbir şey toplamaz.",
+      consentLink: "gizlilik politikası",
+      consentAccept: "İzin ver",
+      consentDecline: "Hayır, teşekkürler",
+      consentChanged: "Analitik tercihin silindi. Sana yeniden sorulacak."
     }
   }[LANG];
 
@@ -214,5 +224,67 @@
   var dl = document.querySelectorAll("[data-release-link]");
   for (var n2 = 0; n2 < dl.length; n2++) {
     if (!dl[n2].getAttribute("href")) dl[n2].setAttribute("href", RELEASES);
+  }
+  /* ------------------------------------------------------------- consent -- */
+  /* Analytics stays off until the visitor says yes. The choice is kept in
+     localStorage; the privacy page has a button that clears it. */
+  var CONSENT_KEY = "guvercin-analytics";
+  function readConsent() {
+    try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; }
+  }
+  function writeConsent(value) {
+    try {
+      if (value) localStorage.setItem(CONSENT_KEY, value);
+      else localStorage.removeItem(CONSENT_KEY);
+    } catch (e) { /* private mode: the choice holds for this page load only */ }
+  }
+  function showConsentBanner() {
+    if (document.getElementById("consent")) return;
+    var privacy = LANG === "tr" ? "/tr/privacy.html" : "/privacy.html";
+    var box = document.createElement("div");
+    box.id = "consent";
+    box.className = "consent";
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", T.consentLink);
+    var p = document.createElement("p");
+    p.appendChild(document.createTextNode(T.consentText + " "));
+    var a = document.createElement("a");
+    a.href = privacy;
+    a.textContent = T.consentLink;
+    p.appendChild(a);
+    var row = document.createElement("div");
+    row.className = "consent__actions";
+    var no = document.createElement("button");
+    no.type = "button";
+    no.className = "btn btn--secondary btn--sm";
+    no.textContent = T.consentDecline;
+    var yes = document.createElement("button");
+    yes.type = "button";
+    yes.className = "btn btn--primary btn--sm";
+    yes.textContent = T.consentAccept;
+    no.addEventListener("click", function () {
+      writeConsent("denied");
+      box.parentNode.removeChild(box);
+    });
+    yes.addEventListener("click", function () {
+      writeConsent("granted");
+      box.parentNode.removeChild(box);
+      if (window.guvercinLoadAnalytics) window.guvercinLoadAnalytics();
+    });
+    row.appendChild(no);
+    row.appendChild(yes);
+    box.appendChild(p);
+    box.appendChild(row);
+    document.body.appendChild(box);
+  }
+  if (!readConsent() && window.GA_MEASUREMENT_ID) showConsentBanner();
+
+  var resetButtons = document.querySelectorAll("[data-consent-reset]");
+  for (var r = 0; r < resetButtons.length; r++) {
+    resetButtons[r].addEventListener("click", function (ev) {
+      writeConsent(null);
+      ev.currentTarget.textContent = T.consentChanged;
+      showConsentBanner();
+    });
   }
 })();

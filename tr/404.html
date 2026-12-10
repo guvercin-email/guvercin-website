@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sayfa bulunamadı — guvercin</title>
-<meta name="description" content="guvercin.email üzerinde böyle bir sayfa yok. ana sayfaya dön, ya da macOS, Windows ve Linux için ücretsiz açık kaynak guvercin e-posta uygulamasını indir.">
+<meta name="description" content="guvercin.email üzerinde böyle bir sayfa yok. ana sayfaya dön, ya da macOS, Windows ve Linux için ücretsiz ve kaynağı açık guvercin e-posta uygulamasını indir.">
 <link rel="canonical" href="https://guvercin.email/tr/404.html">
 <link rel="alternate" hreflang="en" href="https://guvercin.email/404.html">
 <link rel="alternate" hreflang="tr" href="https://guvercin.email/tr/404.html">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="guvercin">
 <meta property="og:title" content="sayfa bulunamadı — guvercin">
-<meta property="og:description" content="guvercin.email üzerinde böyle bir sayfa yok. ana sayfaya dön, ya da macOS, Windows ve Linux için ücretsiz açık kaynak guvercin e-posta uygulamasını indir.">
+<meta property="og:description" content="guvercin.email üzerinde böyle bir sayfa yok. ana sayfaya dön, ya da macOS, Windows ve Linux için ücretsiz ve kaynağı açık guvercin e-posta uygulamasını indir.">
 <meta property="og:url" content="https://guvercin.email/tr/404.html">
 <meta property="og:locale" content="tr">
 <meta property="og:image" content="https://guvercin.email/assets/img/og-card.png">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="the guvercin dove mark and the wordmark on a charcoal background">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sayfa bulunamadı — guvercin">
-<meta name="twitter:description" content="guvercin.email üzerinde böyle bir sayfa yok. ana sayfaya dön, ya da macOS, Windows ve Linux için ücretsiz açık kaynak guvercin e-posta uygulamasını indir.">
+<meta name="twitter:description" content="guvercin.email üzerinde böyle bir sayfa yok. ana sayfaya dön, ya da macOS, Windows ve Linux için ücretsiz ve kaynağı açık guvercin e-posta uygulamasını indir.">
 <meta name="twitter:image" content="https://guvercin.email/assets/img/og-card.png">
 <meta name="theme-color" content="#4A4B4B">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
@@ -29,19 +29,25 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <link rel="stylesheet" href="../assets/css/style.css">
-<!-- Optional Google Analytics 4. Set GA_MEASUREMENT_ID to your G-... ID to enable. -->
+<!-- Google Analytics 4 loads only after the visitor accepts it in the consent banner
+     (assets/js/main.js). Without a stored "granted" choice nothing is requested from Google. -->
 <script>
   window.GA_MEASUREMENT_ID = "G-8LWJP0L3E1";
-  if (/^G-[A-Z0-9]+$/.test(window.GA_MEASUREMENT_ID)) {
+  window.guvercinLoadAnalytics = function () {
+    if (window.guvercinAnalyticsLoaded || !/^G-[A-Z0-9]+$/.test(window.GA_MEASUREMENT_ID)) return;
+    window.guvercinAnalyticsLoaded = true;
     var gaScript = document.createElement("script");
     gaScript.async = true;
     gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + window.GA_MEASUREMENT_ID;
     document.head.appendChild(gaScript);
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag("js", new Date());
-    gtag("config", window.GA_MEASUREMENT_ID);
-  }
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", window.GA_MEASUREMENT_ID, { anonymize_ip: true });
+  };
+  try {
+    if (localStorage.getItem("guvercin-analytics") === "granted") window.guvercinLoadAnalytics();
+  } catch (e) {}
 </script>
 <script>
 /* Theme and language, settled before first paint so nothing flashes and nobody
@@ -58,7 +64,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
   <div class="wrap site-header__inner">
     <a class="brand" href="index.html" aria-label="guvercin ana sayfa"><img class="brand__mark--light" src="../assets/img/logo-mark-light.svg" width="34" height="32" alt=""><img class="brand__mark--dark" src="../assets/img/logo-mark-dark.svg" width="34" height="32" alt=""><span>guvercin</span></a>
     <nav class="nav" aria-label="main">
-      <ul><li><a href="features.html">Özellikler</a></li><li><a href="download.html">İndir</a></li><li><a href="open-source.html">Açık Kaynak</a></li><li><a href="faq.html">SSS</a></li><li><a href="contact.html">İletişim</a></li></ul>
+      <ul><li><a href="features.html">Özellikler</a></li><li><a href="download.html">İndir</a></li><li><a href="open-source.html">Kaynak Kodu</a></li><li><a href="faq.html">SSS</a></li><li><a href="contact.html">İletişim</a></li></ul>
     </nav>
     <div class="header-actions">
       <a class="btn btn--secondary btn--sm try-link" href="https://try.guvercin.email" target="_blank" rel="noopener">Çevrimiçi dene</a>
@@ -70,7 +76,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
   </div>
 </header>
 <div class="mobile-panel" id="mobile-menu" hidden>
-  <ul><li><a href="features.html">Özellikler</a></li><li><a href="download.html">İndir</a></li><li><a href="open-source.html">Açık Kaynak</a></li><li><a href="faq.html">SSS</a></li><li><a href="contact.html">İletişim</a></li><li><a href="https://try.guvercin.email" target="_blank" rel="noopener">Çevrimiçi dene</a></li><li><a href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">GitHub</a></li></ul>
+  <ul><li><a href="features.html">Özellikler</a></li><li><a href="download.html">İndir</a></li><li><a href="open-source.html">Kaynak Kodu</a></li><li><a href="faq.html">SSS</a></li><li><a href="contact.html">İletişim</a></li><li><a href="https://try.guvercin.email" target="_blank" rel="noopener">Çevrimiçi dene</a></li><li><a href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">GitHub</a></li></ul>
 </div>
 <main id="main">
 <section class="section center">
@@ -200,8 +206,8 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
     </div>
     <div class="footer-base">
       <img src="../assets/img/logo-mark-dark.svg" width="32" height="30" alt="">
-      <p>açık kaynak e-posta, kendi bilgisayarında</p>
-      <p class="copyright">© 2026 guvercin — açık kaynak, özenle yapıldı.</p>
+      <p>kaynağı açık e-posta, kendi bilgisayarında</p>
+      <p class="copyright">© 2026 guvercin — kaynağı açık, özenle yapıldı.</p>
     </div>
   </div>
 </footer>
