@@ -29,19 +29,25 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="assets/css/style.css">
-<!-- Optional Google Analytics 4. Set GA_MEASUREMENT_ID to your G-... ID to enable. -->
+<!-- Google Analytics 4 loads only after the visitor accepts it in the consent banner
+     (assets/js/main.js). Without a stored "granted" choice nothing is requested from Google. -->
 <script>
   window.GA_MEASUREMENT_ID = "G-8LWJP0L3E1";
-  if (/^G-[A-Z0-9]+$/.test(window.GA_MEASUREMENT_ID)) {
+  window.guvercinLoadAnalytics = function () {
+    if (window.guvercinAnalyticsLoaded || !/^G-[A-Z0-9]+$/.test(window.GA_MEASUREMENT_ID)) return;
+    window.guvercinAnalyticsLoaded = true;
     var gaScript = document.createElement("script");
     gaScript.async = true;
     gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + window.GA_MEASUREMENT_ID;
     document.head.appendChild(gaScript);
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag("js", new Date());
-    gtag("config", window.GA_MEASUREMENT_ID);
-  }
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", window.GA_MEASUREMENT_ID, { anonymize_ip: true });
+  };
+  try {
+    if (localStorage.getItem("guvercin-analytics") === "granted") window.guvercinLoadAnalytics();
+  } catch (e) {}
 </script>
 <script>
 /* Theme and language, settled before first paint so nothing flashes and nobody
@@ -58,7 +64,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
   <div class="wrap site-header__inner">
     <a class="brand" href="index.html" aria-label="guvercin home"><img class="brand__mark--light" src="assets/img/logo-mark-light.svg" width="34" height="32" alt=""><img class="brand__mark--dark" src="assets/img/logo-mark-dark.svg" width="34" height="32" alt=""><span>guvercin</span></a>
     <nav class="nav" aria-label="main">
-      <ul><li><a href="features.html">Features</a></li><li><a href="download.html">Download</a></li><li><a href="open-source.html">Open Source</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <ul><li><a href="features.html">Features</a></li><li><a href="download.html">Download</a></li><li><a href="open-source.html">Source</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul>
     </nav>
     <div class="header-actions">
       <a class="btn btn--secondary btn--sm try-link" href="https://try.guvercin.email" target="_blank" rel="noopener">Try online</a>
@@ -70,7 +76,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
   </div>
 </header>
 <div class="mobile-panel" id="mobile-menu" hidden>
-  <ul><li><a href="features.html">Features</a></li><li><a href="download.html">Download</a></li><li><a href="open-source.html">Open Source</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li><li><a href="https://try.guvercin.email" target="_blank" rel="noopener">Try online</a></li><li><a href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">GitHub</a></li></ul>
+  <ul><li><a href="features.html">Features</a></li><li><a href="download.html">Download</a></li><li><a href="open-source.html">Source</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li><li><a href="https://try.guvercin.email" target="_blank" rel="noopener">Try online</a></li><li><a href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">GitHub</a></li></ul>
 </div>
 <main id="main">
 
@@ -79,7 +85,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
     <h1>Privacy Policy</h1>
     <p class="note">plain-language summary: guvercin has no servers, so there is nothing for us to
       collect. this page explains that in more detail.</p>
-    <p class="small">last updated 29 November 2026</p>
+    <p class="small">last updated 11 December 2026</p>
 
     <div class="toc" style="margin:32px 0">
       <h2 style="font-size:16px;margin-bottom:12px">on this page</h2>
@@ -95,7 +101,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
       </ul>
     </div>
 
-    <p>guvercin is an open source desktop email application. This policy covers both the
+    <p>guvercin is a source-available desktop email application. This policy covers both the
       guvercin.email website and the desktop app.</p>
 
     <h2 id="app" style="font-size:24px">The app</h2>
@@ -117,8 +123,12 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
       advertising or tracking code.</p>
 
     <h2 id="website" style="font-size:24px">The website</h2>
-    <p>guvercin.email is a static site. Google Analytics 4 measures page views and estimates unique visitors. Google may process usage and device data under its own privacy
-      terms. Your light or dark theme preference is stored in your browser. Our hosting provider may
+    <p>guvercin.email is a static site. If, and only if, you choose “Allow” in the consent banner,
+      Google Analytics 4 measures page views and estimates unique visitors, with IP anonymisation
+      turned on. Google may then process usage and device data under its own privacy terms. If you
+      choose “No thanks” or ignore the banner, nothing is loaded from Google. Your choice is stored
+      in your browser; <button type="button" class="btn btn--ghost" data-consent-reset>change your
+      analytics choice</button>. Your light or dark theme preference is stored in your browser. Our hosting provider may
       keep standard server logs (IP address, browser type, requested page) for security and
       reliability. Downloads are served from GitHub; GitHub's own privacy policy applies when you
       download a release.</p>
@@ -260,8 +270,8 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
     </div>
     <div class="footer-base">
       <img src="assets/img/logo-mark-dark.svg" width="32" height="30" alt="">
-      <p>open source email, on your own machine</p>
-      <p class="copyright">© 2026 guvercin — open source, made with care.</p>
+      <p>source-available email, on your own machine</p>
+      <p class="copyright">© 2026 guvercin — source-available, made with care.</p>
     </div>
   </div>
 </footer>

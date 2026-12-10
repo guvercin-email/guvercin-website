@@ -15,7 +15,7 @@ S = {
     "skip": "içeriğe geç",
     "home_label": "guvercin ana sayfa",
     "nav": [("features.html", "Özellikler"), ("download.html", "İndir"),
-            ("open-source.html", "Açık Kaynak"), ("faq.html", "SSS"),
+            ("open-source.html", "Kaynak Kodu"), ("faq.html", "SSS"),
             ("contact.html", "İletişim")],
     "github_label": "guvercin GitHub'da",
     "theme_label": "temayı değiştir",
@@ -23,7 +23,7 @@ S = {
     "download": "İndir",
     "try_nav": "Çevrimiçi dene",
     "cta_h2": "gelen kutunu geri almaya hazır mısın?",
-    "cta_p": "ücretsiz, açık kaynak ve hiçbir zaman eve telefon açmaz.",
+    "cta_p": "ücretsiz, kaynağı açık ve uygulama hiçbir zaman eve telefon açmaz.",
     "cta_primary": "guvercin'i indir",
     "cta_secondary": "GitHub'da incele",
     "cta_try": "ya da önce tarayıcında dene →",
@@ -35,8 +35,8 @@ S = {
     "f_github": "GitHub", "f_contribute": "Katkıda bulun", "f_roadmap": "Yol haritası",
     "f_license": "Lisans", "f_faq": "SSS", "f_contact": "İletişim",
     "f_bug": "Hata bildir", "f_privacy": "Gizlilik Politikası",
-    "f_tagline": "açık kaynak e-posta, kendi bilgisayarında",
-    "f_copyright": "© 2026 guvercin — açık kaynak, özenle yapıldı.",
+    "f_tagline": "kaynağı açık e-posta, kendi bilgisayarında",
+    "f_copyright": "© 2026 guvercin — kaynağı açık, özenle yapıldı.",
     "lang_label": "Dil",
     "lang_site": "bu web sitesi",
     "lang_app": "uygulama bunları da konuşuyor",
@@ -70,7 +70,7 @@ INDEX = f"""<main id="main">
 <section class="trust">
   <div class="wrap">
     <ul>
-      <li>%100 açık kaynak</li>
+      <li>kaynak kodu %100 herkese açık</li>
       <li>reklam yok, takip yok</li>
       <li>her IMAP hesabıyla çalışır</li>
       <li>64 dil</li>
@@ -102,7 +102,7 @@ INDEX = f"""<main id="main">
       <div class="card card--link reveal" data-delay="3">
         {IC_HEART}
         <h3>senin kalır</h3>
-        <p>açık kaynak, sonsuza dek ücretsiz, abonelik yok ve yükseltilecek bir şey yok.</p>
+        <p>kaynağı açık, sonsuza dek ücretsiz, abonelik yok ve yükseltilecek bir şey yok.</p>
       </div>
     </div>
   </div>
@@ -517,7 +517,7 @@ OPEN_SOURCE = f"""<main id="main">
 
 <section class="section section--tight">
   <div class="wrap prose">
-    <h1>açık kaynak, çünkü bu senin postan</h1>
+    <h1>kaynağı açık, çünkü bu senin postan</h1>
     <p>e-posta, çoğu insanın sahip olduğu en kişisel arşivdir. parola sıfırlamaları, sözleşmeler,
       fiyatta anlaştığın konuşma, artık aramızda olmayan insanlardan mektuplar. böyle bir arşivi
       okuyan yazılımın kendisi de okunabilir olmalı.</p>
@@ -566,7 +566,7 @@ OPEN_SOURCE = f"""<main id="main">
 <section class="section" id="contribute">
   <div class="wrap">
     <h2>nasıl katkıda bulunulur</h2>
-    <p class="note">biz küçük bir açık kaynak projesiyiz, o yüzden bunların her biri gerçekten
+    <p class="note">biz küçük, bağımsız bir projeyiz, o yüzden bunların her biri gerçekten
       işe yarıyor.</p>
     <div class="grid grid--3" style="margin-top:32px">
       <div class="card">
@@ -656,7 +656,7 @@ FAQ_GROUPS = [
          ["kendi bilgisayarındaki yerel bir veritabanında. hiçbir şey sunucularımıza ulaşmaz, çünkü "
           "sunucu diye bir şey yok."]),
         ("analitik topluyor musunuz?",
-         ["Masaüstü uygulaması kullanım veya çökme verisi toplamaz. Bu site, sayfa görüntülemelerini ve tahmini tekil ziyaretçi sayısını ölçmek için Google Analytics 4 kullanır."]),
+         ["Masaüstü uygulaması kullanım veya çökme verisi toplamaz. Bu site, yalnızca onay penceresinde izin verirsen sayfa görüntülemelerini ölçmek için Google Analytics 4 kullanır."]),
         ("parolam güvende mi?",
          ["kimlik bilgileri ve OAuth jetonları SQLCipher ile şifreli yerel veritabanında tutulur, "
           "hiçbir zaman düz metin olarak değil. Google girişinde uygulama parolanı hiç görmez. Veritabanı anahtarı işletim sisteminin anahtarlığında saklanır."]),
@@ -755,7 +755,7 @@ CONTACT = f"""<main id="main">
 <section class="section section--tight">
   <div class="wrap">
     <h1>bize ulaş</h1>
-    <p class="lede">küçük bir açık kaynak projesi, gerçek e-postayla ulaşılabilir.</p>
+    <p class="lede">küçük, bağımsız bir proje, gerçek e-postayla ulaşılabilir.</p>
   </div>
 </section>
 
@@ -786,7 +786,7 @@ CONTACT = f"""<main id="main">
         <p><a href="{DISCUSSIONS}" target="_blank" rel="noopener">GitHub Discussions →</a></p>
       </div>
     </div>
-    <p class="note" style="margin-top:32px">küçük bir açık kaynak projesiyiz, o yüzden birkaç dakika
+    <p class="note" style="margin-top:32px">küçük, bağımsız bir projeyiz, o yüzden birkaç dakika
       değil birkaç gün içinde yanıt bekle.</p>
   </div>
 </section>
@@ -818,7 +818,7 @@ PRIVACY = """<main id="main">
     <h1>Gizlilik Politikası</h1>
     <p class="note">sade özet: guvercin'in sunucusu yok, dolayısıyla toplayabileceğimiz bir şey de
       yok. bu sayfa bunu ayrıntılı anlatıyor.</p>
-    <p class="small">son güncelleme 29 Kasım 2026</p>
+    <p class="small">son güncelleme 11 Aralık 2026</p>
 
     <div class="toc" style="margin:32px 0">
       <h2 style="font-size:16px;margin-bottom:12px">bu sayfada</h2>
@@ -834,7 +834,7 @@ PRIVACY = """<main id="main">
       </ul>
     </div>
 
-    <p>guvercin açık kaynak bir masaüstü e-posta uygulamasıdır. Bu politika hem guvercin.email
+    <p>guvercin kaynağı açık bir masaüstü e-posta uygulamasıdır. Bu politika hem guvercin.email
       web sitesini hem de masaüstü uygulamasını kapsar.</p>
 
     <h2 id="app" style="font-size:24px">Uygulama</h2>
@@ -856,8 +856,12 @@ PRIVACY = """<main id="main">
       reklam ya da takip kodu bulunmaz.</p>
 
     <h2 id="website" style="font-size:24px">Web sitesi</h2>
-    <p>guvercin.email statik bir sitedir. Google Analytics 4, sayfa görüntülemelerini ve tahmini tekil ziyaretçi sayısını ölçer. Google, kullanım ve cihaz verilerini
-      kendi gizlilik koşullarına göre işleyebilir. Tarayıcınızda açık/koyu tema ve dil tercihiniz
+    <p>guvercin.email statik bir sitedir. Yalnızca onay penceresinde “İzin ver” seçersen Google
+      Analytics 4, IP anonimleştirmesi açık olarak sayfa görüntülemelerini ve tahmini tekil ziyaretçi
+      sayısını ölçer; Google bu durumda kullanım ve cihaz verilerini kendi gizlilik koşullarına göre
+      işleyebilir. “Hayır, teşekkürler” dersen ya da pencereyi yanıtlamazsan Google’dan hiçbir şey
+      yüklenmez. Tercihin tarayıcında saklanır; <button type="button" class="btn btn--ghost"
+      data-consent-reset>analitik tercihini değiştir</button>. Tarayıcınızda açık/koyu tema ve dil tercihiniz
       saklanır. Barındırma sağlayıcımız güvenlik ve güvenilirlik için standart sunucu günlükleri
       (IP adresi, tarayıcı türü, istenen sayfa) tutabilir. İndirmeler GitHub üzerinden sunulur; bir
       sürüm indirdiğinizde GitHub'ın kendi gizlilik politikası geçerlidir.</p>
@@ -907,9 +911,9 @@ LICENSE = f"""<main id="main">
 
     <h2 style="font-size:24px">sözcükler hakkında dürüst bir not</h2>
     <p>Commons Clause, Apache 2.0'ın üzerine eklenmiş ek bir koşuldur. Bu yüzden guvercin,
-      OSI onaylı açık kaynak değil, kaynağı erişilebilir bir yazılımdır. Bu sitede “açık kaynak”
-      ifadesini günlük anlamıyla kullanıyoruz — kaynak herkese açık ve kendin derleyebilirsin — ve
-      bunu gizlemektense burada açıkça söylemeyi tercih ediyoruz.</p>
+      OSI onaylı açık kaynak değil, kaynağı erişilebilir bir yazılımdır. Bu yüzden bu sitede
+      “kaynağı açık” diyoruz: kaynak herkese açık ve kendin derleyebilirsin, ama OSI anlamında
+      açık kaynak değil.</p>
 
     <h2 style="font-size:24px">telif</h2>
     <p>Copyright (c) 2026 Hidayet Erdem / Guvercin / Herdem.</p>
@@ -961,7 +965,7 @@ PAGES = [
      "tek bir yerel pencerede. guvercin ne yapar, gör ve ücretsiz indir.",
      "features.html", FEATURES, "", True),
     ("open-source.html",
-     "açık kaynak — guvercin",
+     "kaynak kodu — guvercin",
      "guvercin'in kaynağı herkese açık: Tauri, Rust, React ve SQLite. depoyu, yol haritasını ve "
      "nasıl katkıda bulunabileceğini gör, sonra ücretsiz indir.",
      "open-source.html", OPEN_SOURCE, "", True),
@@ -988,6 +992,6 @@ PAGES = [
     ("404.html",
      "sayfa bulunamadı — guvercin",
      "guvercin.email üzerinde böyle bir sayfa yok. ana sayfaya dön, ya da macOS, Windows ve Linux "
-     "için ücretsiz açık kaynak guvercin e-posta uygulamasını indir.",
+     "için ücretsiz ve kaynağı açık guvercin e-posta uygulamasını indir.",
      "404.html", NOTFOUND, "", False),
 ]
