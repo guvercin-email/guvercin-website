@@ -21,7 +21,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Assemble what actually gets served. Copying into a staging directory is
       # what keeps tools/ — the Python that generated these pages — off the
