@@ -967,7 +967,7 @@ NOTFOUND = f"""<main id="main">
 PAGES = [
     ("index.html",
      "guvercin — free &amp; source-available desktop email client for macOS, Windows and Linux",
-     "A source-available email client for macOS, Windows and Linux. Keep mail, calendar, contacts and tasks on your own computer.",
+     "A free, source-available email client for macOS, Windows and Linux. Keep your mail, calendar, contacts and tasks in one app, on your own computer.",
      "index.html", INDEX, JSONLD, True),
     ("download.html",
      "download guvercin — macOS, Windows and Linux",

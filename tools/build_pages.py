@@ -86,11 +86,13 @@ def head(mod, page, title, desc, extra=""):
 </script>
 <script>
 /* Theme and language, settled before first paint so nothing flashes and nobody
-   lands in the wrong language. Both are plain preferences, stored locally. */
+   lands in the wrong language. Both are plain preferences, stored locally.
+   Without a saved choice only the home page follows the browser language, so
+   a link to a page in the other language opens that page as linked. */
 (function(){{document.documentElement.classList.add("js");try{{var t=localStorage.getItem("guvercin-theme");if(!t){{t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}}document.documentElement.setAttribute("data-theme",t);}}catch(e){{}}
 try{{var here="{mod.LANG}",saved=null;try{{saved=localStorage.getItem("guvercin-lang");}}catch(e2){{}}
 var want=saved||((navigator.language||"en").toLowerCase().indexOf("tr")===0?"tr":"en");
-if(want!==here&&location.protocol.indexOf("http")===0){{location.replace(want==="tr"?"{SITE}/tr/{slug}":"{SITE}/{slug}");}}}}catch(e3){{}}}})();
+if(want!==here&&(saved||"{slug}"==="")&&location.protocol.indexOf("http")===0){{location.replace(want==="tr"?"{SITE}/tr/{slug}":"{SITE}/{slug}");}}}}catch(e3){{}}}})();
 </script>
 {extra}</head>
 <body>

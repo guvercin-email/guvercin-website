@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>guvercin — macOS, Windows ve Linux için ücretsiz e-posta uygulaması</title>
-<meta name="description" content="macOS, Windows ve Linux için kaynak kodu erişilebilir e-posta uygulaması. Posta, takvim, kişiler ve görevler kendi bilgisayarında kalır.">
+<meta name="description" content="macOS, Windows ve Linux için ücretsiz, kaynağı açık e-posta uygulaması. Posta, takvim, kişiler ve görevler tek uygulamada, kendi bilgisayarında kalır.">
 <link rel="canonical" href="https://guvercin.email/tr/">
 <link rel="alternate" hreflang="en" href="https://guvercin.email/">
 <link rel="alternate" hreflang="tr" href="https://guvercin.email/tr/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="guvercin">
 <meta property="og:title" content="guvercin — macOS, Windows ve Linux için ücretsiz e-posta uygulaması">
-<meta property="og:description" content="macOS, Windows ve Linux için kaynak kodu erişilebilir e-posta uygulaması. Posta, takvim, kişiler ve görevler kendi bilgisayarında kalır.">
+<meta property="og:description" content="macOS, Windows ve Linux için ücretsiz, kaynağı açık e-posta uygulaması. Posta, takvim, kişiler ve görevler tek uygulamada, kendi bilgisayarında kalır.">
 <meta property="og:url" content="https://guvercin.email/tr/">
 <meta property="og:locale" content="tr">
 <meta property="og:image" content="https://guvercin.email/assets/img/og-card.png">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="the guvercin dove mark and the wordmark on a charcoal background">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="guvercin — macOS, Windows ve Linux için ücretsiz e-posta uygulaması">
-<meta name="twitter:description" content="macOS, Windows ve Linux için kaynak kodu erişilebilir e-posta uygulaması. Posta, takvim, kişiler ve görevler kendi bilgisayarında kalır.">
+<meta name="twitter:description" content="macOS, Windows ve Linux için ücretsiz, kaynağı açık e-posta uygulaması. Posta, takvim, kişiler ve görevler tek uygulamada, kendi bilgisayarında kalır.">
 <meta name="twitter:image" content="https://guvercin.email/assets/img/og-card.png">
 <meta name="theme-color" content="#4A4B4B">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
@@ -51,11 +51,13 @@
 </script>
 <script>
 /* Theme and language, settled before first paint so nothing flashes and nobody
-   lands in the wrong language. Both are plain preferences, stored locally. */
+   lands in the wrong language. Both are plain preferences, stored locally.
+   Without a saved choice only the home page follows the browser language, so
+   a link to a page in the other language opens that page as linked. */
 (function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("guvercin-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}
 try{var here="tr",saved=null;try{saved=localStorage.getItem("guvercin-lang");}catch(e2){}
 var want=saved||((navigator.language||"en").toLowerCase().indexOf("tr")===0?"tr":"en");
-if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="tr"?"https://guvercin.email/tr/":"https://guvercin.email/");}}catch(e3){}})();
+if(want!==here&&(saved||""==="")&&location.protocol.indexOf("http")===0){location.replace(want==="tr"?"https://guvercin.email/tr/":"https://guvercin.email/");}}catch(e3){}})();
 </script>
 </head>
 <body>

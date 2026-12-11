@@ -954,7 +954,7 @@ NOTFOUND = """<main id="main">
 PAGES = [
     ("index.html",
      "guvercin — macOS, Windows ve Linux için ücretsiz e-posta uygulaması",
-     "macOS, Windows ve Linux için kaynak kodu erişilebilir e-posta uygulaması. Posta, takvim, kişiler ve görevler kendi bilgisayarında kalır.",
+     "macOS, Windows ve Linux için ücretsiz, kaynağı açık e-posta uygulaması. Posta, takvim, kişiler ve görevler tek uygulamada, kendi bilgisayarında kalır.",
      "index.html", INDEX, JSONLD, True),
     ("download.html",
      "guvercin'i indir — macOS, Windows ve Linux",
