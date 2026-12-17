@@ -15,7 +15,7 @@ S = {
     "skip": "skip to content",
     "home_label": "guvercin home",
     "nav": [("features.html", "Features"), ("download.html", "Download"),
-            ("open-source.html", "Open Source"), ("faq.html", "FAQ"),
+            ("open-source.html", "Source"), ("faq.html", "FAQ"),
             ("contact.html", "Contact")],
     "github_label": "guvercin on GitHub",
     "theme_label": "switch theme",
@@ -23,7 +23,7 @@ S = {
     "download": "Download",
     "try_nav": "Try online",
     "cta_h2": "ready to take your inbox back?",
-    "cta_p": "free, open source, and it never phones home.",
+    "cta_p": "free, source-available, and the app never phones home.",
     "cta_primary": "Download guvercin",
     "cta_secondary": "view on GitHub",
     "cta_try": "or try it in your browser first \u2192",
@@ -35,8 +35,8 @@ S = {
     "f_github": "GitHub", "f_contribute": "Contribute", "f_roadmap": "Roadmap",
     "f_license": "License", "f_faq": "FAQ", "f_contact": "Contact",
     "f_bug": "Report a bug", "f_privacy": "Privacy Policy",
-    "f_tagline": "open source email, on your own machine",
-    "f_copyright": "\u00a9 2026 guvercin \u2014 open source, made with care.",
+    "f_tagline": "source-available email, on your own machine",
+    "f_copyright": "\u00a9 2026 guvercin \u2014 source-available, made with care.",
     "lang_label": "Language",
     "lang_site": "this website",
     "lang_app": "the app speaks these too",
@@ -85,7 +85,7 @@ INDEX = f"""<main id="main">
 <section class="trust">
   <div class="wrap">
     <ul>
-      <li>100% open source</li>
+      <li>100% public source code</li>
       <li>no ads, no tracking</li>
       <li>works with any IMAP account</li>
       <li>64 languages</li>
@@ -118,7 +118,7 @@ INDEX = f"""<main id="main">
       <div class="card card--link reveal" data-delay="3">
         {IC_HEART}
         <h3>yours to keep</h3>
-        <p>open source, free forever, no subscription and nothing to upgrade.</p>
+        <p>source-available, free forever, no subscription and nothing to upgrade.</p>
       </div>
     </div>
   </div>
@@ -176,7 +176,7 @@ INDEX = f"""<main id="main">
       <details>
         <summary>is guvercin really free?</summary>
         <div class="answer">
-          <p>yes. it is free and open source, with no subscription, no paid tier and nothing to
+          <p>yes. it is free and source-available, with no subscription, no paid tier and nothing to
             upgrade to. the one thing you may not do is sell it.</p>
         </div>
       </details>
@@ -209,7 +209,7 @@ DOWNLOAD = f"""<main id="main">
 <section class="section section--cream">
   <div class="wrap center">
     <h1>download guvercin</h1>
-    <p class="lede">free and open source. no account, no tracking, no strings.</p>
+    <p class="lede">free and source-available. no account, no tracking, no strings.</p>
     <div class="btn-row">
       <a class="btn btn--primary btn--lg" href="{LATEST_RELEASE}" data-release-link data-os-button="long" target="_blank" rel="noopener">Download guvercin</a>
     </div>
@@ -543,7 +543,7 @@ OPEN_SOURCE = f"""<main id="main">
 
 <section class="section section--tight">
   <div class="wrap prose">
-    <h1>open source, because it is your mail</h1>
+    <h1>source available, because it is your mail</h1>
     <p>email is the most personal archive most people own. password resets, contracts, the thread
       where you agreed the price, letters from people who are gone. software that reads an archive
       like that should be readable itself.</p>
@@ -592,7 +592,7 @@ OPEN_SOURCE = f"""<main id="main">
 <section class="section" id="contribute">
   <div class="wrap">
     <h2>how to contribute</h2>
-    <p class="note">we are a small open source project, so every one of these genuinely helps.</p>
+    <p class="note">we are a small independent project, so every one of these genuinely helps.</p>
     <div class="grid grid--3" style="margin-top:32px">
       <div class="card">
         {IC_CODE}
@@ -664,7 +664,7 @@ OPEN_SOURCE = f"""<main id="main">
 FAQ_GROUPS = [
     ("the basics", [
         ("is guvercin really free?",
-         ["yes. it is free and open source, with no subscription, no paid tier and nothing to upgrade "
+         ["yes. it is free and source-available, with no subscription, no paid tier and nothing to upgrade "
           "to. you cannot resell it, but you can use it as much as you like."]),
         ("which email providers work?",
          ["any provider that speaks IMAP and SMTP — Gmail, Outlook and Hotmail, Yandex, iCloud, "
@@ -683,7 +683,7 @@ FAQ_GROUPS = [
          ["in a local database on your own computer. nothing reaches our servers, because there are "
           "no servers."]),
         ("do you collect analytics?",
-         ["The desktop app collects no usage or crash telemetry. This website uses Google Analytics 4 to measure page views and estimate unique visitors."]),
+         ["The desktop app collects no usage or crash telemetry. This website uses Google Analytics 4 to measure page views, and only if you allow it in the consent banner."]),
         ("is my password safe?",
          ["credentials and OAuth tokens live in the SQLCipher-encrypted local database, never in "
           "plain text. with Google sign-in, the app never sees your password at all. the operating system’s credential store holds the database key."]),
@@ -781,7 +781,7 @@ CONTACT = f"""<main id="main">
 <section class="section section--tight">
   <div class="wrap">
     <h1>get in touch</h1>
-    <p class="lede">a small open source project, reachable by actual email.</p>
+    <p class="lede">a small independent project, reachable by actual email.</p>
   </div>
 </section>
 
@@ -812,7 +812,7 @@ CONTACT = f"""<main id="main">
         <p><a href="{DISCUSSIONS}" target="_blank" rel="noopener">GitHub Discussions →</a></p>
       </div>
     </div>
-    <p class="note" style="margin-top:32px">we are a small open source project, so expect a reply
+    <p class="note" style="margin-top:32px">we are a small independent project, so expect a reply
       within a few days rather than a few minutes.</p>
   </div>
 </section>
@@ -844,7 +844,7 @@ PRIVACY = """<main id="main">
     <h1>Privacy Policy</h1>
     <p class="note">plain-language summary: guvercin has no servers, so there is nothing for us to
       collect. this page explains that in more detail.</p>
-    <p class="small">last updated 29 November 2026</p>
+    <p class="small">last updated 11 December 2026</p>
 
     <div class="toc" style="margin:32px 0">
       <h2 style="font-size:16px;margin-bottom:12px">on this page</h2>
@@ -860,7 +860,7 @@ PRIVACY = """<main id="main">
       </ul>
     </div>
 
-    <p>guvercin is an open source desktop email application. This policy covers both the
+    <p>guvercin is a source-available desktop email application. This policy covers both the
       guvercin.email website and the desktop app.</p>
 
     <h2 id="app" style="font-size:24px">The app</h2>
@@ -879,11 +879,17 @@ PRIVACY = """<main id="main">
 
     <h2 id="analytics" style="font-size:24px">Analytics and telemetry</h2>
     <p>The app collects no analytics, no usage statistics and no crash telemetry, and it contains no
-      advertising or tracking code.</p>
+      advertising or tracking code. Once a day it asks GitHub for a small file that lists the
+      newest release, so it can offer updates; that request carries nothing about you or your
+      mail, and you can switch it off in Settings → General.</p>
 
     <h2 id="website" style="font-size:24px">The website</h2>
-    <p>guvercin.email is a static site. Google Analytics 4 measures page views and estimates unique visitors. Google may process usage and device data under its own privacy
-      terms. Your light or dark theme preference is stored in your browser. Our hosting provider may
+    <p>guvercin.email is a static site. If, and only if, you choose “Allow” in the consent banner,
+      Google Analytics 4 measures page views and estimates unique visitors, with IP anonymisation
+      turned on. Google may then process usage and device data under its own privacy terms. If you
+      choose “No thanks” or ignore the banner, nothing is loaded from Google. Your choice is stored
+      in your browser; <button type="button" class="btn btn--ghost" data-consent-reset>change your
+      analytics choice</button>. Your light or dark theme preference is stored in your browser. Our hosting provider may
       keep standard server logs (IP address, browser type, requested page) for security and
       reliability. Downloads are served from GitHub; GitHub's own privacy policy applies when you
       download a release.</p>
@@ -932,9 +938,9 @@ LICENSE = f"""<main id="main">
 
     <h2 style="font-size:24px">an honest note about the words</h2>
     <p>the Commons Clause is an extra condition layered on top of Apache 2.0. Because of it, guvercin
-      is source-available rather than OSI-approved open source. We use the phrase “open source” on this
-      site in its everyday sense — the source is public and you can build it yourself — and we would
-      rather say this plainly here than bury it.</p>
+      is source-available rather than OSI-approved open source. That is why this site calls it
+      source-available: the source is public and you can build it yourself, but it is not
+      open source in the OSI sense.</p>
 
     <h2 style="font-size:24px">copyright</h2>
     <p>Copyright (c) 2026 Hidayet Erdem / Guvercin / Herdem.</p>
@@ -973,7 +979,7 @@ NOTFOUND = f"""<main id="main">
 PAGES = [
     ("index.html",
      "guvercin — free &amp; source-available desktop email client for macOS, Windows and Linux",
-     "A source-available email client for macOS, Windows and Linux. Keep mail, calendar, contacts and tasks on your own computer.",
+     "A free, source-available email client for macOS, Windows and Linux. Keep your mail, calendar, contacts and tasks in one app, on your own computer.",
      "index.html", INDEX, JSONLD, True),
     ("download.html",
      "download guvercin — macOS, Windows and Linux",
@@ -986,7 +992,7 @@ PAGES = [
      "native window. see what guvercin does, then download it free.",
      "features.html", FEATURES, "", True),
     ("open-source.html",
-     "open source — guvercin",
+     "source available — guvercin",
      "guvercin is public source you can read, build and contribute to: Tauri, Rust, React and "
      "SQLite. see the repository, the roadmap and how to help.",
      "open-source.html", OPEN_SOURCE, "", True),
@@ -1013,6 +1019,6 @@ PAGES = [
     ("404.html",
      "page not found — guvercin",
      "that page does not exist on guvercin.email. head back to the home page, or download the free "
-     "and open source guvercin email client for macOS, Windows and Linux.",
+     "and source-available guvercin email client for macOS, Windows and Linux.",
      "404.html", NOTFOUND, '<meta name="robots" content="noindex">\n', False),
 ]
