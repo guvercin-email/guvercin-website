@@ -146,11 +146,12 @@ INDEX = f"""<main id="main">
       </div>
       <div class="reveal">
         <h2>email that feels like a desktop app</h2>
-        <p>full IMAP folder management, live mail rules with dry-run preview, inline quick reply
-          with quote folding, and an Outbox queue manager — alongside a reading pane and per-account
-          theme you can tune to your liking.</p>
+        <p>cross-folder conversation threading, IMAP IDLE push sync, an Attachments Hub,
+          Waiting For follow-up tracking, MBOX/.eml archive import, dark-mode HTML email
+          readability, and full IMAP folder management with live mail rules.</p>
         <p>search runs against the local database, which means it also runs on a train with no
-          signal. so do your attachments and inline images.</p>
+          signal — alongside OpenPGP key management, full encrypted backups, and optional
+          localhost-only local AI (Ollama).</p>
         <p><a href="features.html">see all features →</a></p>
       </div>
     </div>
@@ -272,8 +273,8 @@ DOWNLOAD = f"""<main id="main">
 <section class="section section--alt" id="whats-new">
   <div class="wrap">
     <h2>What’s new in {VERSION}</h2>
-    <p>Live mail rules with dry-run preview, full IMAP folder management, inline quick reply and quote folding, multi-account notifications with Ctrl/Cmd+1–9 account switching, and an Outbox queue manager.</p>
-    <p>Also new across 0.3.0 and 0.4.0: encrypted <code>.guvercin-backup</code> profile export and restore, a guided setup wizard, SQLCipher and TLS/privacy hardening, 64 interface languages, and fast keyboard shortcuts (<code>J</code>/<code>K</code>/<code>E</code>/<code>S</code>, <code>G</code> <code>I</code>/<code>S</code>/<code>D</code>/<code>T</code>).</p>
+    <p>Cross-folder conversation threading, IMAP IDLE push sync, an Attachments Hub, Waiting For reply tracking, MBOX and <code>.eml</code> archive import, dark-mode HTML email readability, full encrypted profile backup &amp; restore, OpenPGP public key management with a local GPG bridge, optional localhost-only local AI (Ollama / OpenAI-compatible), and 100% translation parity across all 64 languages.</p>
+    <p>Also included from 0.3.0 and 0.4.0: live mail rules with dry-run preview, full IMAP folder management, inline quick reply with quote folding, multi-account notifications with Ctrl/Cmd+1–9 switching, Outbox queue manager, guided setup wizard, SQLCipher and TLS/privacy hardening, and fast keyboard shortcuts (<code>J</code>/<code>K</code>/<code>E</code>/<code>S</code>, <code>G</code> <code>I</code>/<code>S</code>/<code>D</code>/<code>T</code>).</p>
     <p>Quit guvercin and install the new package over your existing version. Replace the file if you use AppImage. Updates are installed manually.</p>
     <p><a href="{LATEST_RELEASE}" target="_blank" rel="noopener">Release notes</a> · <a href="{ASSET_BASE}/{SHA256SUMS}" target="_blank" rel="noopener">SHA256SUMS.txt</a></p>
   </div>
@@ -529,10 +530,10 @@ FEATURES = f"""<main id="main">
 
 # ======================================================== open-source.html ==
 ROADMAP = [
-    ("unified cross-account search", "planned"),
-    ("PGP support", "planned"),
-    ("more sync providers", "planned"),
-    ("signed and notarized builds", "in progress"),
+    ("unified cross-account search", "shipped"),
+    ("OpenPGP key manager &amp; GPG bridge", "shipped"),
+    ("Microsoft / Outlook OAuth2", "planned"),
+    ("signed and notarized builds &amp; auto-updater", "in progress"),
     ("a mobile companion", "planned"),
 ]
 ROADMAP_HTML = "\n      ".join(
