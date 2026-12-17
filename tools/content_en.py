@@ -101,7 +101,8 @@ INDEX = f"""<main id="main">
       <div class="card card--link reveal" data-delay="0">
         {IC_STACK}
         <h3>all your accounts in one place</h3>
-        <p>add as many IMAP and SMTP accounts as you like, or sign in to Google with one click.</p>
+        <p>add as many IMAP and SMTP accounts as you like, switch with Ctrl/Cmd+1–9, and get
+          multi-account notifications — or sign in to Google with one click.</p>
       </div>
       <div class="card card--link reveal" data-delay="1">
         {IC_CAL}
@@ -111,7 +112,8 @@ INDEX = f"""<main id="main">
       <div class="card card--link reveal" data-delay="2">
         {IC_LOCK}
         <h3>private by design</h3>
-        <p>messages sit in an encrypted local database on your computer, and nothing is uploaded to us.</p>
+        <p>SQLCipher-encrypted local storage, TLS and privacy hardening, encrypted
+          .guvercin-backup exports, and nothing ever uploaded to us.</p>
       </div>
       <div class="card card--link reveal" data-delay="3">
         {IC_HEART}
@@ -144,9 +146,9 @@ INDEX = f"""<main id="main">
       </div>
       <div class="reveal">
         <h2>email that feels like a desktop app</h2>
-        <p>a full folder tree you can reorder, conversation view you can switch off, and a reading
-          pane you can move to wherever you actually read. per-account theme and font size are
-          remembered, so a work account can look nothing like a personal one.</p>
+        <p>full IMAP folder management, live mail rules with dry-run preview, inline quick reply
+          with quote folding, and an Outbox queue manager — alongside a reading pane and per-account
+          theme you can tune to your liking.</p>
         <p>search runs against the local database, which means it also runs on a train with no
           signal. so do your attachments and inline images.</p>
         <p><a href="features.html">see all features →</a></p>
@@ -263,15 +265,17 @@ DOWNLOAD = f"""<main id="main">
       </div>
 
     </div>
+    <p class="small" style="margin-top:24px">Verify your download with <a href="{ASSET_BASE}/{SHA256SUMS}" target="_blank" rel="noopener">SHA256SUMS.txt</a>.</p>
   </div>
 </section>
 
 <section class="section section--alt" id="whats-new">
   <div class="wrap">
-    <h2>What’s new in 0.2.0</h2>
-    <p>Scheduled sending, a unified inbox, improved mail search and sync, and expanded calendar, contacts and task tools.</p>
-    <p>Quit Guvercin and install the new package over 0.1.0. Replace the file if you use AppImage. Updates are installed manually.</p>
-    <p><a href="{LATEST_RELEASE}">Release notes</a></p>
+    <h2>What’s new in {VERSION}</h2>
+    <p>Live mail rules with dry-run preview, full IMAP folder management, inline quick reply and quote folding, multi-account notifications with Ctrl/Cmd+1–9 account switching, and an Outbox queue manager.</p>
+    <p>Also new across 0.3.0 and 0.4.0: encrypted <code>.guvercin-backup</code> profile export and restore, a guided setup wizard, SQLCipher and TLS/privacy hardening, 64 interface languages, and fast keyboard shortcuts (<code>J</code>/<code>K</code>/<code>E</code>/<code>S</code>, <code>G</code> <code>I</code>/<code>S</code>/<code>D</code>/<code>T</code>).</p>
+    <p>Quit guvercin and install the new package over your existing version. Replace the file if you use AppImage. Updates are installed manually.</p>
+    <p><a href="{LATEST_RELEASE}" target="_blank" rel="noopener">Release notes</a> · <a href="{ASSET_BASE}/{SHA256SUMS}" target="_blank" rel="noopener">SHA256SUMS.txt</a></p>
   </div>
 </section>
 
@@ -397,30 +401,31 @@ def feature(anchor, title, media, paragraphs, bullets=None, flip=False):
 FEATURES_BODY = "".join([
     feature("mail", "an inbox that behaves",
             shot("mail", "the mail view with the folder tree, message list and reading pane side by side"),
-            ["several IMAP and SMTP accounts side by side, each with its own local database. a full "
-             "folder tree you can reorder, custom label ordering, and a choice of how unread counts "
-             "appear.",
-             "conversation view on or off, an adjustable reading pane, and per-account theme and font "
-             "size. search — including a structured advanced search — keeps working when you are "
-             "offline."],
-            ["open .eml files directly — guvercin registers as a handler for message/rfc822 files",
-             "export a message as .eml or raw RFC822",
-             "block a sender, with the rule stored locally",
+            ["several IMAP and SMTP accounts side by side, each with its own local database, "
+             "multi-account notifications, and instant Ctrl/Cmd+1–9 account switching. full IMAP "
+             "folder management lets you create, rename, delete and reorder folders, with custom "
+             "label ordering and flexible unread counts.",
+             "conversation view with automatic quote folding, an adjustable reading pane, live mail "
+             "rules with dry-run preview, and per-account theme and font size. search — including a "
+             "structured advanced search — keeps working when you are offline."],
+            ["live mail rules with dry-run preview and local spam/sender blocking",
+             "full IMAP folder management directly from the sidebar",
+             "open .eml files directly and export messages as .eml or raw RFC822",
              "print a message"]),
     feature("sign-in", "one click for Google, plain IMAP for everyone else",
             shot("signin", "the add-an-account dialog offering Google sign-in above a manual email and password form"),
-            ["“continue with Google” runs an OAuth2 (XOAUTH2) PKCE flow in your system browser, so your "
-             "password is never typed into guvercin and no token ever passes through the interface. the "
-             "app ships with a working OAuth client, so it works out of the box.",
+            ["a guided setup wizard walks you through adding your first account. “continue with "
+             "Google” runs an OAuth2 (XOAUTH2) PKCE flow in your system browser, so your password is "
+             "never typed into guvercin and no token ever passes through the interface.",
              "for everything else, guvercin probes your provider’s servers from your address and lets "
              "you override host, port and encryption by hand. it works with Gmail, Outlook and Hotmail, "
              "Yandex, iCloud, Fastmail and self-hosted servers."],
             flip=True),
     feature("composer", "write properly",
             shot("composer", "a popped-out compose window with a formatting ribbon, address fields and two attached files"),
-            ["a rich-text WYSIWYG editor with a formatting ribbon, drag &amp; drop attachments, and a "
-             "compose window you can pop out into its own native window. drafts save locally and can "
-             "be sent later.",
+            ["reply in place with inline quick reply and quote folding, or open the rich-text WYSIWYG "
+             "editor with a formatting ribbon, drag &amp; drop attachments and a pop-out native "
+             "window. drafts save locally and queued sends are managed in the Outbox queue manager.",
              "right-click any file in your file manager and choose “send with guvercin” to start a "
              "message with it already attached — registered automatically on Windows and Linux. on "
              "macOS, drag the file onto the window or use Open With."]),
@@ -444,8 +449,9 @@ FEATURES_BODY = "".join([
             shot("offline", "the network panel reporting the internet as offline, with the message list still readable behind it"),
             ["mailboxes sync into a local database, so mail, attachments, inline images and search all "
              "keep working with no connection.",
-             "anything you do offline is queued and replayed when you are back, and you can trigger a "
-             "full or per-mailbox sync whenever you want."]),
+             "outbound messages wait safely in the Outbox queue manager and everything you do offline "
+             "is replayed when you are back. you can trigger a full or per-mailbox sync whenever you "
+             "want."]),
     feature("appearance", "make it yours",
             shot("appearance", "the appearance settings with light, dark and follow-system theme cards above a font picker"),
             ["light and dark themes plus follow-the-system, and custom themes you can import from a "
@@ -458,12 +464,18 @@ FEATURES_BODY = "".join([
             flip=True),
     feature("keyboard", "every shortcut is yours to change",
             shot("keyboard", "the shortcuts settings listing mail and navigation shortcuts with keycaps and toggles"),
-            ["shortcuts are grouped into mail actions, navigation and tabs, view and layout, compose "
+            ["fly through your inbox with single-key actions (J/K to move, E to archive, S to star), "
+             "go-to chords (G then I/S/D/T for Inbox, Sent, Drafts and Trash), and Ctrl/Cmd+1–9 to "
+             "switch accounts.",
+             "shortcuts are grouped into mail actions, navigation and tabs, view and layout, compose "
              "and application, and every single one can be rebound or switched off."]),
     feature("privacy", "designed so we never see anything",
             shot("privacy", "the encryption setting, with stored data encrypted using AES-256 through SQLCipher and XChaCha20, switched on"),
             ["every database is SQLCipher-encrypted and cached files are sealed with "
-             "XChaCha20-Poly1305. that cannot be switched off. the operating system’s credential store holds the key. See SECURITY.md for details.",
+             "XChaCha20-Poly1305, backed by TLS and privacy hardening across the mail engine. that "
+             "cannot be switched off, and the operating system’s credential store holds the key. you "
+             "can also export and restore your entire profile as an encrypted .guvercin-backup file. "
+             "See SECURITY.md for details.",
              "remote images are not loaded until you ask for them, so opening a message tells the "
              "sender nothing. there is no telemetry, no crash reporting and no advertising anywhere "
              "in the app. when you uninstall, guvercin offers to erase its local data — or to keep "
@@ -472,11 +484,11 @@ FEATURES_BODY = "".join([
 ])
 
 KEYCAPS = [
-    ("new message", ["Ctrl", "N"]), ("reply", ["Ctrl", "R"]),
-    ("reply all", ["Ctrl", "Shift", "R"]), ("forward", ["Ctrl", "Shift", "F"]),
-    ("archive", ["E"]), ("toggle read", ["Ctrl", "U"]), ("search", ["Ctrl", "F"]),
-    ("sync", ["F5"]), ("send", ["Ctrl", "Enter"]), ("save draft", ["Ctrl", "S"]),
-    ("settings", ["Ctrl", ","]), ("close tab", ["Ctrl", "W"]),
+    ("next / previous", ["J", "K"]), ("archive", ["E"]), ("star", ["S"]),
+    ("go to inbox / sent", ["G", "I / S"]), ("go to drafts / trash", ["G", "D / T"]),
+    ("switch account", ["Ctrl/Cmd", "1–9"]), ("new message", ["Ctrl", "N"]),
+    ("reply", ["Ctrl", "R"]), ("search", ["Ctrl", "F"]), ("sync", ["F5"]),
+    ("send", ["Ctrl", "Enter"]), ("settings", ["Ctrl", ","]),
 ]
 KEYCAP_HTML = "\n      ".join(
     "<li><span>" + name + "</span> " + " ".join(f"<kbd>{k}</kbd>" for k in keys) + "</li>"
@@ -691,10 +703,10 @@ FAQ_GROUPS = [
         ("Windows shows a SmartScreen warning.",
          ["choose More info, then Run anyway. same reason: the installer is not code-signed yet."]),
         ("can I use it on Linux?",
-         ["yes, with the .deb or .rpm package. you will need WebKitGTK and libsecret, which most "
-          "desktops already have."]),
-        ("how do I upgrade from 0.1.0?",
-         ["Quit Guvercin and install the new package over the existing installation. Replace the file if you use AppImage. Updates are installed manually."]),
+         ["yes, with the .deb, .rpm or AppImage package. you will need WebKitGTK and libsecret, which "
+          "most desktops already have."]),
+        ("how do I upgrade from an earlier version?",
+         ["Quit guvercin and install the new package over the existing installation. Replace the file if you use AppImage. You can also export an encrypted .guvercin-backup profile beforehand. Updates are installed manually."]),
         ("can I use guvercin at work or in my company?",
          ["yes, for internal use. the only thing you may not do is sell it or build a paid service out "
           "of it."]),

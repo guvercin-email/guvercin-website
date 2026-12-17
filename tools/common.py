@@ -15,7 +15,7 @@ LOCALES = REPO + "/tree/main/frontend/src/locales"
 CONTRIB = REPO + "/blob/main/README.md"
 
 # Keep release metadata and installer names in one place for both languages.
-VERSION = "0.2.0"
+VERSION = "0.4.0"
 LATEST_RELEASE = RELEASES + "/latest"
 ASSET_BASE = f"{RELEASES}/download/v{VERSION}"
 DMG = f"guvercin_{VERSION}_universal.dmg"
@@ -23,6 +23,7 @@ EXE = f"guvercin_{VERSION}_x64-setup.exe"
 DEB = f"guvercin_{VERSION}_amd64.deb"
 RPM = f"guvercin-{VERSION}-1.x86_64.rpm"
 APPIMAGE = f"guvercin_{VERSION}_amd64.AppImage"
+SHA256SUMS = "SHA256SUMS.txt"
 
 def shot(name, alt, eager=False, cls="frame"):
     """A screenshot of the running app, in both themes.

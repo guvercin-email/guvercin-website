@@ -86,7 +86,8 @@ INDEX = f"""<main id="main">
       <div class="card card--link reveal" data-delay="0">
         {IC_STACK}
         <h3>bütün hesapların tek yerde</h3>
-        <p>istediğin kadar IMAP ve SMTP hesabı ekle, ya da tek tıkla Google ile giriş yap.</p>
+        <p>istediğin kadar IMAP ve SMTP hesabı ekle, Ctrl/Cmd+1–9 ile anında geç ve çoklu hesap
+          bildirimleri al — ya da tek tıkla Google ile giriş yap.</p>
       </div>
       <div class="card card--link reveal" data-delay="1">
         {IC_CAL}
@@ -96,8 +97,8 @@ INDEX = f"""<main id="main">
       <div class="card card--link reveal" data-delay="2">
         {IC_LOCK}
         <h3>tasarımı gereği özel</h3>
-        <p>iletiler bilgisayarındaki şifreli yerel bir veritabanında durur; hiçbir şey bize
-          yüklenmez.</p>
+        <p>SQLCipher şifreli yerel depolama, TLS ve gizlilik güçlendirmesi, şifreli
+          .guvercin-backup yedekleme; hiçbir şey bize yüklenmez.</p>
       </div>
       <div class="card card--link reveal" data-delay="3">
         {IC_HEART}
@@ -130,9 +131,9 @@ INDEX = f"""<main id="main">
       </div>
       <div class="reveal">
         <h2>masaüstü uygulaması gibi çalışan e-posta</h2>
-        <p>sıralamasını değiştirebildiğin tam bir klasör ağacı, kapatabildiğin sohbet görünümü ve
-          gerçekten okuduğun yere taşıyabildiğin bir okuma bölmesi. tema ve yazı boyutu hesap
-          başına hatırlanır, yani iş hesabın kişisel hesabına hiç benzemek zorunda değil.</p>
+        <p>tam IMAP klasör yönetimi, deneme önizlemeli canlı e-posta kuralları, alıntı katlamalı
+          satır içi hızlı yanıt ve Giden Kutusu kuyruk yöneticisi — yanında kendine göre
+          ayarlayabileceğin okuma bölmesi ve hesap başına tema.</p>
         <p>arama yerel veritabanı üzerinde çalışır; yani sinyalin olmadığı bir trende de çalışır.
           ekleri ve satır içi görselleri de öyle.</p>
         <p><a href="features.html">bütün özellikleri gör →</a></p>
@@ -249,15 +250,17 @@ DOWNLOAD = f"""<main id="main">
       </div>
 
     </div>
+    <p class="small" style="margin-top:24px">İndirdiğin paketi <a href="{ASSET_BASE}/{SHA256SUMS}" target="_blank" rel="noopener">SHA256SUMS.txt</a> ile doğrulayabilirsin.</p>
   </div>
 </section>
 
 <section class="section section--alt" id="whats-new">
   <div class="wrap">
-    <h2>0.2.0’da neler yeni?</h2>
-    <p>Zamanlı gönderim, birleşik gelen kutusu, iyileştirilmiş arama ve eşitleme, genişletilmiş takvim, kişi ve görev araçları.</p>
-    <p>Güvercin’den çık ve 0.2.0 paketini 0.1.0’ın üzerine kur. AppImage kullanıyorsan dosyayı değiştir. Güncellemeler elle kurulur.</p>
-    <p><a href="{LATEST_RELEASE}">Yayın notları</a></p>
+    <h2>{VERSION}’da neler yeni?</h2>
+    <p>Deneme önizlemeli canlı e-posta kuralları, tam IMAP klasör yönetimi, satır içi hızlı yanıt ve alıntı katlama, çoklu hesap bildirimleri ile Ctrl/Cmd+1–9 hesap geçişi ve Giden Kutusu kuyruk yöneticisi.</p>
+    <p>0.3.0 ve 0.4.0 ile gelen diğer yenilikler: şifreli <code>.guvercin-backup</code> profil dışa/içe aktarımı, rehberli kurulum sihirbazı, SQLCipher ve TLS/gizlilik güçlendirmesi, 64 arayüz dili ve hızlı klavye kısayolları (<code>J</code>/<code>K</code>/<code>E</code>/<code>S</code>, <code>G</code> <code>I</code>/<code>S</code>/<code>D</code>/<code>T</code>).</p>
+    <p>Güvercin’den çık ve {VERSION} paketini mevcut kurulumun üzerine kur. AppImage kullanıyorsan dosyayı değiştir. Güncellemeler elle kurulur.</p>
+    <p><a href="{LATEST_RELEASE}" target="_blank" rel="noopener">Yayın notları</a> · <a href="{ASSET_BASE}/{SHA256SUMS}" target="_blank" rel="noopener">SHA256SUMS.txt</a></p>
   </div>
 </section>
 
@@ -383,31 +386,33 @@ def feature(anchor, title, media, paragraphs, bullets=None, flip=False):
 
 FEATURES_BODY = "".join([
     feature("mail", "uslu duran bir gelen kutusu",
-            shot("mail", "klasör ağacı, ileti listesi ve okuma bölmesinin yan yana durduğu posta görünümü"),
-            ["birden fazla IMAP ve SMTP hesabı yan yana, her biri kendi yerel veritabanıyla. "
-             "sıralamasını değiştirebildiğin tam bir klasör ağacı, özel etiket sıralaması ve "
-             "okunmamış sayılarının nasıl görüneceğine dair bir seçim.",
-             "sohbet görünümü açık ya da kapalı, ayarlanabilir bir okuma bölmesi, hesap başına tema "
-             "ve yazı boyutu. arama — yapılandırılmış gelişmiş arama dahil — çevrimdışıyken de "
-             "çalışmaya devam eder."],
-            [".eml dosyalarını doğrudan aç — guvercin message/rfc822 dosyaları için kayıtlı bir uygulamadır",
-             "bir iletiyi .eml ya da ham RFC822 olarak dışa aktar",
-             "bir göndereni engelle, kural yerelde saklanır",
+            shot("mail", "klasör ağacı, ileti listesi ve okuma bölmesinin yan yana durduğu e-posta görünümü"),
+            ["birden fazla IMAP ve SMTP hesabı yan yana, her biri kendi yerel veritabanı, çoklu "
+             "hesap bildirimleri ve Ctrl/Cmd+1–9 ile anında hesap geçişiyle. tam IMAP klasör "
+             "yönetimiyle klasör oluşturabilir, yeniden adlandırabilir, silebilir ve "
+             "sıralayabilirsin.",
+             "otomatik alıntı katlamalı sohbet görünümü, ayarlanabilir okuma bölmesi, deneme "
+             "önizlemeli canlı e-posta kuralları, hesap başına tema ve yazı boyutu. arama — "
+             "yapılandırılmış gelişmiş arama dahil — çevrimdışıyken de çalışmaya devam eder."],
+            ["deneme önizlemeli canlı e-posta kuralları ve yerel Spam / gönderen engelleme",
+             "kenar çubuğundan doğrudan tam IMAP klasör yönetimi",
+             ".eml dosyalarını doğrudan aç ve iletileri .eml ya da ham RFC822 olarak dışa aktar",
              "iletiyi yazdır"]),
     feature("sign-in", "Google için tek tık, diğer herkes için düz IMAP",
             shot("signin", "elle e-posta ve parola girişinin üstünde Google ile giriş sunan hesap ekleme penceresi"),
-            ["“Google ile devam et”, sistem tarayıcında bir OAuth2 (XOAUTH2) PKCE akışı çalıştırır; "
-             "yani parolan guvercin'e hiç yazılmaz ve hiçbir jeton arayüzden geçmez. uygulama çalışan "
-             "bir OAuth istemcisiyle geliyor, o yüzden kutudan çıktığı gibi çalışır.",
+            ["rehberli kurulum sihirbazı ilk hesabını eklerken adım adım yol gösterir. “Google ile "
+             "devam et”, sistem tarayıcında bir OAuth2 (XOAUTH2) PKCE akışı çalıştırır; yani "
+             "parolan guvercin'e hiç yazılmaz ve hiçbir jeton arayüzden geçmez.",
              "diğer her şey için guvercin adresinden yola çıkıp sağlayıcının sunucularını yoklar; "
              "sunucu, port ve şifrelemeyi elle değiştirmene de izin verir. Gmail, Outlook ve Hotmail, "
              "Yandex, iCloud, Fastmail ve kendi sunucularınla çalışır."],
             flip=True),
     feature("composer", "düzgün yaz",
             shot("composer", "biçimlendirme şeridi, adres alanları ve iki ekli dosyası olan ayrı pencerede yazma ekranı"),
-            ["biçimlendirme şeritli zengin metin editörü, sürükle bırak ekler ve ayrı bir yerel "
-             "pencereye çıkarabildiğin bir yazma ekranı. taslaklar yerelde kaydedilir ve sonra "
-             "gönderilebilir.",
+            ["alıntı katlamalı satır içi hızlı yanıtla konunun içinde yanıtla ya da biçimlendirme "
+             "şeritli zengin metin editörünü, sürükle bırak ekleri ve ayrı pencerede yazma ekranını "
+             "kullan. taslaklar yerelde kaydedilir, bekleyen gönderimler Giden Kutusu kuyruk "
+             "yöneticisinde yönetilir.",
              "dosya yöneticinde herhangi bir dosyaya sağ tıklayıp “guvercin ile gönder”i seçerek o "
              "dosya ekliyken bir ileti başlat — Windows ve Linux'ta otomatik olarak kaydedilir. "
              "macOS'te dosyayı pencereye sürükle ya da Birlikte Aç'ı kullan."]),
@@ -426,12 +431,13 @@ FEATURES_BODY = "".join([
             ["birden fazla görev listesi, tamamlananları tek dokunuşla temizleme ve Google Görevler "
              "eşitlemesi — yani o e-postayla ilgili yapman gereken şey, e-postanın yanında duruyor."],
             flip=True),
-    feature("offline", "uçakta da çalışan bir posta uygulaması",
+    feature("offline", "uçakta da çalışan bir e-posta uygulaması",
             shot("offline", "internetin çevrimdışı olduğunu bildiren ağ paneli, arkasında ileti listesi hâlâ okunabilir durumda"),
-            ["posta kutuları yerel bir veritabanına eşitlenir; böylece postan, eklerin, satır içi "
+            ["e-posta kutuları yerel bir veritabanına eşitlenir; böylece e-postan, eklerin, satır içi "
              "görsellerin ve arama bağlantı olmadan da çalışmaya devam eder.",
-             "çevrimdışıyken yaptığın her şey kuyruğa alınır ve döndüğünde tekrar oynatılır; istediğin "
-             "an tam ya da posta kutusu bazında eşitleme başlatabilirsin."]),
+             "giden iletiler Giden Kutusu kuyruk yöneticisinde güvenle bekler ve çevrimdışıyken "
+             "yaptığın her şey döndüğünde tekrar oynatılır; istediğin an tam ya da klasör bazında "
+             "Eşitle başlatabilirsin."]),
     feature("appearance", "kendine göre ayarla",
             shot("appearance", "açık, koyu ve sistemi izle tema kartlarının altında yazı tipi seçicisini gösteren görünüm ayarları"),
             ["açık ve koyu temalar, artı sistemi izleme, ve dosyadan içe aktarabildiğin özel temalar. "
@@ -443,13 +449,19 @@ FEATURES_BODY = "".join([
                      "…ve 40 tane daha"],
             flip=True),
     feature("keyboard", "her kısayol senin, değiştirebilirsin",
-            shot("keyboard", "tuş görselleri ve anahtarlarıyla posta ve gezinme kısayollarını listeleyen kısayol ayarları"),
-            ["kısayollar posta işlemleri, gezinme ve sekmeler, görünüm ve yerleşim, yazma ve uygulama "
-             "diye gruplanmıştır; her biri tek tek yeniden atanabilir ya da kapatılabilir."]),
+            shot("keyboard", "tuş görselleri ve anahtarlarıyla e-posta ve gezinme kısayollarını listeleyen kısayol ayarları"),
+            ["tek tuşluk işlemlerle gelen kutusunda hızla gez (J/K ile ileri/geri, E ile arşivle, S "
+             "ile yıldızla), G ardından I/S/D/T ile Gelen Kutusu, Gönderilenler, Taslaklar ve Çöp "
+             "Kutusuna atla, Ctrl/Cmd+1–9 ile hesap değiştir.",
+             "kısayollar e-posta işlemleri, gezinme ve sekmeler, görünüm ve yerleşim, yazma ve "
+             "uygulama diye gruplanmıştır; her biri tek tek yeniden atanabilir ya da kapatılabilir."]),
     feature("privacy", "hiçbir şey görmeyelim diye tasarlandı",
             shot("privacy", "saklanan verinin SQLCipher ve XChaCha20 üzerinden AES-256 ile şifrelendiğini gösteren, açık konumdaki şifreleme ayarı"),
-            ["her veritabanı SQLCipher ile şifrelidir, önbelleğe alınan dosyalar da "
-             "XChaCha20-Poly1305 ile mühürlenir; bu kapatılamaz. anahtar işletim sisteminin anahtarlığında saklanır. Ayrıntılar SECURITY.md'de.",
+            ["her veritabanı SQLCipher ile şifrelidir, önbelleğe alınan dosyalar XChaCha20-Poly1305 "
+             "ile mühürlenir ve e-posta motoru genelinde TLS ve gizlilik güçlendirmesi uygulanır; bu "
+             "kapatılamaz. anahtar işletim sisteminin anahtarlığında saklanır. ayrıca tüm profilini "
+             "şifreli .guvercin-backup dosyası olarak dışa aktarıp geri yükleyebilirsin. Ayrıntılar "
+             "SECURITY.md'de.",
              "uzak görseller sen istemeden yüklenmez; yani bir iletiyi açmak gönderene hiçbir şey "
              "söylemez. uygulamanın hiçbir yerinde telemetri, çökme raporu ya da reklam yoktur. "
              "kaldırırken guvercin yerel verini silmeyi önerir — ya da yeniden kurulum için "
@@ -458,11 +470,11 @@ FEATURES_BODY = "".join([
 ])
 
 KEYCAPS = [
-    ("yeni ileti", ["Ctrl", "N"]), ("yanıtla", ["Ctrl", "R"]),
-    ("tümünü yanıtla", ["Ctrl", "Shift", "R"]), ("ilet", ["Ctrl", "Shift", "F"]),
-    ("arşivle", ["E"]), ("okundu işaretle", ["Ctrl", "U"]), ("ara", ["Ctrl", "F"]),
-    ("eşitle", ["F5"]), ("gönder", ["Ctrl", "Enter"]), ("taslağı kaydet", ["Ctrl", "S"]),
-    ("ayarlar", ["Ctrl", ","]), ("sekmeyi kapat", ["Ctrl", "W"]),
+    ("sonraki / önceki", ["J", "K"]), ("arşivle", ["E"]), ("yıldızla", ["S"]),
+    ("gelen / gönderilen", ["G", "I / S"]), ("taslak / çöp", ["G", "D / T"]),
+    ("hesap değiştir", ["Ctrl/Cmd", "1–9"]), ("yeni ileti", ["Ctrl", "N"]),
+    ("yanıtla", ["Ctrl", "R"]), ("ara", ["Ctrl", "F"]), ("Eşitle", ["F5"]),
+    ("gönder", ["Ctrl", "Enter"]), ("ayarlar", ["Ctrl", ","]),
 ]
 KEYCAP_HTML = "\n      ".join(
     "<li><span>" + name + "</span> " + " ".join(f"<kbd>{k}</kbd>" for k in keys) + "</li>"
@@ -676,10 +688,10 @@ FAQ_GROUPS = [
         ("Windows bir SmartScreen uyarısı gösteriyor.",
          ["Ek bilgi, sonra Yine de çalıştır'ı seç. sebebi aynı: yükleyici henüz kod imzalı değil."]),
         ("Linux'ta kullanabilir miyim?",
-         ["evet, .deb ya da .rpm paketiyle. WebKitGTK ve libsecret gerekiyor, ki çoğu masaüstünde "
-          "zaten var."]),
-        ("0.1.0’dan nasıl yükseltirim?",
-         ["Güvercin’den çık ve yeni paketi mevcut kurulumun üzerine kur. AppImage kullanıyorsan dosyayı değiştir. Güncellemeler elle kurulur."]),
+         ["evet, .deb, .rpm ya da AppImage paketiyle. WebKitGTK ve libsecret gerekiyor, ki çoğu "
+          "masaüstünde zaten var."]),
+        ("önceki sürümden nasıl yükseltirim?",
+         ["Güvercin’den çık ve yeni paketi mevcut kurulumun üzerine kur. AppImage kullanıyorsan dosyayı değiştir. İstersen öncesinde şifreli .guvercin-backup profil yedeği alabilirsin. Güncellemeler elle kurulur."]),
         ("guvercin'i işte ya da şirketimde kullanabilir miyim?",
          ["evet, kurum içi kullanım için. yapamayacağın tek şey onu satmak ya da üzerine ücretli bir "
           "hizmet kurmak."]),

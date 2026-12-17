@@ -95,12 +95,12 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
       </div>
       <div class="reveal">
         <h2>an inbox that behaves</h2>
-        <p>several IMAP and SMTP accounts side by side, each with its own local database. a full folder tree you can reorder, custom label ordering, and a choice of how unread counts appear.</p>
-        <p>conversation view on or off, an adjustable reading pane, and per-account theme and font size. search — including a structured advanced search — keeps working when you are offline.</p>
+        <p>several IMAP and SMTP accounts side by side, each with its own local database, multi-account notifications, and instant Ctrl/Cmd+1–9 account switching. full IMAP folder management lets you create, rename, delete and reorder folders, with custom label ordering and flexible unread counts.</p>
+        <p>conversation view with automatic quote folding, an adjustable reading pane, live mail rules with dry-run preview, and per-account theme and font size. search — including a structured advanced search — keeps working when you are offline.</p>
         <ul>
-          <li>open .eml files directly — guvercin registers as a handler for message/rfc822 files</li>
-          <li>export a message as .eml or raw RFC822</li>
-          <li>block a sender, with the rule stored locally</li>
+          <li>live mail rules with dry-run preview and local spam/sender blocking</li>
+          <li>full IMAP folder management directly from the sidebar</li>
+          <li>open .eml files directly and export messages as .eml or raw RFC822</li>
           <li>print a message</li>
         </ul>
       </div>
@@ -111,7 +111,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
       </div>
       <div class="reveal">
         <h2>one click for Google, plain IMAP for everyone else</h2>
-        <p>“continue with Google” runs an OAuth2 (XOAUTH2) PKCE flow in your system browser, so your password is never typed into guvercin and no token ever passes through the interface. the app ships with a working OAuth client, so it works out of the box.</p>
+        <p>a guided setup wizard walks you through adding your first account. “continue with Google” runs an OAuth2 (XOAUTH2) PKCE flow in your system browser, so your password is never typed into guvercin and no token ever passes through the interface.</p>
         <p>for everything else, guvercin probes your provider’s servers from your address and lets you override host, port and encryption by hand. it works with Gmail, Outlook and Hotmail, Yandex, iCloud, Fastmail and self-hosted servers.</p>
       </div>
     </div>
@@ -121,7 +121,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
       </div>
       <div class="reveal">
         <h2>write properly</h2>
-        <p>a rich-text WYSIWYG editor with a formatting ribbon, drag &amp; drop attachments, and a compose window you can pop out into its own native window. drafts save locally and can be sent later.</p>
+        <p>reply in place with inline quick reply and quote folding, or open the rich-text WYSIWYG editor with a formatting ribbon, drag &amp; drop attachments and a pop-out native window. drafts save locally and queued sends are managed in the Outbox queue manager.</p>
         <p>right-click any file in your file manager and choose “send with guvercin” to start a message with it already attached — registered automatically on Windows and Linux. on macOS, drag the file onto the window or use Open With.</p>
       </div>
     </div>
@@ -161,7 +161,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
       <div class="reveal">
         <h2>a plane-friendly mail client</h2>
         <p>mailboxes sync into a local database, so mail, attachments, inline images and search all keep working with no connection.</p>
-        <p>anything you do offline is queued and replayed when you are back, and you can trigger a full or per-mailbox sync whenever you want.</p>
+        <p>outbound messages wait safely in the Outbox queue manager and everything you do offline is replayed when you are back. you can trigger a full or per-mailbox sync whenever you want.</p>
       </div>
     </div>
     <div class="split split--flip feature-section" id="appearance">
@@ -186,6 +186,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
       </div>
       <div class="reveal">
         <h2>every shortcut is yours to change</h2>
+        <p>fly through your inbox with single-key actions (J/K to move, E to archive, S to star), go-to chords (G then I/S/D/T for Inbox, Sent, Drafts and Trash), and Ctrl/Cmd+1–9 to switch accounts.</p>
         <p>shortcuts are grouped into mail actions, navigation and tabs, view and layout, compose and application, and every single one can be rebound or switched off.</p>
       </div>
     </div>
@@ -195,7 +196,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
       </div>
       <div class="reveal">
         <h2>designed so we never see anything</h2>
-        <p>every database is SQLCipher-encrypted and cached files are sealed with XChaCha20-Poly1305. that cannot be switched off. the operating system’s credential store holds the key. See SECURITY.md for details.</p>
+        <p>every database is SQLCipher-encrypted and cached files are sealed with XChaCha20-Poly1305, backed by TLS and privacy hardening across the mail engine. that cannot be switched off, and the operating system’s credential store holds the key. you can also export and restore your entire profile as an encrypted .guvercin-backup file. See SECURITY.md for details.</p>
         <p>remote images are not loaded until you ask for them, so opening a message tells the sender nothing. there is no telemetry, no crash reporting and no advertising anywhere in the app. when you uninstall, guvercin offers to erase its local data — or to keep it for a reinstall.</p>
       </div>
     </div>
@@ -206,18 +207,18 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
   <div class="wrap">
     <h2>the defaults, if you never change a thing</h2>
     <ul class="keycaps" style="margin-top:24px">
+      <li><span>next / previous</span> <kbd>J</kbd> <kbd>K</kbd></li>
+      <li><span>archive</span> <kbd>E</kbd></li>
+      <li><span>star</span> <kbd>S</kbd></li>
+      <li><span>go to inbox / sent</span> <kbd>G</kbd> <kbd>I / S</kbd></li>
+      <li><span>go to drafts / trash</span> <kbd>G</kbd> <kbd>D / T</kbd></li>
+      <li><span>switch account</span> <kbd>Ctrl/Cmd</kbd> <kbd>1–9</kbd></li>
       <li><span>new message</span> <kbd>Ctrl</kbd> <kbd>N</kbd></li>
       <li><span>reply</span> <kbd>Ctrl</kbd> <kbd>R</kbd></li>
-      <li><span>reply all</span> <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>R</kbd></li>
-      <li><span>forward</span> <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>F</kbd></li>
-      <li><span>archive</span> <kbd>E</kbd></li>
-      <li><span>toggle read</span> <kbd>Ctrl</kbd> <kbd>U</kbd></li>
       <li><span>search</span> <kbd>Ctrl</kbd> <kbd>F</kbd></li>
       <li><span>sync</span> <kbd>F5</kbd></li>
       <li><span>send</span> <kbd>Ctrl</kbd> <kbd>Enter</kbd></li>
-      <li><span>save draft</span> <kbd>Ctrl</kbd> <kbd>S</kbd></li>
       <li><span>settings</span> <kbd>Ctrl</kbd> <kbd>,</kbd></li>
-      <li><span>close tab</span> <kbd>Ctrl</kbd> <kbd>W</kbd></li>
     </ul>
   </div>
 </section>
@@ -232,7 +233,7 @@ if(want!==here&&location.protocol.indexOf("http")===0){location.replace(want==="
       <a class="btn btn--secondary btn--lg" href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">view on GitHub</a>
     </div>
     <p class="small"><a href="https://try.guvercin.email" target="_blank" rel="noopener">or try it in your browser first →</a></p>
-    <p class="small">macOS · Windows · Linux — version 0.2.0</p>
+    <p class="small">macOS · Windows · Linux — version 0.4.0</p>
   </div>
 </section>
 <footer class="site-footer">
