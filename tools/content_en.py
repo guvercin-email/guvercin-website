@@ -273,9 +273,9 @@ DOWNLOAD = f"""<main id="main">
 <section class="section section--alt" id="whats-new">
   <div class="wrap">
     <h2>What’s new in {VERSION}</h2>
-    <p>One-click <strong>Microsoft / Outlook OAuth2</strong> sign-in (Entra ID PKCE + XOAUTH2 IMAP &amp; SMTP for personal Outlook/Hotmail/Live and Microsoft 365 work/school accounts), plus two deep reliability and security hardening waves across OAuth token rotation, IMAP/IDLE/SMTP, SQLCipher migrations, RFC 5545 calendar recurrence, Tauri IPC, focus trapping, and 64-language translation parity.</p>
-    <p>Also included from 0.4.0 and 0.5.0: cross-folder conversation threading, IMAP IDLE push sync, Attachments Hub, Waiting For reply tracking, MBOX and <code>.eml</code> import, dark-mode HTML email readability, full encrypted profile backup &amp; restore, OpenPGP public key management with a local GPG bridge, optional localhost-only local AI (Ollama), live mail rules with dry-run preview, and Outbox queue manager.</p>
-    <p>Quit guvercin and install the new package over your existing version. Replace the file if you use AppImage. Updates are installed manually.</p>
+    <p><strong>Signed in-app auto-updates</strong> (Minisign-verified <code>latest.json</code> with progress bar and one-click install in Settings), <strong>Mail Storage Analyzer &amp; Cache Cleanup</strong>, <strong>Thunderbird &amp; Apple Mail local archive auto-detection</strong>, <strong>OpenPGP WKD / keys.openpgp.org key discovery</strong> with in-message GPG decrypt &amp; signature verification, and ready-to-use <strong>Homebrew, Winget, AUR, and Flatpak</strong> packaging manifests.</p>
+    <p>Also included from 0.5.0 and 0.6.0: one-click Microsoft / Outlook OAuth2, cross-folder conversation threading, IMAP IDLE push sync, Attachments Hub, Waiting For reply tracking, MBOX/<code>.eml</code> import, dark-mode HTML email readability, full encrypted profile backup &amp; restore, optional localhost-only local AI (Ollama), and 100% translation parity across 64 languages.</p>
+    <p>Existing users can update from Settings → Updates or install the new package over their existing version.</p>
     <p><a href="{LATEST_RELEASE}" target="_blank" rel="noopener">Release notes</a> · <a href="{ASSET_BASE}/{SHA256SUMS}" target="_blank" rel="noopener">SHA256SUMS.txt</a></p>
   </div>
 </section>
@@ -531,9 +531,9 @@ FEATURES = f"""<main id="main">
 # ======================================================== open-source.html ==
 ROADMAP = [
     ("unified cross-account search", "shipped"),
-    ("OpenPGP key manager &amp; GPG bridge", "shipped"),
+    ("OpenPGP WKD, key manager &amp; GPG decrypt/verify", "shipped"),
     ("Microsoft / Outlook OAuth2", "shipped"),
-    ("signed Tauri auto-updater", "next"),
+    ("signed Tauri auto-updater", "shipped"),
     ("signed and notarized builds", "in progress"),
     ("a mobile companion", "planned"),
 ]

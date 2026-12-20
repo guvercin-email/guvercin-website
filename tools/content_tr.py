@@ -258,9 +258,9 @@ DOWNLOAD = f"""<main id="main">
 <section class="section section--alt" id="whats-new">
   <div class="wrap">
     <h2>{VERSION}’da neler yeni?</h2>
-    <p>Tek tıkla <strong>Microsoft / Outlook OAuth2</strong> girişi (kişisel Outlook/Hotmail/Live ve kurumsal Microsoft 365 hesapları için Entra ID PKCE + XOAUTH2 IMAP/SMTP), ayrıca OAuth token rotasyonu, IMAP/IDLE/SMTP, SQLCipher geçişi, RFC 5545 takvim yinelenmesi, Tauri IPC, odak tuzağı ve 64 dil eşitliğinde kapsamlı kararlılık ve güvenlik sertleştirmeleri.</p>
-    <p>0.4.0 ve 0.5.0 ile gelen diğer yenilikler: klasörler arası konuşma dizileri, IMAP IDLE anlık eşitleme, Ekler Merkezi, Yanıt Beklenenler takibi, MBOX ve <code>.eml</code> arşiv içe aktarımı, koyu temada HTML e-posta okunabilirliği, tam şifreli profil yedekleme ve geri yükleme, yerel GPG köprülü OpenPGP ortak anahtar yönetimi, isteğe bağlı yalnızca yerel yapay zekâ (Ollama), deneme önizlemeli canlı e-posta kuralları ve Giden Kutusu kuyruk yöneticisi.</p>
-    <p>Güvercin’den çık ve {VERSION} paketini mevcut kurulumun üzerine kur. AppImage kullanıyorsan dosyayı değiştir. Güncellemeler elle kurulur.</p>
+    <p><strong>İmzalı uygulama içi otomatik güncellemeler</strong> (Minisign doğrulamalı <code>latest.json</code>, Ayarlar’da ilerleme çubuğu ve tek tık kurulum), <strong>E-posta Depolama Analizi ve Önbellek Temizleme</strong>, <strong>Thunderbird ve Apple Mail yerel arşiv otomatik algılama</strong>, <strong>OpenPGP WKD / keys.openpgp.org anahtar keşfi</strong> ile e-posta içinde doğrudan GPG şifre çözme ve imza doğrulama, ayrıca <strong>Homebrew, Winget, AUR ve Flatpak</strong> paket manifestleri.</p>
+    <p>0.5.0 ve 0.6.0 ile gelen diğer yenilikler: tek tıkla Microsoft / Outlook OAuth2, klasörler arası konuşma dizileri, IMAP IDLE anlık eşitleme, Ekler Merkezi, Yanıt Beklenenler takibi, MBOX/<code>.eml</code> içe aktarımı, koyu temada HTML e-posta okunabilirliği, tam şifreli profil yedekleme, isteğe bağlı yerel yapay zekâ (Ollama) ve 64 dilde %100 çeviri eşitliği.</p>
+    <p>Mevcut kullanıcılar Ayarlar → Güncellemeler üzerinden güncelleyebilir veya {VERSION} paketini mevcut kurulumun üzerine kurabilir.</p>
     <p><a href="{LATEST_RELEASE}" target="_blank" rel="noopener">Yayın notları</a> · <a href="{ASSET_BASE}/{SHA256SUMS}" target="_blank" rel="noopener">SHA256SUMS.txt</a></p>
   </div>
 </section>
@@ -517,9 +517,9 @@ FEATURES = f"""<main id="main">
 # ======================================================== open-source.html ==
 ROADMAP = [
     ("hesaplar arası birleşik arama", "yayınlandı"),
-    ("OpenPGP anahtar yöneticisi ve GPG köprüsü", "yayınlandı"),
+    ("OpenPGP WKD, anahtar yöneticisi ve GPG şifre çözme/doğrulama", "yayınlandı"),
     ("Microsoft / Outlook OAuth2", "yayınlandı"),
-    ("imzalı Tauri otomatik güncelleyici", "sırada"),
+    ("imzalı Tauri otomatik güncelleyici", "yayınlandı"),
     ("imzalı ve noter onaylı paketler", "üzerinde çalışılıyor"),
     ("bir mobil yardımcı uygulama", "planlanıyor"),
 ]

@@ -325,7 +325,7 @@ if __name__ == "__main__":
             )
             entries.append(
                 f"  <url>\n    <loc>{loc}</loc>\n{links}\n"
-                f"    <lastmod>2026-12-20</lastmod>\n"
+                f"    <lastmod>2026-12-21</lastmod>\n"
                 f"    <priority>{prio.get(slug, '0.6')}</priority>\n  </url>"
             )
     open(os.path.join(OUT, "sitemap.xml"), "w").write(
