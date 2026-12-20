@@ -102,7 +102,7 @@ INDEX = f"""<main id="main">
         {IC_STACK}
         <h3>all your accounts in one place</h3>
         <p>add as many IMAP and SMTP accounts as you like, switch with Ctrl/Cmd+1–9, and get
-          multi-account notifications — or sign in to Google with one click.</p>
+          multi-account notifications — or sign in to Google or Microsoft / Outlook with one click.</p>
       </div>
       <div class="card card--link reveal" data-delay="1">
         {IC_CAL}
@@ -273,8 +273,8 @@ DOWNLOAD = f"""<main id="main">
 <section class="section section--alt" id="whats-new">
   <div class="wrap">
     <h2>What’s new in {VERSION}</h2>
-    <p>Cross-folder conversation threading, IMAP IDLE push sync, an Attachments Hub, Waiting For reply tracking, MBOX and <code>.eml</code> archive import, dark-mode HTML email readability, full encrypted profile backup &amp; restore, OpenPGP public key management with a local GPG bridge, optional localhost-only local AI (Ollama / OpenAI-compatible), and 100% translation parity across all 64 languages.</p>
-    <p>Also included from 0.3.0 and 0.4.0: live mail rules with dry-run preview, full IMAP folder management, inline quick reply with quote folding, multi-account notifications with Ctrl/Cmd+1–9 switching, Outbox queue manager, guided setup wizard, SQLCipher and TLS/privacy hardening, and fast keyboard shortcuts (<code>J</code>/<code>K</code>/<code>E</code>/<code>S</code>, <code>G</code> <code>I</code>/<code>S</code>/<code>D</code>/<code>T</code>).</p>
+    <p>One-click <strong>Microsoft / Outlook OAuth2</strong> sign-in (Entra ID PKCE + XOAUTH2 IMAP &amp; SMTP for personal Outlook/Hotmail/Live and Microsoft 365 work/school accounts), plus two deep reliability and security hardening waves across OAuth token rotation, IMAP/IDLE/SMTP, SQLCipher migrations, RFC 5545 calendar recurrence, Tauri IPC, focus trapping, and 64-language translation parity.</p>
+    <p>Also included from 0.4.0 and 0.5.0: cross-folder conversation threading, IMAP IDLE push sync, Attachments Hub, Waiting For reply tracking, MBOX and <code>.eml</code> import, dark-mode HTML email readability, full encrypted profile backup &amp; restore, OpenPGP public key management with a local GPG bridge, optional localhost-only local AI (Ollama), live mail rules with dry-run preview, and Outbox queue manager.</p>
     <p>Quit guvercin and install the new package over your existing version. Replace the file if you use AppImage. Updates are installed manually.</p>
     <p><a href="{LATEST_RELEASE}" target="_blank" rel="noopener">Release notes</a> · <a href="{ASSET_BASE}/{SHA256SUMS}" target="_blank" rel="noopener">SHA256SUMS.txt</a></p>
   </div>
@@ -532,8 +532,9 @@ FEATURES = f"""<main id="main">
 ROADMAP = [
     ("unified cross-account search", "shipped"),
     ("OpenPGP key manager &amp; GPG bridge", "shipped"),
-    ("Microsoft / Outlook OAuth2", "planned"),
-    ("signed and notarized builds &amp; auto-updater", "in progress"),
+    ("Microsoft / Outlook OAuth2", "shipped"),
+    ("signed Tauri auto-updater", "next"),
+    ("signed and notarized builds", "in progress"),
     ("a mobile companion", "planned"),
 ]
 ROADMAP_HTML = "\n      ".join(

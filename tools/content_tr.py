@@ -87,7 +87,7 @@ INDEX = f"""<main id="main">
         {IC_STACK}
         <h3>bütün hesapların tek yerde</h3>
         <p>istediğin kadar IMAP ve SMTP hesabı ekle, Ctrl/Cmd+1–9 ile anında geç ve çoklu hesap
-          bildirimleri al — ya da tek tıkla Google ile giriş yap.</p>
+          bildirimleri al — ya da tek tıkla Google veya Microsoft / Outlook ile giriş yap.</p>
       </div>
       <div class="card card--link reveal" data-delay="1">
         {IC_CAL}
@@ -258,8 +258,8 @@ DOWNLOAD = f"""<main id="main">
 <section class="section section--alt" id="whats-new">
   <div class="wrap">
     <h2>{VERSION}’da neler yeni?</h2>
-    <p>Klasörler arası konuşma dizileri, IMAP IDLE anlık eşitleme, Ekler Merkezi, Yanıt Beklenenler takibi, MBOX ve <code>.eml</code> arşiv içe aktarımı, koyu temada HTML e-posta okunabilirliği, tam şifreli profil yedekleme ve geri yükleme, yerel GPG köprülü OpenPGP ortak anahtar yönetimi, isteğe bağlı yalnızca yerel yapay zekâ (Ollama / OpenAI uyumlu) ve 64 dilin tamamında %100 çeviri eşitliği.</p>
-    <p>0.3.0 ve 0.4.0 ile gelen diğer yenilikler: deneme önizlemeli canlı e-posta kuralları, tam IMAP klasör yönetimi, alıntı katlamalı satır içi hızlı yanıt, çoklu hesap bildirimleri ile Ctrl/Cmd+1–9 hesap geçişi, Giden Kutusu kuyruk yöneticisi, rehberli kurulum sihirbazı, SQLCipher ve TLS/gizlilik güçlendirmesi ve hızlı klavye kısayolları (<code>J</code>/<code>K</code>/<code>E</code>/<code>S</code>, <code>G</code> <code>I</code>/<code>S</code>/<code>D</code>/<code>T</code>).</p>
+    <p>Tek tıkla <strong>Microsoft / Outlook OAuth2</strong> girişi (kişisel Outlook/Hotmail/Live ve kurumsal Microsoft 365 hesapları için Entra ID PKCE + XOAUTH2 IMAP/SMTP), ayrıca OAuth token rotasyonu, IMAP/IDLE/SMTP, SQLCipher geçişi, RFC 5545 takvim yinelenmesi, Tauri IPC, odak tuzağı ve 64 dil eşitliğinde kapsamlı kararlılık ve güvenlik sertleştirmeleri.</p>
+    <p>0.4.0 ve 0.5.0 ile gelen diğer yenilikler: klasörler arası konuşma dizileri, IMAP IDLE anlık eşitleme, Ekler Merkezi, Yanıt Beklenenler takibi, MBOX ve <code>.eml</code> arşiv içe aktarımı, koyu temada HTML e-posta okunabilirliği, tam şifreli profil yedekleme ve geri yükleme, yerel GPG köprülü OpenPGP ortak anahtar yönetimi, isteğe bağlı yalnızca yerel yapay zekâ (Ollama), deneme önizlemeli canlı e-posta kuralları ve Giden Kutusu kuyruk yöneticisi.</p>
     <p>Güvercin’den çık ve {VERSION} paketini mevcut kurulumun üzerine kur. AppImage kullanıyorsan dosyayı değiştir. Güncellemeler elle kurulur.</p>
     <p><a href="{LATEST_RELEASE}" target="_blank" rel="noopener">Yayın notları</a> · <a href="{ASSET_BASE}/{SHA256SUMS}" target="_blank" rel="noopener">SHA256SUMS.txt</a></p>
   </div>
@@ -518,8 +518,9 @@ FEATURES = f"""<main id="main">
 ROADMAP = [
     ("hesaplar arası birleşik arama", "yayınlandı"),
     ("OpenPGP anahtar yöneticisi ve GPG köprüsü", "yayınlandı"),
-    ("Microsoft / Outlook OAuth2", "planlanıyor"),
-    ("imzalı/noter onaylı paketler ve otomatik güncelleyici", "üzerinde çalışılıyor"),
+    ("Microsoft / Outlook OAuth2", "yayınlandı"),
+    ("imzalı Tauri otomatik güncelleyici", "sırada"),
+    ("imzalı ve noter onaylı paketler", "üzerinde çalışılıyor"),
     ("bir mobil yardımcı uygulama", "planlanıyor"),
 ]
 ROADMAP_HTML = "\n      ".join(
