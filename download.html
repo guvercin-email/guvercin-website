@@ -89,7 +89,7 @@ if(want!==here&&(saved||"download.html"==="")&&location.protocol.indexOf("http")
     <div class="btn-row">
       <a class="btn btn--primary btn--lg" href="https://github.com/guvercin-email/guvercin-desktop/releases/latest" data-release-link data-os-button="long" target="_blank" rel="noopener">Download guvercin</a>
     </div>
-    <p class="small">version 0.7.0 · latest release</p>
+    <p class="small">version 0.8.0 · latest release</p>
     <p class="small"><a href="#all-downloads">not your system? see all downloads ↓</a></p>
     <p class="small">not ready to install? <a href="https://try.guvercin.email" target="_blank" rel="noopener">try guvercin online →</a></p>
   </div>
@@ -108,7 +108,7 @@ if(want!==here&&(saved||"download.html"==="")&&location.protocol.indexOf("http")
         <p>a disk image you drag into Applications. one universal build — the same file runs
           on Apple Silicon and Intel, so there is nothing to choose.</p>
         <div class="btn-row" style="flex-direction:column;align-items:stretch;gap:12px">
-          <a class="btn btn--primary" href="https://github.com/guvercin-email/guvercin-desktop/releases/download/v0.7.0/guvercin_0.7.0_universal.dmg" data-release-link target="_blank" rel="noopener">Download (.dmg)</a>
+          <a class="btn btn--primary" href="https://github.com/guvercin-email/guvercin-desktop/releases/download/v0.8.0/guvercin_0.8.0_universal.dmg" data-release-link target="_blank" rel="noopener">Download (.dmg)</a>
         </div>
         <p class="small" style="margin-top:16px">format: .dmg</p>
       </div>
@@ -120,7 +120,7 @@ if(want!==here&&(saved||"download.html"==="")&&location.protocol.indexOf("http")
         <p>an NSIS installer that puts guvercin in your Start menu and registers it for mailto:
           links if you want it to.</p>
         <div class="btn-row" style="flex-direction:column;align-items:stretch;gap:12px">
-          <a class="btn btn--primary" href="https://github.com/guvercin-email/guvercin-desktop/releases/download/v0.7.0/guvercin_0.7.0_x64-setup.exe" data-release-link target="_blank" rel="noopener">Installer (.exe)</a>
+          <a class="btn btn--primary" href="https://github.com/guvercin-email/guvercin-desktop/releases/download/v0.8.0/guvercin_0.8.0_x64-setup.exe" data-release-link target="_blank" rel="noopener">Installer (.exe)</a>
         </div>
         <p class="small" style="margin-top:16px">format: .exe · Windows may show a SmartScreen
           warning because the installer is not code-signed yet — choose More info → Run anyway.</p>
@@ -133,25 +133,25 @@ if(want!==here&&(saved||"download.html"==="")&&location.protocol.indexOf("http")
         <p>native packages for the two common families. you will need WebKitGTK 4.1 and libsecret,
           which most desktops already ship.</p>
         <div class="btn-row" style="flex-direction:column;align-items:stretch;gap:12px">
-          <a class="btn btn--primary" href="https://github.com/guvercin-email/guvercin-desktop/releases/download/v0.7.0/guvercin_0.7.0_amd64.deb" data-release-link target="_blank" rel="noopener">Debian / Ubuntu (.deb)</a>
-          <a class="btn btn--secondary" href="https://github.com/guvercin-email/guvercin-desktop/releases/download/v0.7.0/guvercin-0.7.0-1.x86_64.rpm" data-release-link target="_blank" rel="noopener">Fedora / RHEL (.rpm)</a>
-          <a class="btn btn--secondary" href="https://github.com/guvercin-email/guvercin-desktop/releases/download/v0.7.0/guvercin_0.7.0_amd64.AppImage" target="_blank" rel="noopener">AppImage</a>
+          <a class="btn btn--primary" href="https://github.com/guvercin-email/guvercin-desktop/releases/download/v0.8.0/guvercin_0.8.0_amd64.deb" data-release-link target="_blank" rel="noopener">Debian / Ubuntu (.deb)</a>
+          <a class="btn btn--secondary" href="https://github.com/guvercin-email/guvercin-desktop/releases/download/v0.8.0/guvercin-0.8.0-1.x86_64.rpm" data-release-link target="_blank" rel="noopener">Fedora / RHEL (.rpm)</a>
+          <a class="btn btn--secondary" href="https://github.com/guvercin-email/guvercin-desktop/releases/download/v0.8.0/guvercin_0.8.0_amd64.AppImage" target="_blank" rel="noopener">AppImage</a>
         </div>
         <p class="small" style="margin-top:16px">formats: .deb, .rpm and AppImage</p>
       </div>
 
     </div>
-    <p class="small" style="margin-top:24px">Verify your download with <a href="https://github.com/guvercin-email/guvercin-desktop/releases/download/v0.7.0/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a>.</p>
+    <p class="small" style="margin-top:24px">Verify your download with <a href="https://github.com/guvercin-email/guvercin-desktop/releases/download/v0.8.0/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a>.</p>
   </div>
 </section>
 
 <section class="section section--alt" id="whats-new">
   <div class="wrap">
-    <h2>What’s new in 0.7.0</h2>
-    <p><strong>Signed in-app auto-updates</strong> (Minisign-verified <code>latest.json</code> with progress bar and one-click install in Settings), <strong>Mail Storage Analyzer &amp; Cache Cleanup</strong>, <strong>Thunderbird &amp; Apple Mail local archive auto-detection</strong>, <strong>OpenPGP WKD / keys.openpgp.org key discovery</strong> with in-message GPG decrypt &amp; signature verification, and ready-to-use <strong>Homebrew, Winget, AUR, and Flatpak</strong> packaging manifests.</p>
-    <p>Also included from 0.5.0 and 0.6.0: one-click Microsoft / Outlook OAuth2, cross-folder conversation threading, IMAP IDLE push sync, Attachments Hub, Waiting For reply tracking, MBOX/<code>.eml</code> import, dark-mode HTML email readability, full encrypted profile backup &amp; restore, optional localhost-only local AI (Ollama), and 100% translation parity across 64 languages.</p>
+    <h2>What’s new in 0.8.0</h2>
+    <p><strong>Diacritic-insensitive SQLite FTS5 full-text search</strong> with BM25 relevance ranking and clean message preview snippets, a dedicated <strong>Newsletter &amp; Subscription Hub</strong> (RFC 8058 one-click unsubscribe + bulk sender cleanup), <strong>Automated Scheduled Local Encrypted Backups</strong> (daily/weekly/monthly with OS-keychain passphrase storage and retention pruning), and <strong>offline cryptographic S/MIME PKCS#7 signature verification</strong>.</p>
+    <p>Also hardened in 0.8.0: OpenPGP WKD identity pinning &amp; EFAIL/MDC protection, S/MIME unsigned-HTML-wrapping defense, native macOS/Windows/Linux launch-at-login, signed <code>.deb</code>/<code>.rpm</code> updater support, RTL layout &amp; CalDAV/CardDAV sync fixes, and 100% translation parity across 64 languages.</p>
     <p>Existing users can update from Settings → Updates or install the new package over their existing version.</p>
-    <p><a href="https://github.com/guvercin-email/guvercin-desktop/releases/latest" target="_blank" rel="noopener">Release notes</a> · <a href="https://github.com/guvercin-email/guvercin-desktop/releases/download/v0.7.0/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a></p>
+    <p><a href="https://github.com/guvercin-email/guvercin-desktop/releases/latest" target="_blank" rel="noopener">Release notes</a> · <a href="https://github.com/guvercin-email/guvercin-desktop/releases/download/v0.8.0/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a></p>
   </div>
 </section>
 
@@ -197,7 +197,7 @@ if(want!==here&&(saved||"download.html"==="")&&location.protocol.indexOf("http")
       <div class="card">
         <h3>Linux</h3>
         <ol class="steps">
-          <li>Install the package with <code>sudo apt install ./guvercin_0.7.0_amd64.deb</code> or <code>sudo dnf install ./guvercin-0.7.0-1.x86_64.rpm</code>. For AppImage, make the file executable and open it.</li>
+          <li>Install the package with <code>sudo apt install ./guvercin_0.8.0_amd64.deb</code> or <code>sudo dnf install ./guvercin-0.8.0-1.x86_64.rpm</code>. For AppImage, make the file executable and open it.</li>
           <li>Make sure Secret Service is running and your system keyring is unlocked.</li>
         </ol>
       </div>
@@ -253,7 +253,7 @@ npm run app:build</code></pre>
       <a class="btn btn--secondary btn--lg" href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">view on GitHub</a>
     </div>
     <p class="small"><a href="https://try.guvercin.email" target="_blank" rel="noopener">or try it in your browser first →</a></p>
-    <p class="small">macOS · Windows · Linux — version 0.7.0</p>
+    <p class="small">macOS · Windows · Linux — version 0.8.0</p>
   </div>
 </section>
 <footer class="site-footer">

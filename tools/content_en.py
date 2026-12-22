@@ -273,8 +273,8 @@ DOWNLOAD = f"""<main id="main">
 <section class="section section--alt" id="whats-new">
   <div class="wrap">
     <h2>What’s new in {VERSION}</h2>
-    <p><strong>Signed in-app auto-updates</strong> (Minisign-verified <code>latest.json</code> with progress bar and one-click install in Settings), <strong>Mail Storage Analyzer &amp; Cache Cleanup</strong>, <strong>Thunderbird &amp; Apple Mail local archive auto-detection</strong>, <strong>OpenPGP WKD / keys.openpgp.org key discovery</strong> with in-message GPG decrypt &amp; signature verification, and ready-to-use <strong>Homebrew, Winget, AUR, and Flatpak</strong> packaging manifests.</p>
-    <p>Also included from 0.5.0 and 0.6.0: one-click Microsoft / Outlook OAuth2, cross-folder conversation threading, IMAP IDLE push sync, Attachments Hub, Waiting For reply tracking, MBOX/<code>.eml</code> import, dark-mode HTML email readability, full encrypted profile backup &amp; restore, optional localhost-only local AI (Ollama), and 100% translation parity across 64 languages.</p>
+    <p><strong>Diacritic-insensitive SQLite FTS5 full-text search</strong> with BM25 relevance ranking and clean message preview snippets, a dedicated <strong>Newsletter &amp; Subscription Hub</strong> (RFC 8058 one-click unsubscribe + bulk sender cleanup), <strong>Automated Scheduled Local Encrypted Backups</strong> (daily/weekly/monthly with OS-keychain passphrase storage and retention pruning), and <strong>offline cryptographic S/MIME PKCS#7 signature verification</strong>.</p>
+    <p>Also hardened in {VERSION}: OpenPGP WKD identity pinning &amp; EFAIL/MDC protection, S/MIME unsigned-HTML-wrapping defense, native macOS/Windows/Linux launch-at-login, signed <code>.deb</code>/<code>.rpm</code> updater support, RTL layout &amp; CalDAV/CardDAV sync fixes, and 100% translation parity across 64 languages.</p>
     <p>Existing users can update from Settings → Updates or install the new package over their existing version.</p>
     <p><a href="{LATEST_RELEASE}" target="_blank" rel="noopener">Release notes</a> · <a href="{ASSET_BASE}/{SHA256SUMS}" target="_blank" rel="noopener">SHA256SUMS.txt</a></p>
   </div>
