@@ -50,14 +50,12 @@
   } catch (e) {}
 </script>
 <script>
-/* Theme and language, settled before first paint so nothing flashes and nobody
-   lands in the wrong language. Both are plain preferences, stored locally.
-   Without a saved choice only the home page follows the browser language, so
-   a link to a page in the other language opens that page as linked. */
+/* Only the English home page (x-default) follows a saved choice or the browser
+   language. Every other URL, including /tr/, opens exactly as linked. */
 (function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("guvercin-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}
 try{var here="en",saved=null;try{saved=localStorage.getItem("guvercin-lang");}catch(e2){}
 var want=saved||((navigator.language||"en").toLowerCase().indexOf("tr")===0?"tr":"en");
-if(want!==here&&(saved||"download.html"==="")&&location.protocol.indexOf("http")===0){location.replace(want==="tr"?"https://guvercin.email/tr/download.html":"https://guvercin.email/download.html");}}catch(e3){}})();
+if(here==="en"&&"download.html"===""&&want==="tr"&&location.protocol.indexOf("http")===0){location.replace("https://guvercin.email/tr/");}}catch(e3){}})();
 </script>
 </head>
 <body>
@@ -227,11 +225,11 @@ if(want!==here&&(saved||"download.html"==="")&&location.protocol.indexOf("http")
 
 <section class="section section--alt">
   <div class="wrap prose">
-    <h2>build it yourself</h2>
+    <h2 id="build-commands">build it yourself</h2>
     <p>the source is public, and the app you download is the app you can compile.</p>
     <div class="code">
       <button class="copy-btn" type="button" hidden>copy</button>
-      <pre><code>git clone https://github.com/guvercin-email/guvercin-desktop.git
+      <pre tabindex="0" role="region" aria-labelledby="build-commands"><code>git clone https://github.com/guvercin-email/guvercin-desktop.git
 cd guvercin-desktop
 npm install
 npm run app:build</code></pre>

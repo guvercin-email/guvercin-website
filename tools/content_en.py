@@ -352,11 +352,11 @@ DOWNLOAD = f"""<main id="main">
 
 <section class="section section--alt">
   <div class="wrap prose">
-    <h2>build it yourself</h2>
+    <h2 id="build-commands">build it yourself</h2>
     <p>the source is public, and the app you download is the app you can compile.</p>
     <div class="code">
       <button class="copy-btn" type="button" hidden>copy</button>
-      <pre><code>git clone {REPO}.git
+      <pre tabindex="0" role="region" aria-labelledby="build-commands"><code>git clone {REPO}.git
 cd guvercin-desktop
 npm install
 npm run app:build</code></pre>
