@@ -325,20 +325,14 @@ def code_block(code, label_id, copy_label):
 
 
 # -------------------------------------------------------------- stationery --
-def postmark(top, mid, bottom):
-    """A round cancellation postmark with wavy lines. Decorative only — the
-    information in it must also appear in real text on the page."""
-    waves = (
-        '<svg class="postmark__waves" viewBox="0 0 120 60" aria-hidden="true" focusable="false">'
-        + "".join(
-            f'<path d="M0 {y} q 10 -6 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0"/>'
-            for y in (12, 24, 36, 48)
-        )
-        + "</svg>"
+def flight_bird():
+    """Animated flying guvercin pigeon in light and dark brand variants."""
+    return (
+        '<div class="hero-bird" aria-hidden="true">'
+        '<img class="mark-light" src="assets/img/guvercin-flight-light.svg" width="220" height="236" alt="" decoding="async">'
+        '<img class="mark-dark" src="assets/img/guvercin-flight-dark.svg" width="220" height="236" alt="" decoding="async">'
+        '</div>'
     )
-    return (f'<div class="postmark" aria-hidden="true"><div class="postmark__ring">'
-            f'<span class="postmark__top">{top}</span><span class="postmark__mid">{mid}</span>'
-            f'<span class="postmark__bottom">{bottom}</span></div>{waves}</div>')
 
 
 def stamp(caption="guvercin", size=""):

@@ -107,7 +107,7 @@ INDEX = f"""<main id="main">
           <li>{ext(REPO, "read the source")}</li>
         </ul>
       </div>
-      <div class="hero__aside">{postmark("guvercin.email", "v" + VERSION, RELEASE_YEAR)}</div>
+      <div class="hero__aside">{flight_bird()}</div>
     </div>
     <div class="hero__stage">
       {stage(STAGE_TABS, "screens from guvercin " + VERSION)}
@@ -205,8 +205,7 @@ DOWNLOAD = f"""<main id="main">
            btn(LATEST_RELEASE, "download guvercin", "primary", "lg", external=True,
                attrs='data-release-link data-os-button="long"'),
            btn("#packages", "every package", "quiet"),
-           note=f"version {VERSION} · not ready to install? {ext(TRY, 'try guvercin online')}."),
-       aside=postmark("v" + VERSION, "free", RELEASE_YEAR))}
+           note=f"version {VERSION} · not ready to install? {ext(TRY, 'try guvercin online')}."))}
 
 {band(sheet(folio("01", "packages"), f'''
     <h2 class="band__head">every package for {VERSION}</h2>

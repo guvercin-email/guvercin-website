@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from common import (  # noqa: E402
     OUT, SITE, REPO, RELEASES, ISSUES, TRY, VERSION, RELEASE_YEAR, LANGUAGES, WEB_LANGS,
-    actions, btn, ext, postmark, ps, stamp,
+    actions, btn, ext, ps, stamp,
 )
 import content_en  # noqa: E402
 import content_tr  # noqa: E402
@@ -200,7 +200,6 @@ def cta(mod):
       </div>
       <div class="letter__corner">
         {stamp()}
-        {postmark("guvercin.email", "v" + VERSION, RELEASE_YEAR)}
       </div>
     </div>
   </div>

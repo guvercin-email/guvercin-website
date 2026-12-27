@@ -91,7 +91,7 @@ INDEX = f"""<main id="main">
           <li>{ext(REPO, "kaynağı oku")}</li>
         </ul>
       </div>
-      <div class="hero__aside">{postmark("guvercin.email", "v" + VERSION, RELEASE_YEAR)}</div>
+      <div class="hero__aside">{flight_bird()}</div>
     </div>
     <div class="hero__stage">
       {stage(STAGE_TABS, "guvercin " + VERSION + " ekranları", "şekil")}
@@ -189,8 +189,7 @@ DOWNLOAD = f"""<main id="main">
            btn(LATEST_RELEASE, "guvercin'i indir", "primary", "lg", external=True,
                attrs='data-release-link data-os-button="long"'),
            btn("#packages", "bütün paketler", "quiet"),
-           note=f"sürüm {VERSION} · kurmaya hazır değil misin? {ext(TRY, 'guvercin’i çevrimiçi dene')}."),
-       aside=postmark("v" + VERSION, "ücretsiz", RELEASE_YEAR))}
+           note=f"sürüm {VERSION} · kurmaya hazır değil misin? {ext(TRY, 'guvercin’i çevrimiçi dene')}."))}
 
 {band(sheet(folio("01", "paketler"), f'''
     <h2 class="band__head">{VERSION} için bütün paketler</h2>

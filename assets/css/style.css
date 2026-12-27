@@ -958,40 +958,15 @@ kbd {
 .qa-group + .qa-group { margin-top: clamp(48px, 6vw, 80px); }
 
 /* ---------------------------------------------------------- stationery -- */
-/* postmark: a round cancellation with wavy lines */
-.postmark {
-  position: relative;
+/* animated flying guvercin mark in the hero */
+.hero-bird {
   display: inline-flex;
   align-items: center;
-  color: var(--stamp-ink);
-  transform: rotate(-9deg);
-  opacity: 0.92;
-}
-.postmark__ring {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  width: 128px; height: 128px;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-  outline: 1px solid currentColor;
-  outline-offset: -9px;
-  font-family: var(--mono);
-  text-align: center;
-  line-height: 1.15;
 }
-.postmark__top, .postmark__bottom { font-size: 0.56rem; letter-spacing: 0.02em; }
-.postmark__mid { margin: 6px 0; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; }
-.postmark__waves {
-  width: 120px;
-  margin-left: -26px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
+.hero-bird img {
+  width: clamp(160px, 18vw, 224px);
+  height: auto;
 }
 
 /* perforated stamp: mask punches half-holes along every edge */
@@ -1073,7 +1048,6 @@ kbd {
   align-items: flex-end;
   gap: 10px;
 }
-.letter__corner .postmark { margin-top: -30px; margin-right: 40px; }
 @media (max-width: 760px) {
   .letter { grid-template-columns: minmax(0, 1fr); }
   .letter__corner { display: none; }
