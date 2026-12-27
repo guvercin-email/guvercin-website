@@ -10,13 +10,12 @@
     var d = navigator.userAgentData;
     var p = (d && d.platform) || navigator.platform || "";
     var ua = navigator.userAgent || "";
-    var s = (p + " " + ua).toLowerCase();
-    if (s.indexOf("android") > -1) return null;
-    if (s.indexOf("win") > -1) return "windows";
-    if (s.indexOf("mac") > -1 || s.indexOf("iphone") > -1 || s.indexOf("ipad") > -1) {
-      return "macos";
-    }
-    if (s.indexOf("linux") > -1 || s.indexOf("x11") > -1) return "linux";
+    if ((d && d.mobile) || /android|iphone|ipad|ipod|cros|windows phone/i.test(p + " " + ua) ||
+        (/mac/i.test(p) && navigator.maxTouchPoints > 1)) return null;
+    var platform = p || ua;
+    if (/win32|win64|windows/i.test(platform)) return "windows";
+    if (/mac/i.test(platform)) return "macos";
+    if (/linux/i.test(platform)) return "linux";
     return null;
   }
 
@@ -29,11 +28,11 @@
       linux: "download for Linux",
       recommended: "for this computer",
       copied: "copied",
-      consentText: "May we count this visit with Google Analytics? It only measures page views. The app itself never collects anything.",
+      consentText: "may we count this visit with Google Analytics? it only measures page views. the app itself never collects anything.",
       consentLink: "privacy policy",
       consentAccept: "allow",
       consentDecline: "no thanks",
-      consentChanged: "Your analytics choice was cleared. You will be asked again."
+      consentChanged: "your analytics choice was cleared. you will be asked again."
     },
     tr: {
       macos: "macOS için indir",
@@ -41,11 +40,11 @@
       linux: "Linux için indir",
       recommended: "bu bilgisayar için",
       copied: "kopyalandı",
-      consentText: "Bu ziyareti Google Analytics ile sayabilir miyiz? Yalnızca sayfa görüntülemelerini ölçer. Uygulamanın kendisi hiçbir şey toplamaz.",
+      consentText: "bu ziyareti Google Analytics ile sayabilir miyiz? yalnızca sayfa görüntülemelerini ölçer. uygulamanın kendisi hiçbir şey toplamaz.",
       consentLink: "gizlilik politikası",
       consentAccept: "izin ver",
       consentDecline: "hayır, teşekkürler",
-      consentChanged: "Analitik tercihin silindi. Sana yeniden sorulacak."
+      consentChanged: "analitik tercihin silindi. sana yeniden sorulacak."
     }
   }[LANG];
 
@@ -91,9 +90,7 @@
   if (navToggle && panel) {
     var open = false;
 
-    var focusables = function () {
-      return panel.querySelectorAll("a[href], button:not([disabled])");
-    };
+    var links = panel.querySelectorAll("a[href]");
 
     var setOpen = function (state) {
       open = state;
@@ -101,8 +98,7 @@
       navToggle.setAttribute("aria-expanded", state ? "true" : "false");
       document.body.style.overflow = state ? "hidden" : "";
       if (state) {
-        var f = focusables();
-        if (f.length) f[0].focus();
+        if (links.length) links[0].focus();
       } else {
         navToggle.focus();
       }
@@ -119,21 +115,17 @@
         return;
       }
       if (e.key !== "Tab") return;
-      var f = focusables();
-      if (!f.length) return;
-      var first = f[0];
-      var last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
+      if (e.shiftKey && document.activeElement === navToggle) {
         e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
+        links[links.length - 1].focus();
+      } else if (!e.shiftKey && document.activeElement === links[links.length - 1]) {
         e.preventDefault();
-        first.focus();
+        navToggle.focus();
       }
     });
 
     panel.addEventListener("click", function (e) {
-      if (e.target === panel) setOpen(false);
+      if (e.target === panel || e.target.closest("a")) setOpen(false);
     });
 
     window.addEventListener("resize", function () {
@@ -142,43 +134,92 @@
   }
 
   /* ------------------------------------------------- screenshot stage -- */
-  /* [data-shot-stage] holds a role=tablist ([data-shot-tabs]) of
-     [data-shot-tab=key] buttons, the matching [data-shot-panel=key] panels and
-     [data-shot-caption=key] captions. Arrow keys, Home and End move focus. */
-  var stages = document.querySelectorAll("[data-shot-stage]");
-  for (var st = 0; st < stages.length; st++) {
-    (function (stageEl) {
-      var tabs = stageEl.querySelectorAll("[data-shot-tab]");
-      var select = function (tab, focus) {
-        var key = tab.getAttribute("data-shot-tab");
-        for (var t = 0; t < tabs.length; t++) {
-          var on = tabs[t] === tab;
-          tabs[t].setAttribute("aria-selected", on ? "true" : "false");
-          tabs[t].tabIndex = on ? 0 : -1;
+  document.querySelectorAll("[data-shot-stage]").forEach(function (stage) {
+    var tabs = Array.from(stage.querySelectorAll("[data-shot-tabs] [data-shot-tab]"));
+    var panels = stage.querySelectorAll("[data-shot-panel]");
+    var captions = stage.querySelectorAll("[data-shot-caption]");
+    var current = 0;
+    var preloadTimer;
+
+    function load(index, priority) {
+      var theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+      var image = panels[index].querySelector(".shot--" + theme);
+      image.fetchPriority = priority;
+      image.loading = "eager";
+    }
+
+    function refresh() {
+      load(current, "high");
+      clearTimeout(preloadTimer);
+      // Wait for rapid key presses to settle before fetching a neighbour.
+      if (navigator.connection && navigator.connection.saveData) return;
+      preloadTimer = setTimeout(function () {
+        load((current + 1) % tabs.length, "low");
+      }, 250);
+    }
+
+    function select(index) {
+      current = index;
+      refresh();
+      tabs.forEach(function (tab, i) {
+        var active = i === index;
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+        panels[i].hidden = captions[i].hidden = !active;
+      });
+      tabs[index].focus({ preventScroll: true });
+      tabs[index].scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { select(i); });
+      tab.addEventListener("keydown", function (e) {
+        var next;
+        switch (e.key) {
+          case "ArrowRight": next = (i + 1) % tabs.length; break;
+          case "ArrowLeft": next = (i + tabs.length - 1) % tabs.length; break;
+          case "Home": next = 0; break;
+          case "End": next = tabs.length - 1; break;
+          default: return;
         }
-        var parts = stageEl.querySelectorAll("[data-shot-panel], [data-shot-caption]");
-        for (var p = 0; p < parts.length; p++) {
-          var k = parts[p].getAttribute("data-shot-panel") || parts[p].getAttribute("data-shot-caption");
-          parts[p].hidden = k !== key;
-        }
-        if (focus) tab.focus();
-        if (tab.scrollIntoView && focus) tab.scrollIntoView({ block: "nearest", inline: "nearest" });
-      };
-      for (var i2 = 0; i2 < tabs.length; i2++) {
-        tabs[i2].addEventListener("click", function (e) { select(e.currentTarget, false); });
-        tabs[i2].addEventListener("keydown", function (e) {
-          var list = Array.prototype.slice.call(tabs);
-          var at = list.indexOf(e.currentTarget);
-          var next = null;
-          if (e.key === "ArrowRight") next = list[(at + 1) % list.length];
-          else if (e.key === "ArrowLeft") next = list[(at - 1 + list.length) % list.length];
-          else if (e.key === "Home") next = list[0];
-          else if (e.key === "End") next = list[list.length - 1];
-          if (next) { e.preventDefault(); select(next, true); }
-        });
+        e.preventDefault();
+        select(next);
+      });
+    });
+    if (toggle) toggle.addEventListener("click", refresh);
+    refresh();
+  });
+
+  /* Match the chapter crossing the reading line below the sticky header. */
+  document.querySelectorAll("[data-feature-index]").forEach(function (index) {
+    var links = Array.from(index.querySelectorAll('a[href^="#"]'));
+    var chapters = links.map(function (link) { return document.getElementById(link.hash.slice(1)); });
+    var current;
+    var pending = false;
+
+    function update() {
+      pending = false;
+      var line = Math.max(96, window.innerHeight * 0.25);
+      var next = links[0];
+      for (var i = 0; i < chapters.length; i++) {
+        if (chapters[i].getBoundingClientRect().top > line) break;
+        next = links[i];
       }
-    })(stages[st]);
-  }
+      if (current === next) return;
+      if (current) current.removeAttribute("aria-current");
+      current = next;
+      current.setAttribute("aria-current", "true");
+    }
+
+    function schedule() {
+      if (!pending) window.requestAnimationFrame(update);
+      pending = true;
+    }
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("load", schedule);
+    update();
+  });
 
   /* --------------------------------------------------- en / tr toggle -- */
   /* Record the choice so the redirect in the page head stops guessing. */
@@ -218,32 +259,32 @@
   var copyButtons = document.querySelectorAll(".copy-btn");
   for (var m = 0; m < copyButtons.length; m++) {
     (function (btn) {
+      var label = btn.textContent;
+      var timer;
       btn.hidden = false;
+      btn.setAttribute("aria-live", "polite");
+      function done() {
+        clearTimeout(timer);
+        btn.textContent = T.copied;
+        timer = setTimeout(function () { btn.textContent = label; }, 1600);
+      }
       btn.addEventListener("click", function () {
         var pre = btn.parentNode.querySelector("pre");
-        if (!pre) return;
-        var text = pre.textContent;
-        var done = function () {
-          var was = btn.textContent;
-          btn.textContent = T.copied;
-          setTimeout(function () {
-            btn.textContent = was;
-          }, 1600);
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, function () {});
-        } else {
-          var ta = document.createElement("textarea");
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
+        function fallback() {
+          // Leave the commands selected for manual copy if permission is denied.
+          var selection = window.getSelection();
+          selection.selectAllChildren(pre);
           try {
-            document.execCommand("copy");
-            done();
-          } catch (e) {
-            /* nothing to do — the text is selectable by hand */
-          }
-          document.body.removeChild(ta);
+            if (document.execCommand("copy")) {
+              selection.removeAllRanges();
+              done();
+            }
+          } catch (e) { /* manual copy */ }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(pre.textContent).then(done, fallback);
+        } else {
+          fallback();
         }
       });
     })(copyButtons[m]);
@@ -302,7 +343,7 @@
     row.className = "consent__actions";
     var no = document.createElement("button");
     no.type = "button";
-    no.className = "btn btn--secondary btn--sm";
+    no.className = "btn btn--ink btn--sm";
     no.textContent = T.consentDecline;
     var yes = document.createElement("button");
     yes.type = "button";
@@ -314,6 +355,7 @@
     });
     yes.addEventListener("click", function () {
       writeConsent("granted");
+      window["ga-disable-" + window.GA_MEASUREMENT_ID] = false;
       box.parentNode.removeChild(box);
       if (window.guvercinLoadAnalytics) window.guvercinLoadAnalytics();
     });
@@ -329,6 +371,7 @@
   for (var r = 0; r < resetButtons.length; r++) {
     resetButtons[r].addEventListener("click", function (ev) {
       writeConsent(null);
+      window["ga-disable-" + window.GA_MEASUREMENT_ID] = true;
       ev.currentTarget.textContent = T.consentChanged;
       showConsentBanner();
     });

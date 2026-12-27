@@ -130,19 +130,14 @@ def ps(label, body):
 def shot(name, alt, eager=False, cls="shots"):
     """A screenshot of the running app, in both themes.
 
-    shot("mail", …) emits shot-mail-light.webp and shot-mail-dark.webp; CSS
-    shows whichever matches the page theme. A display:none image is never
-    fetched and leaves the accessibility tree, so the shared alt is read once.
-    Only the light variant can be eager (it is what shows before the theme
-    script runs).
+    Keep both variants lazy so the browser skips the CSS-hidden theme.
+    The stage promotes the visible image once the theme is known.
     """
     def one(theme):
-        first = eager and theme == "light"
-        load = "eager" if first else "lazy"
-        fetch = ' fetchpriority="high"' if first else ""
+        fetch = ' fetchpriority="high"' if eager else ""
         return (
             f'<img class="shot shot--{theme}" src="assets/img/shot-{name}-{theme}.webp" '
-            f'width="1600" height="1000" alt="{alt}" loading="{load}" '
+            f'width="1600" height="1000" alt="{alt}" loading="lazy" '
             f'decoding="async"{fetch}>'
         )
 
@@ -166,8 +161,8 @@ def stage(tabs, tablist_label, fig_label="fig.", uid="stage"):
     """The interactive desktop window on the home page.
 
     tabs: [(key, tab_label, alt, caption), …] — key is the screenshot stem.
-    The first tab is selected and eager; the rest are `hidden` and lazy, so
-    they cost nothing until a visitor flips to them.
+    The first tab is selected. JS prioritizes its current theme and warms
+    the next tab while the remaining panels stay hidden and lazy.
 
     Hooks for assets/js/main.js:
       [data-shot-stage]                the figure

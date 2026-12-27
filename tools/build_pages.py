@@ -94,7 +94,7 @@ def head(mod, page, title, desc, extra=""):
 (function(){{document.documentElement.classList.add("js");try{{var t=localStorage.getItem("guvercin-theme");if(!t){{t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}}document.documentElement.setAttribute("data-theme",t);}}catch(e){{}}
 try{{var here="{mod.LANG}",saved=null;try{{saved=localStorage.getItem("guvercin-lang");}}catch(e2){{}}
 var want=saved||((navigator.language||"en").toLowerCase().indexOf("tr")===0?"tr":"en");
-if(here==="en"&&"{slug}"===""&&want==="tr"&&location.protocol.indexOf("http")===0){{location.replace("{SITE}/tr/");}}}}catch(e3){{}}}})();
+if(here==="en"&&"{slug}"===""&&want==="tr"&&location.protocol.indexOf("http")===0){{location.replace("/tr/"+location.search+location.hash);}}}}catch(e3){{}}}})();
 </script>
 {extra}</head>
 <body>
