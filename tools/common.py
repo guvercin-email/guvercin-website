@@ -326,11 +326,11 @@ def code_block(code, label_id, copy_label):
 
 # -------------------------------------------------------------- stationery --
 def flight_bird():
-    """Animated flying guvercin pigeon in light and dark brand variants."""
+    """Geometric guvercin mascot holding a yellow envelope, in light and dark variants."""
     return (
         '<div class="hero-bird" aria-hidden="true">'
-        '<img class="mark-light" src="assets/img/guvercin-flight-light.svg" width="220" height="236" alt="" decoding="async">'
-        '<img class="mark-dark" src="assets/img/guvercin-flight-dark.svg" width="220" height="236" alt="" decoding="async">'
+        '<img class="mark-light" src="assets/img/guvercin-mascot-light.webp" width="248" height="187" alt="" decoding="async">'
+        '<img class="mark-dark" src="assets/img/guvercin-mascot-dark.webp" width="248" height="187" alt="" decoding="async">'
         '</div>'
     )
 

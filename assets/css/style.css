@@ -958,14 +958,14 @@ kbd {
 .qa-group + .qa-group { margin-top: clamp(48px, 6vw, 80px); }
 
 /* ---------------------------------------------------------- stationery -- */
-/* animated flying guvercin mark in the hero */
+/* geometric guvercin mascot in the hero */
 .hero-bird {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 .hero-bird img {
-  width: clamp(160px, 18vw, 224px);
+  width: clamp(170px, 20vw, 248px);
   height: auto;
 }
 
