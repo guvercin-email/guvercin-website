@@ -23,11 +23,13 @@
 <meta name="twitter:title" content="özellikler — guvercin">
 <meta name="twitter:description" content="posta, takvim, kişiler, görevler, çevrimdışı eşitleme, 64 dil ve değiştirilebilir kısayollar, tek bir yerel pencerede. guvercin ne yapar, gör ve ücretsiz indir.">
 <meta name="twitter:image" content="https://guvercin.email/assets/img/og-card.png">
-<meta name="theme-color" content="#4A4B4B">
+<meta name="theme-color" content="#FBF7EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1D1B18" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../assets/fonts/HankenGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/style.css">
 <!-- Google Analytics 4 loads only after the visitor accepts it in the consent banner
      (assets/js/main.js). Without a stored "granted" choice nothing is requested from Google. -->
@@ -60,304 +62,282 @@ if(here==="en"&&"features.html"===""&&want==="tr"&&location.protocol.indexOf("ht
 </head>
 <body>
 <a class="skip-link" href="#main">içeriğe geç</a>
-<header class="site-header">
-  <div class="wrap site-header__inner">
-    <a class="brand" href="index.html" aria-label="guvercin ana sayfa"><img class="brand__mark--light" src="../assets/img/logo-mark-light.svg" width="34" height="32" alt=""><img class="brand__mark--dark" src="../assets/img/logo-mark-dark.svg" width="34" height="32" alt=""><span>guvercin</span></a>
-    <nav class="nav" aria-label="main">
-      <ul><li><a href="features.html" aria-current="page">Özellikler</a></li><li><a href="download.html">İndir</a></li><li><a href="open-source.html">Kaynak Kodu</a></li><li><a href="faq.html">SSS</a></li><li><a href="contact.html">İletişim</a></li></ul>
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="brand" href="index.html" aria-label="guvercin ana sayfa"><img class="mark-light" src="../assets/img/logo-mark-light.svg" width="30" height="28" alt=""><img class="mark-dark" src="../assets/img/logo-mark-dark.svg" width="30" height="28" alt=""><span class="brand__word">guvercin</span></a>
+    <nav class="nav" aria-label="ana menü">
+      <ul><li><a href="features.html" aria-current="page">özellikler</a></li><li><a href="download.html">indir</a></li><li><a href="open-source.html">kaynak</a></li><li><a href="faq.html">sss</a></li><li><a href="contact.html">iletişim</a></li></ul>
     </nav>
-    <div class="header-actions">
-      <a class="btn btn--secondary btn--sm try-link" href="https://try.guvercin.email" target="_blank" rel="noopener">Çevrimiçi dene</a>
-      <a class="icon-btn github-link" href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener" aria-label="guvercin GitHub'da"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
-      <button class="icon-btn theme-toggle" type="button" aria-label="temayı değiştir"><svg class="icon-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg><svg class="icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8Z"/></svg></button>
-      <button class="icon-btn nav-toggle" type="button" aria-label="menü" aria-expanded="false" aria-controls="mobile-menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg></button>
-      <a class="btn btn--primary btn--sm" href="download.html">İndir</a>
+    <div class="masthead__tools">
+      <div class="lang-toggle" role="group" aria-label="dil"><a href="/features.html" hreflang="en" lang="en" data-lang-link="en">en</a><span aria-hidden="true">/</span><a href="/tr/features.html" hreflang="tr" lang="tr" data-lang-link="tr" aria-current="true">tr</a></div>
+      <button class="tool theme-toggle" type="button" aria-label="açık ve koyu tema arasında geç"><svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg><svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8Z"/></svg></button>
+      <a class="tool tool--gh" href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener" aria-label="guvercin GitHub'da"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a class="btn btn--primary btn--sm masthead__cta" href="download.html">indir</a>
+      <button class="tool nav-toggle" type="button" aria-label="menü" aria-expanded="false" aria-controls="mobile-menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
     </div>
   </div>
 </header>
 <div class="mobile-panel" id="mobile-menu" hidden>
-  <ul><li><a href="features.html" aria-current="page">Özellikler</a></li><li><a href="download.html">İndir</a></li><li><a href="open-source.html">Kaynak Kodu</a></li><li><a href="faq.html">SSS</a></li><li><a href="contact.html">İletişim</a></li><li><a href="https://try.guvercin.email" target="_blank" rel="noopener">Çevrimiçi dene</a></li><li><a href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">GitHub</a></li></ul>
+  <ul><li><a href="features.html" aria-current="page">özellikler</a></li><li><a href="download.html">indir</a></li><li><a href="open-source.html">kaynak</a></li><li><a href="faq.html">sss</a></li><li><a href="contact.html">iletişim</a></li><li><a href="https://try.guvercin.email" target="_blank" rel="noopener">çevrimiçi dene</a></li><li><a href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">github</a></li></ul>
 </div>
 <main id="main">
 
-<section class="section section--tight">
+<header class="intro">
   <div class="wrap">
-    <h1>guvercin'in yaptığı her şey</h1>
-    <p class="lede">bir posta uygulaması, bir takvim, bir adres defteri ve bir görev listesi —
-      tek bir yerel pencerede, kendi makinende.</p>
-    <nav aria-label="bu sayfadaki özellikler" style="margin-top:32px">
-      <ul class="anchor-list">
-        <li><a href="#mail">posta</a></li><li><a href="#sign-in">giriş</a></li><li><a href="#composer">yazma</a></li><li><a href="#calendar">takvim</a></li><li><a href="#contacts">kişiler</a></li><li><a href="#tasks">görevler</a></li><li><a href="#offline">çevrimdışı</a></li><li><a href="#appearance">görünüm</a></li><li><a href="#keyboard">klavye</a></li><li><a href="#privacy">gizlilik</a></li>
-      </ul>
-    </nav>
+    <div class="sheet">
+      <div class="sheet__margin"><p class="folio"><span class="folio__t">özellikler</span></p></div>
+      <div class="sheet__body">
+        <h1 class="intro__title">guvercin'in yaptığı her şey</h1>
+        <p class="lede">bir posta uygulaması, bir takvim, bir adres defteri ve bir görev listesi — tek bir yerel pencerede, kendi makinende. aşağıdaki her görüntü gerçek 0.9.0 uygulamasından.</p>
+        
+      </div>
+    </div>
   </div>
+</header>
+
+
+<section class="band">
+<div class="wrap">
+<div class="sheet sheet--sticky">
+  <div class="sheet__margin"><nav aria-label="bu sayfadaki bölümler"><ol class="index" data-feature-index><li><a href="#mail"><span>posta</span></a></li><li><a href="#sign-in"><span>giriş</span></a></li><li><a href="#composer"><span>yazma</span></a></li><li><a href="#calendar"><span>takvim</span></a></li><li><a href="#contacts"><span>kişiler</span></a></li><li><a href="#tasks"><span>görevler</span></a></li><li><a href="#offline"><span>çevrimdışı</span></a></li><li><a href="#appearance"><span>görünüm</span></a></li><li><a href="#keyboard"><span>klavye</span></a></li><li><a href="#privacy"><span>gizlilik</span></a></li></ol></nav></div>
+  <div class="sheet__body">
+<article class="chapter" id="mail">
+  <div class="chapter__head">
+    <div><p class="folio"><span class="folio__n">01</span><span class="folio__t">posta</span></p><h2 class="mt-s">uslu duran bir gelen kutusu</h2></div>
+    <div class="chapter__text"><p>birden fazla IMAP ve SMTP hesabı yan yana, her biri kendi yerel veritabanıyla; hepsi için bildirimler ve Ctrl/Cmd+1–9 ile geçiş. tam IMAP klasör yönetimi: klasör oluştur, yeniden adlandır, sil ve sırala; etiket sırası ve okunmamış sayıları da senin elinde.</p><p>otomatik alıntı katlamalı sohbet görünümü, ayarlanabilir okuma bölmesi, hesap başına tema ve yazı boyutu. arama — yapılandırılmış gelişmiş arama dahil — çevrimdışıyken de çalışır.</p></div>
+  </div>
+  <div class="reveal"><div class="window">
+  <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — posta</span></div>
+  <div class="window__view"><div class="shots"><img class="shot shot--light" src="../assets/img/shot-mail-light.webp" width="1600" height="1000" alt="klasör ağacı, ileti listesi ve okuma bölmesinin yan yana durduğu e-posta görünümü" loading="lazy" decoding="async"><img class="shot shot--dark" src="../assets/img/shot-mail-dark.webp" width="1600" height="1000" alt="klasör ağacı, ileti listesi ve okuma bölmesinin yan yana durduğu e-posta görünümü" loading="lazy" decoding="async"></div></div>
+</div></div>
+  <ul class="ruled"><li>deneme önizlemeli canlı e-posta kuralları, yerel spam ve gönderen engelleme</li><li>kenar çubuğundan doğrudan klasör yönetimi</li><li>.eml dosyalarını doğrudan aç; iletileri .eml ya da ham RFC822 olarak dışa aktar</li><li>iletiyi yazdır</li></ul>
+</article>
+<article class="chapter" id="sign-in">
+  <div class="chapter__head">
+    <div><p class="folio"><span class="folio__n">02</span><span class="folio__t">giriş</span></p><h2 class="mt-s">Google için tek tık, diğer herkes için düz IMAP</h2></div>
+    <div class="chapter__text"><p>rehberli kurulum ilk hesabında sana eşlik eder. “Google ile devam et”, sistem tarayıcında bir OAuth2 (XOAUTH2) PKCE akışı çalıştırır; yani parolan guvercin'e hiç yazılmaz.</p><p>diğer her şey için guvercin adresinden yola çıkıp sağlayıcının sunucularını yoklar; sunucu, port ve şifrelemeyi elle değiştirebilirsin: Gmail, Outlook ve Hotmail, Yandex, iCloud, Fastmail, kendi sunucun.</p></div>
+  </div>
+  <div class="reveal"><div class="window">
+  <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — giriş</span></div>
+  <div class="window__view"><div class="shots"><img class="shot shot--light" src="../assets/img/shot-signin-light.webp" width="1600" height="1000" alt="elle e-posta ve parola girişinin üstünde Google ile giriş sunan hesap ekleme penceresi" loading="lazy" decoding="async"><img class="shot shot--dark" src="../assets/img/shot-signin-dark.webp" width="1600" height="1000" alt="elle e-posta ve parola girişinin üstünde Google ile giriş sunan hesap ekleme penceresi" loading="lazy" decoding="async"></div></div>
+</div></div>
+  
+</article>
+<article class="chapter" id="composer">
+  <div class="chapter__head">
+    <div><p class="folio"><span class="folio__n">03</span><span class="folio__t">yazma</span></p><h2 class="mt-s">düzgün yaz</h2></div>
+    <div class="chapter__text"><p>satır içi hızlı yanıtla konunun içinde yanıtla ya da biçimlendirme şeritli zengin metin editörünü, sürükle bırak ekleri ve ayrı pencereyi kullan. taslaklar yerelde kaydedilir; bekleyen gönderimler giden kutusunda bekler.</p><p>herhangi bir dosyaya sağ tıklayıp “guvercin ile gönder”i seç, dosya ekli bir ileti açılsın — Windows ve Linux'ta otomatik kaydedilir. macOS'te dosyayı pencereye sürükle ya da Birlikte Aç'ı kullan.</p></div>
+  </div>
+  <div class="reveal"><div class="window">
+  <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — yazma</span></div>
+  <div class="window__view"><div class="shots"><img class="shot shot--light" src="../assets/img/shot-composer-light.webp" width="1600" height="1000" alt="biçimlendirme şeridi, adres alanları ve iki ekli dosyası olan ayrı pencerede yazma ekranı" loading="lazy" decoding="async"><img class="shot shot--dark" src="../assets/img/shot-composer-dark.webp" width="1600" height="1000" alt="biçimlendirme şeridi, adres alanları ve iki ekli dosyası olan ayrı pencerede yazma ekranı" loading="lazy" decoding="async"></div></div>
+</div></div>
+  
+</article>
+<article class="chapter" id="calendar">
+  <div class="chapter__head">
+    <div><p class="folio"><span class="folio__n">04</span><span class="folio__t">takvim</span></p><h2 class="mt-s">haftan, aynı pencerede</h2></div>
+    <div class="chapter__text"><p>hesap başına birden fazla takvim, kendi sunucuna CalDAV eşitlemesi, Google Takvim eşitlemesi ve .ics içe/dışa aktarımı.</p><p>başka bir sekmede değil, postanın yanında durur; bütün mesele de bu.</p></div>
+  </div>
+  <div class="reveal"><div class="window">
+  <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — takvim</span></div>
+  <div class="window__view"><div class="shots"><img class="shot shot--light" src="../assets/img/shot-calendar-light.webp" width="1600" height="1000" alt="yerleşik takvimin renkli etkinlikler içeren ay görünümü" loading="lazy" decoding="async"><img class="shot shot--dark" src="../assets/img/shot-calendar-dark.webp" width="1600" height="1000" alt="yerleşik takvimin renkli etkinlikler içeren ay görünümü" loading="lazy" decoding="async"></div></div>
+</div></div>
+  
+</article>
+<article class="chapter" id="contacts">
+  <div class="chapter__head">
+    <div><p class="folio"><span class="folio__n">05</span><span class="folio__t">kişiler</span></p><h2 class="mt-s">gerçekten senin olan bir adres defteri</h2></div>
+    <div class="chapter__text"><p>kişi listeleri ve gruplar, vCard içe/dışa aktarımı ve Google Kişiler eşitlemesi.</p><p>gönderen avatarları ileti açılırken çözülür, adresler sen yazarken tamamlanır.</p></div>
+  </div>
+  <div class="reveal"><div class="window">
+  <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — kişiler</span></div>
+  <div class="window__view"><div class="shots"><img class="shot shot--light" src="../assets/img/shot-contacts-light.webp" width="1600" height="1000" alt="aranabilir liste ve kişi detay panelinin bulunduğu kişiler görünümü" loading="lazy" decoding="async"><img class="shot shot--dark" src="../assets/img/shot-contacts-dark.webp" width="1600" height="1000" alt="aranabilir liste ve kişi detay panelinin bulunduğu kişiler görünümü" loading="lazy" decoding="async"></div></div>
+</div></div>
+  
+</article>
+<article class="chapter" id="tasks">
+  <div class="chapter__head">
+    <div><p class="folio"><span class="folio__n">06</span><span class="folio__t">görevler</span></p><h2 class="mt-s">postanın yanında yapılacaklar</h2></div>
+    <div class="chapter__text"><p>birden fazla görev listesi, bitenleri tek dokunuşla temizleme ve Google Görevler eşitlemesi — o e-postayla ilgili yapman gereken şey, e-postanın yanında durur.</p></div>
+  </div>
+  <div class="reveal"><div class="window">
+  <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — görevler</span></div>
+  <div class="window__view"><div class="shots"><img class="shot shot--light" src="../assets/img/shot-tasks-light.webp" width="1600" height="1000" alt="yan yana üç görev listesi, kimi maddeler tamamlanmış" loading="lazy" decoding="async"><img class="shot shot--dark" src="../assets/img/shot-tasks-dark.webp" width="1600" height="1000" alt="yan yana üç görev listesi, kimi maddeler tamamlanmış" loading="lazy" decoding="async"></div></div>
+</div></div>
+  
+</article>
+<article class="chapter" id="offline">
+  <div class="chapter__head">
+    <div><p class="folio"><span class="folio__n">07</span><span class="folio__t">çevrimdışı</span></p><h2 class="mt-s">uçakta da çalışan bir e-posta uygulaması</h2></div>
+    <div class="chapter__text"><p>posta kutuları yerel bir veritabanına eşitlenir; posta, ekler, satır içi görseller ve arama bağlantı olmadan da çalışır.</p><p>giden posta giden kutusunda güvenle bekler, çevrimdışıyken yaptığın her şey döndüğünde tekrar oynatılır. istediğin an tam ya da klasör bazında eşitleme başlatabilirsin.</p></div>
+  </div>
+  <div class="reveal"><div class="window">
+  <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — çevrimdışı</span></div>
+  <div class="window__view"><div class="shots"><img class="shot shot--light" src="../assets/img/shot-offline-light.webp" width="1600" height="1000" alt="internetin çevrimdışı olduğunu bildiren ağ paneli, arkasında ileti listesi hâlâ okunabilir durumda" loading="lazy" decoding="async"><img class="shot shot--dark" src="../assets/img/shot-offline-dark.webp" width="1600" height="1000" alt="internetin çevrimdışı olduğunu bildiren ağ paneli, arkasında ileti listesi hâlâ okunabilir durumda" loading="lazy" decoding="async"></div></div>
+</div></div>
+  
+</article>
+<article class="chapter" id="appearance">
+  <div class="chapter__head">
+    <div><p class="folio"><span class="folio__n">08</span><span class="folio__t">görünüm</span></p><h2 class="mt-s">kendine göre ayarla</h2></div>
+    <div class="chapter__text"><p>açık, koyu ya da sistemi izle — ve dosyadan içe aktarabildiğin özel temalar. uygulamayla 64 arayüz dili geliyor; hepsi depo üzerinden katkıyla geldi.</p><p>guvercin Hanken Grotesk ile gelir ve okuma yazı tipini hesap başına değiştirmene izin verir.</p></div>
+  </div>
+  <div class="reveal"><div class="window">
+  <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — görünüm</span></div>
+  <div class="window__view"><div class="shots"><img class="shot shot--light" src="../assets/img/shot-appearance-light.webp" width="1600" height="1000" alt="açık, koyu ve sistemi izle tema kartlarının altında yazı tipi seçicisini gösteren görünüm ayarları" loading="lazy" decoding="async"><img class="shot shot--dark" src="../assets/img/shot-appearance-dark.webp" width="1600" height="1000" alt="açık, koyu ve sistemi izle tema kartlarının altında yazı tipi seçicisini gösteren görünüm ayarları" loading="lazy" decoding="async"></div></div>
+</div></div>
+  <p class="langs mt-m">Türkçe · English · Deutsch · Français · Español · Português · Русский · Українська · Polski · Nederlands · Svenska · Norsk · العربية · فارسی · हिन्दी · বাংলা · ไทย · 日本語 · 한국어 · 中文 · …ve 44 dil daha</p>
+</article>
+<article class="chapter" id="keyboard">
+  <div class="chapter__head">
+    <div><p class="folio"><span class="folio__n">09</span><span class="folio__t">klavye</span></p><h2 class="mt-s">her kısayol senin, değiştirebilirsin</h2></div>
+    <div class="chapter__text"><p>tek tuşluk işlemler (J/K ile gez, E ile arşivle, S ile yıldızla), G ardından I/S/D/T ile gelen kutusu, gönderilenler, taslaklar ve çöp kutusuna atla, Ctrl/Cmd+1–9 ile hesap değiştir.</p><p>kısayollar posta, gezinme ve sekmeler, görünüm ve yerleşim, yazma ve uygulama diye gruplanır — her biri yeniden atanabilir ya da kapatılabilir.</p></div>
+  </div>
+  <div class="reveal"><div class="window">
+  <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — klavye</span></div>
+  <div class="window__view"><div class="shots"><img class="shot shot--light" src="../assets/img/shot-keyboard-light.webp" width="1600" height="1000" alt="tuş görselleri ve anahtarlarıyla e-posta ve gezinme kısayollarını listeleyen kısayol ayarları" loading="lazy" decoding="async"><img class="shot shot--dark" src="../assets/img/shot-keyboard-dark.webp" width="1600" height="1000" alt="tuş görselleri ve anahtarlarıyla e-posta ve gezinme kısayollarını listeleyen kısayol ayarları" loading="lazy" decoding="async"></div></div>
+</div></div>
+  
+</article>
+<article class="chapter" id="privacy">
+  <div class="chapter__head">
+    <div><p class="folio"><span class="folio__n">10</span><span class="folio__t">gizlilik</span></p><h2 class="mt-s">hiçbir şey görmeyelim diye tasarlandı</h2></div>
+    <div class="chapter__text"><p>her veritabanı SQLCipher ile şifrelidir, önbellekteki dosyalar XChaCha20-Poly1305 ile mühürlenir. bu kapatılamaz; anahtar işletim sisteminin anahtarlığında durur. bütün profilini şifreli bir .guvercin-backup dosyası olarak dışa aktarıp geri yükleyebilirsin.</p><p>uzak görseller sen istemeden yüklenmez; yani bir iletiyi açmak gönderene hiçbir şey söylemez. uygulamanın hiçbir yerinde telemetri, çökme raporu ya da reklam yok.</p></div>
+  </div>
+  <div class="reveal"><div class="window">
+  <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — gizlilik</span></div>
+  <div class="window__view"><div class="shots"><img class="shot shot--light" src="../assets/img/shot-privacy-light.webp" width="1600" height="1000" alt="saklanan verinin SQLCipher ve XChaCha20 üzerinden AES-256 ile şifrelendiğini gösteren, açık konumdaki şifreleme ayarı" loading="lazy" decoding="async"><img class="shot shot--dark" src="../assets/img/shot-privacy-dark.webp" width="1600" height="1000" alt="saklanan verinin SQLCipher ve XChaCha20 üzerinden AES-256 ile şifrelendiğini gösteren, açık konumdaki şifreleme ayarı" loading="lazy" decoding="async"></div></div>
+</div></div>
+  
+</article>
+
+  </div>
+</div>
+</div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="split feature-section" id="mail">
-      <div class="split__media reveal">
-        <div class="frame"><img class="shot shot--light" src="../assets/img/shot-mail-light.webp" width="1600" height="1000" alt="klasör ağacı, ileti listesi ve okuma bölmesinin yan yana durduğu e-posta görünümü" loading="lazy" decoding="async"><img class="shot shot--dark" src="../assets/img/shot-mail-dark.webp" width="1600" height="1000" alt="klasör ağacı, ileti listesi ve okuma bölmesinin yan yana durduğu e-posta görünümü" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="reveal">
-        <h2>uslu duran bir gelen kutusu</h2>
-        <p>birden fazla IMAP ve SMTP hesabı yan yana, her biri kendi yerel veritabanı, çoklu hesap bildirimleri ve Ctrl/Cmd+1–9 ile anında hesap geçişiyle. tam IMAP klasör yönetimiyle klasör oluşturabilir, yeniden adlandırabilir, silebilir ve sıralayabilirsin.</p>
-        <p>otomatik alıntı katlamalı sohbet görünümü, ayarlanabilir okuma bölmesi, deneme önizlemeli canlı e-posta kuralları, hesap başına tema ve yazı boyutu. arama — yapılandırılmış gelişmiş arama dahil — çevrimdışıyken de çalışmaya devam eder.</p>
-        <ul>
-          <li>deneme önizlemeli canlı e-posta kuralları ve yerel Spam / gönderen engelleme</li>
-          <li>kenar çubuğundan doğrudan tam IMAP klasör yönetimi</li>
-          <li>.eml dosyalarını doğrudan aç ve iletileri .eml ya da ham RFC822 olarak dışa aktar</li>
-          <li>iletiyi yazdır</li>
-        </ul>
-      </div>
-    </div>
-    <div class="split split--flip feature-section" id="sign-in">
-      <div class="split__media reveal">
-        <div class="frame"><img class="shot shot--light" src="../assets/img/shot-signin-light.webp" width="1600" height="1000" alt="elle e-posta ve parola girişinin üstünde Google ile giriş sunan hesap ekleme penceresi" loading="lazy" decoding="async"><img class="shot shot--dark" src="../assets/img/shot-signin-dark.webp" width="1600" height="1000" alt="elle e-posta ve parola girişinin üstünde Google ile giriş sunan hesap ekleme penceresi" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="reveal">
-        <h2>Google için tek tık, diğer herkes için düz IMAP</h2>
-        <p>rehberli kurulum sihirbazı ilk hesabını eklerken adım adım yol gösterir. “Google ile devam et”, sistem tarayıcında bir OAuth2 (XOAUTH2) PKCE akışı çalıştırır; yani parolan guvercin'e hiç yazılmaz ve hiçbir jeton arayüzden geçmez.</p>
-        <p>diğer her şey için guvercin adresinden yola çıkıp sağlayıcının sunucularını yoklar; sunucu, port ve şifrelemeyi elle değiştirmene de izin verir. Gmail, Outlook ve Hotmail, Yandex, iCloud, Fastmail ve kendi sunucularınla çalışır.</p>
-      </div>
-    </div>
-    <div class="split feature-section" id="composer">
-      <div class="split__media reveal">
-        <div class="frame"><img class="shot shot--light" src="../assets/img/shot-composer-light.webp" width="1600" height="1000" alt="biçimlendirme şeridi, adres alanları ve iki ekli dosyası olan ayrı pencerede yazma ekranı" loading="lazy" decoding="async"><img class="shot shot--dark" src="../assets/img/shot-composer-dark.webp" width="1600" height="1000" alt="biçimlendirme şeridi, adres alanları ve iki ekli dosyası olan ayrı pencerede yazma ekranı" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="reveal">
-        <h2>düzgün yaz</h2>
-        <p>alıntı katlamalı satır içi hızlı yanıtla konunun içinde yanıtla ya da biçimlendirme şeritli zengin metin editörünü, sürükle bırak ekleri ve ayrı pencerede yazma ekranını kullan. taslaklar yerelde kaydedilir, bekleyen gönderimler Giden Kutusu kuyruk yöneticisinde yönetilir.</p>
-        <p>dosya yöneticinde herhangi bir dosyaya sağ tıklayıp “guvercin ile gönder”i seçerek o dosya ekliyken bir ileti başlat — Windows ve Linux'ta otomatik olarak kaydedilir. macOS'te dosyayı pencereye sürükle ya da Birlikte Aç'ı kullan.</p>
-      </div>
-    </div>
-    <div class="split split--flip feature-section" id="calendar">
-      <div class="split__media reveal">
-        <div class="frame"><img class="shot shot--light" src="../assets/img/shot-calendar-light.webp" width="1600" height="1000" alt="yerleşik takvimin renkli etkinlikler içeren ay görünümü" loading="lazy" decoding="async"><img class="shot shot--dark" src="../assets/img/shot-calendar-dark.webp" width="1600" height="1000" alt="yerleşik takvimin renkli etkinlikler içeren ay görünümü" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="reveal">
-        <h2>haftan, aynı pencerede</h2>
-        <p>hesap başına birden fazla takvim, kendi sunucuna karşı CalDAV eşitlemesi, Google Takvim eşitlemesi ve .ics içe/dışa aktarımı.</p>
-        <p>başka bir sekmede değil, postanın yanında durur; bütün mesele de bu.</p>
-      </div>
-    </div>
-    <div class="split feature-section" id="contacts">
-      <div class="split__media reveal">
-        <div class="frame"><img class="shot shot--light" src="../assets/img/shot-contacts-light.webp" width="1600" height="1000" alt="aranabilir liste ve kişi detay panelinin bulunduğu kişiler görünümü" loading="lazy" decoding="async"><img class="shot shot--dark" src="../assets/img/shot-contacts-dark.webp" width="1600" height="1000" alt="aranabilir liste ve kişi detay panelinin bulunduğu kişiler görünümü" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="reveal">
-        <h2>gerçekten senin olan bir adres defteri</h2>
-        <p>kişi listeleri ve gruplar, vCard içe/dışa aktarımı ve Google Kişiler eşitlemesi.</p>
-        <p>gönderen avatarları ileti görüntülenirken çözülür, adresler sen yazarken tamamlanır.</p>
-      </div>
-    </div>
-    <div class="split split--flip feature-section" id="tasks">
-      <div class="split__media reveal">
-        <div class="frame"><img class="shot shot--light" src="../assets/img/shot-tasks-light.webp" width="1600" height="1000" alt="yan yana üç görev listesi, kimi maddeler tamamlanmış" loading="lazy" decoding="async"><img class="shot shot--dark" src="../assets/img/shot-tasks-dark.webp" width="1600" height="1000" alt="yan yana üç görev listesi, kimi maddeler tamamlanmış" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="reveal">
-        <h2>postanın yanında yapılacaklar</h2>
-        <p>birden fazla görev listesi, tamamlananları tek dokunuşla temizleme ve Google Görevler eşitlemesi — yani o e-postayla ilgili yapman gereken şey, e-postanın yanında duruyor.</p>
-      </div>
-    </div>
-    <div class="split feature-section" id="offline">
-      <div class="split__media reveal">
-        <div class="frame"><img class="shot shot--light" src="../assets/img/shot-offline-light.webp" width="1600" height="1000" alt="internetin çevrimdışı olduğunu bildiren ağ paneli, arkasında ileti listesi hâlâ okunabilir durumda" loading="lazy" decoding="async"><img class="shot shot--dark" src="../assets/img/shot-offline-dark.webp" width="1600" height="1000" alt="internetin çevrimdışı olduğunu bildiren ağ paneli, arkasında ileti listesi hâlâ okunabilir durumda" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="reveal">
-        <h2>uçakta da çalışan bir e-posta uygulaması</h2>
-        <p>e-posta kutuları yerel bir veritabanına eşitlenir; böylece e-postan, eklerin, satır içi görsellerin ve arama bağlantı olmadan da çalışmaya devam eder.</p>
-        <p>giden iletiler Giden Kutusu kuyruk yöneticisinde güvenle bekler ve çevrimdışıyken yaptığın her şey döndüğünde tekrar oynatılır; istediğin an tam ya da klasör bazında Eşitle başlatabilirsin.</p>
-      </div>
-    </div>
-    <div class="split split--flip feature-section" id="appearance">
-      <div class="split__media reveal">
-        <div class="frame"><img class="shot shot--light" src="../assets/img/shot-appearance-light.webp" width="1600" height="1000" alt="açık, koyu ve sistemi izle tema kartlarının altında yazı tipi seçicisini gösteren görünüm ayarları" loading="lazy" decoding="async"><img class="shot shot--dark" src="../assets/img/shot-appearance-dark.webp" width="1600" height="1000" alt="açık, koyu ve sistemi izle tema kartlarının altında yazı tipi seçicisini gösteren görünüm ayarları" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="reveal">
-        <h2>kendine göre ayarla</h2>
-        <p>açık ve koyu temalar, artı sistemi izleme, ve dosyadan içe aktarabildiğin özel temalar. uygulamayla birlikte 64 arayüz dili geliyor; hepsi depo üzerinden katkı olarak geldi.</p>
-        <p>guvercin Hanken Grotesk ile gelir ve okuma yazı tipini hesap başına değiştirmene izin verir.</p>
-        <ul>
-          <li>Türkçe · English · Deutsch · Français · Español · Português</li>
-          <li>Русский · Українська · Polski · Nederlands · Svenska · Norsk</li>
-          <li>العربية · فارسی · हिन्दी · বাংলা · ไทย · 日本語 · 한국어 · 中文</li>
-          <li>…ve 40 tane daha</li>
-        </ul>
-      </div>
-    </div>
-    <div class="split feature-section" id="keyboard">
-      <div class="split__media reveal">
-        <div class="frame"><img class="shot shot--light" src="../assets/img/shot-keyboard-light.webp" width="1600" height="1000" alt="tuş görselleri ve anahtarlarıyla e-posta ve gezinme kısayollarını listeleyen kısayol ayarları" loading="lazy" decoding="async"><img class="shot shot--dark" src="../assets/img/shot-keyboard-dark.webp" width="1600" height="1000" alt="tuş görselleri ve anahtarlarıyla e-posta ve gezinme kısayollarını listeleyen kısayol ayarları" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="reveal">
-        <h2>her kısayol senin, değiştirebilirsin</h2>
-        <p>tek tuşluk işlemlerle gelen kutusunda hızla gez (J/K ile ileri/geri, E ile arşivle, S ile yıldızla), G ardından I/S/D/T ile Gelen Kutusu, Gönderilenler, Taslaklar ve Çöp Kutusuna atla, Ctrl/Cmd+1–9 ile hesap değiştir.</p>
-        <p>kısayollar e-posta işlemleri, gezinme ve sekmeler, görünüm ve yerleşim, yazma ve uygulama diye gruplanmıştır; her biri tek tek yeniden atanabilir ya da kapatılabilir.</p>
-      </div>
-    </div>
-    <div class="split split--flip feature-section" id="privacy">
-      <div class="split__media reveal">
-        <div class="frame"><img class="shot shot--light" src="../assets/img/shot-privacy-light.webp" width="1600" height="1000" alt="saklanan verinin SQLCipher ve XChaCha20 üzerinden AES-256 ile şifrelendiğini gösteren, açık konumdaki şifreleme ayarı" loading="lazy" decoding="async"><img class="shot shot--dark" src="../assets/img/shot-privacy-dark.webp" width="1600" height="1000" alt="saklanan verinin SQLCipher ve XChaCha20 üzerinden AES-256 ile şifrelendiğini gösteren, açık konumdaki şifreleme ayarı" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="reveal">
-        <h2>hiçbir şey görmeyelim diye tasarlandı</h2>
-        <p>her veritabanı SQLCipher ile şifrelidir, önbelleğe alınan dosyalar XChaCha20-Poly1305 ile mühürlenir ve e-posta motoru genelinde TLS ve gizlilik güçlendirmesi uygulanır; bu kapatılamaz. anahtar işletim sisteminin anahtarlığında saklanır. ayrıca tüm profilini şifreli .guvercin-backup dosyası olarak dışa aktarıp geri yükleyebilirsin. Ayrıntılar SECURITY.md'de.</p>
-        <p>uzak görseller sen istemeden yüklenmez; yani bir iletiyi açmak gönderene hiçbir şey söylemez. uygulamanın hiçbir yerinde telemetri, çökme raporu ya da reklam yoktur. kaldırırken guvercin yerel verini silmeyi önerir — ya da yeniden kurulum için saklamayı.</p>
-      </div>
-    </div>
+
+<section class="band band--deep">
+<div class="wrap">
+<div class="sheet">
+  <div class="sheet__margin"><p class="folio"><span class="folio__t">varsayılanlar</span></p></div>
+  <div class="sheet__body">
+
+    <h2 class="band__head">hiçbir şeyi değiştirmezsen kısayollar</h2>
+    <ul class="keys"><li><span class="keys__action">sonraki / önceki</span><span class="keys__combo"><kbd>J</kbd><kbd>K</kbd></span></li><li><span class="keys__action">arşivle</span><span class="keys__combo"><kbd>E</kbd></span></li><li><span class="keys__action">yıldızla</span><span class="keys__combo"><kbd>S</kbd></span></li><li><span class="keys__action">gelen / gönderilen</span><span class="keys__combo"><kbd>G</kbd><kbd>I / S</kbd></span></li><li><span class="keys__action">taslak / çöp</span><span class="keys__combo"><kbd>G</kbd><kbd>D / T</kbd></span></li><li><span class="keys__action">hesap değiştir</span><span class="keys__combo"><kbd>Ctrl/Cmd</kbd><kbd>1–9</kbd></span></li><li><span class="keys__action">yeni ileti</span><span class="keys__combo"><kbd>Ctrl</kbd><kbd>N</kbd></span></li><li><span class="keys__action">yanıtla</span><span class="keys__combo"><kbd>Ctrl</kbd><kbd>R</kbd></span></li><li><span class="keys__action">ara</span><span class="keys__combo"><kbd>Ctrl</kbd><kbd>F</kbd></span></li><li><span class="keys__action">eşitle</span><span class="keys__combo"><kbd>F5</kbd></span></li><li><span class="keys__action">gönder</span><span class="keys__combo"><kbd>Ctrl</kbd><kbd>Enter</kbd></span></li><li><span class="keys__action">ayarlar</span><span class="keys__combo"><kbd>Ctrl</kbd><kbd>,</kbd></span></li></ul>
   </div>
+</div>
+</div>
 </section>
 
-<section class="section section--alt">
-  <div class="wrap">
-    <h2>hiçbir şeyi değiştirmezsen, varsayılanlar</h2>
-    <ul class="keycaps" style="margin-top:24px">
-      <li><span>sonraki / önceki</span> <kbd>J</kbd> <kbd>K</kbd></li>
-      <li><span>arşivle</span> <kbd>E</kbd></li>
-      <li><span>yıldızla</span> <kbd>S</kbd></li>
-      <li><span>gelen / gönderilen</span> <kbd>G</kbd> <kbd>I / S</kbd></li>
-      <li><span>taslak / çöp</span> <kbd>G</kbd> <kbd>D / T</kbd></li>
-      <li><span>hesap değiştir</span> <kbd>Ctrl/Cmd</kbd> <kbd>1–9</kbd></li>
-      <li><span>yeni ileti</span> <kbd>Ctrl</kbd> <kbd>N</kbd></li>
-      <li><span>yanıtla</span> <kbd>Ctrl</kbd> <kbd>R</kbd></li>
-      <li><span>ara</span> <kbd>Ctrl</kbd> <kbd>F</kbd></li>
-      <li><span>Eşitle</span> <kbd>F5</kbd></li>
-      <li><span>gönder</span> <kbd>Ctrl</kbd> <kbd>Enter</kbd></li>
-      <li><span>ayarlar</span> <kbd>Ctrl</kbd> <kbd>,</kbd></li>
-    </ul>
-  </div>
-</section>
 
 </main>
-<section class="cta-band on-dark">
+<section class="band band--closing" aria-labelledby="closing-title">
   <div class="wrap">
-    <h2>gelen kutunu geri almaya hazır mısın?</h2>
-    <p>ücretsiz, kaynağı açık ve uygulama hiçbir zaman eve telefon açmaz.</p>
-    <div class="btn-row">
-      <a class="btn btn--primary btn--lg" href="download.html" data-os-button="long">guvercin'i indir</a>
-      <a class="btn btn--secondary btn--lg" href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">GitHub'da incele</a>
+    <div class="letter airmail">
+      <div class="letter__body">
+        <h2 id="closing-title">gelen kutunu geri almaya hazır mısın?</h2>
+        <p class="lede">ücretsiz, kaynağı açık ve uygulama hiçbir zaman eve telefon açmaz.</p>
+        <div class="actions">
+  <a class="btn btn--primary btn--lg" href="download.html" data-os-button="long">guvercin'i indir</a><a class="btn btn--ink btn--lg" href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">kaynağı oku</a>
+  <p class="actions__note">macOS · Windows · Linux — sürüm 0.9.0</p>
+</div>
+        <p class="ps"><span class="ps__mark">not:</span> <a href="https://try.guvercin.email" target="_blank" rel="noopener">istersen önce tarayıcında dene.</a></p>
+      </div>
+      <div class="letter__corner">
+        <div class="stamp" aria-hidden="true"><div class="stamp__face"><img class="mark-light" src="../assets/img/logo-mark-light.svg" width="74" height="68" alt=""><img class="mark-dark" src="../assets/img/logo-mark-dark.svg" width="74" height="68" alt=""><span class="stamp__cap">guvercin</span></div></div>
+        <div class="postmark" aria-hidden="true"><div class="postmark__ring"><span class="postmark__top">guvercin.email</span><span class="postmark__mid">v0.9.0</span><span class="postmark__bottom">2026</span></div><svg class="postmark__waves" viewBox="0 0 120 60" aria-hidden="true" focusable="false"><path d="M0 12 q 10 -6 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0"/><path d="M0 24 q 10 -6 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0"/><path d="M0 36 q 10 -6 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0"/><path d="M0 48 q 10 -6 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0"/></svg></div>
+      </div>
     </div>
-    <p class="small"><a href="https://try.guvercin.email" target="_blank" rel="noopener">ya da önce tarayıcında dene →</a></p>
-    <p class="small">macOS · Windows · Linux — sürüm 0.9.0</p>
   </div>
 </section>
-<footer class="site-footer">
+<footer class="colophon">
   <div class="wrap">
-    <div class="footer-cols">
-      <div>
-        <h2>Ürün</h2>
-        <ul>
-          <li><a href="features.html">Özellikler</a></li>
-          <li><a href="download.html">İndir</a></li>
-          <li><a href="https://try.guvercin.email" target="_blank" rel="noopener">Çevrimiçi dene</a></li>
-          <li><a href="download.html#whats-new">Yenilikler</a></li>
-          <li><a href="https://github.com/guvercin-email/guvercin-desktop/releases" target="_blank" rel="noopener">Değişiklik günlüğü</a></li>
-        </ul>
+    <div class="colophon__grid">
+      <div class="colophon__sign">
+        <p class="colophon__word"><img class="mark-light" src="../assets/img/logo-mark-light.svg" width="34" height="32" alt=""><img class="mark-dark" src="../assets/img/logo-mark-dark.svg" width="34" height="32" alt=""><span>guvercin</span></p>
+        <p class="colophon__tag">kaynağı açık e-posta, kendi bilgisayarında.</p>
+      <div class="lang-picker">
+        <label for="lang-select">dil</label>
+        <select id="lang-select" class="lang-select">
+          <optgroup label="bu web sitesi">
+            <option value="/features.html" data-lang="en">English</option>
+            <option value="/tr/features.html" data-lang="tr" selected>Türkçe</option>
+          </optgroup>
+          <optgroup label="uygulama bunları da konuşuyor (64)">
+            <option value="" disabled>العربية</option>
+            <option value="" disabled>العربية (البحرين)</option>
+            <option value="" disabled>العربية (فلسطين)</option>
+            <option value="" disabled>Azərbaycanca</option>
+            <option value="" disabled>Български</option>
+            <option value="" disabled>বাংলা</option>
+            <option value="" disabled>Bosanski</option>
+            <option value="" disabled>Català</option>
+            <option value="" disabled>Čeština</option>
+            <option value="" disabled>Dansk</option>
+            <option value="" disabled>Deutsch</option>
+            <option value="" disabled>Ελληνικά</option>
+            <option value="" disabled>Español</option>
+            <option value="" disabled>Eesti</option>
+            <option value="" disabled>فارسی</option>
+            <option value="" disabled>Suomi</option>
+            <option value="" disabled>Filipino</option>
+            <option value="" disabled>Français</option>
+            <option value="" disabled>हिन्दी</option>
+            <option value="" disabled>Hrvatski</option>
+            <option value="" disabled>Magyar</option>
+            <option value="" disabled>Հայերեն</option>
+            <option value="" disabled>Bahasa Indonesia</option>
+            <option value="" disabled>Íslenska</option>
+            <option value="" disabled>Italiano</option>
+            <option value="" disabled>日本語</option>
+            <option value="" disabled>ქართული</option>
+            <option value="" disabled>Қазақша</option>
+            <option value="" disabled>한국어</option>
+            <option value="" disabled>Кыргызча</option>
+            <option value="" disabled>ລາວ</option>
+            <option value="" disabled>Lietuvių</option>
+            <option value="" disabled>Latviešu</option>
+            <option value="" disabled>Македонски</option>
+            <option value="" disabled>Монгол</option>
+            <option value="" disabled>Bahasa Melayu</option>
+            <option value="" disabled>မြန်မာ</option>
+            <option value="" disabled>नेपाली</option>
+            <option value="" disabled>Nederlands</option>
+            <option value="" disabled>Norsk</option>
+            <option value="" disabled>ਪੰਜਾਬੀ</option>
+            <option value="" disabled>Polski</option>
+            <option value="" disabled>پښتو</option>
+            <option value="" disabled>Português</option>
+            <option value="" disabled>Română</option>
+            <option value="" disabled>Русский</option>
+            <option value="" disabled>සිංහල</option>
+            <option value="" disabled>Slovenčina</option>
+            <option value="" disabled>Slovenščina</option>
+            <option value="" disabled>Soomaali</option>
+            <option value="" disabled>Shqip</option>
+            <option value="" disabled>Shqip (Kosovë)</option>
+            <option value="" disabled>Српски</option>
+            <option value="" disabled>Svenska</option>
+            <option value="" disabled>Kiswahili</option>
+            <option value="" disabled>ไทย</option>
+            <option value="" disabled>Türkmençe</option>
+            <option value="" disabled>Українська</option>
+            <option value="" disabled>اردو</option>
+            <option value="" disabled>Oʻzbekcha</option>
+            <option value="" disabled>Tiếng Việt</option>
+            <option value="" disabled>中文</option>
+          </optgroup>
+        </select>
+        <p class="small">web sitesi İngilizce ve Türkçe; uygulamanın kendisi 64 dille geliyor.</p>
       </div>
-      <div>
-        <h2>Proje</h2>
-        <ul>
-          <li><a href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="open-source.html#contribute">Katkıda bulun</a></li>
-          <li><a href="open-source.html#roadmap">Yol haritası</a></li>
-          <li><a href="license.html">Lisans</a></li>
-        </ul>
       </div>
-      <div>
-        <h2>Destek</h2>
-        <ul>
-          <li><a href="faq.html">SSS</a></li>
-          <li><a href="contact.html">İletişim</a></li>
-          <li><a href="https://github.com/guvercin-email/guvercin-desktop/issues" target="_blank" rel="noopener">Hata bildir</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Yasal</h2>
-        <ul>
-          <li><a href="privacy.html">Gizlilik Politikası</a></li>
-          <li><a href="license.html">Lisans</a></li>
-        </ul>
-      </div>
+      <div class="colophon__col"><h2>ürün</h2><ul><li><a href="features.html">özellikler</a></li><li><a href="download.html">indir</a></li><li><a href="https://try.guvercin.email" target="_blank" rel="noopener">çevrimiçi dene</a></li><li><a href="download.html#whats-new">yenilikler</a></li><li><a href="https://github.com/guvercin-email/guvercin-desktop/releases" target="_blank" rel="noopener">değişiklik günlüğü</a></li></ul></div><div class="colophon__col"><h2>proje</h2><ul><li><a href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">github</a></li><li><a href="open-source.html#contribute">katkıda bulun</a></li><li><a href="open-source.html#roadmap">yol haritası</a></li><li><a href="license.html">lisans</a></li></ul></div><div class="colophon__col"><h2>destek</h2><ul><li><a href="faq.html">sss</a></li><li><a href="contact.html">iletişim</a></li><li><a href="https://github.com/guvercin-email/guvercin-desktop/issues" target="_blank" rel="noopener">hata bildir</a></li><li><a href="privacy.html">gizlilik</a></li></ul></div>
     </div>
-    <div class="lang-picker">
-      <label for="lang-select">Dil</label>
-      <select id="lang-select" class="lang-select">
-        <optgroup label="bu web sitesi">
-          <option value="/features.html" data-lang="en">English</option>
-          <option value="/tr/features.html" data-lang="tr" selected>Türkçe</option>
-        </optgroup>
-        <optgroup label="uygulama bunları da konuşuyor (64)">
-          <option value="" disabled>العربية</option>
-          <option value="" disabled>العربية (البحرين)</option>
-          <option value="" disabled>العربية (فلسطين)</option>
-          <option value="" disabled>Azərbaycanca</option>
-          <option value="" disabled>Български</option>
-          <option value="" disabled>বাংলা</option>
-          <option value="" disabled>Bosanski</option>
-          <option value="" disabled>Català</option>
-          <option value="" disabled>Čeština</option>
-          <option value="" disabled>Dansk</option>
-          <option value="" disabled>Deutsch</option>
-          <option value="" disabled>Ελληνικά</option>
-          <option value="" disabled>Español</option>
-          <option value="" disabled>Eesti</option>
-          <option value="" disabled>فارسی</option>
-          <option value="" disabled>Suomi</option>
-          <option value="" disabled>Filipino</option>
-          <option value="" disabled>Français</option>
-          <option value="" disabled>हिन्दी</option>
-          <option value="" disabled>Hrvatski</option>
-          <option value="" disabled>Magyar</option>
-          <option value="" disabled>Հայերեն</option>
-          <option value="" disabled>Bahasa Indonesia</option>
-          <option value="" disabled>Íslenska</option>
-          <option value="" disabled>Italiano</option>
-          <option value="" disabled>日本語</option>
-          <option value="" disabled>ქართული</option>
-          <option value="" disabled>Қазақша</option>
-          <option value="" disabled>한국어</option>
-          <option value="" disabled>Кыргызча</option>
-          <option value="" disabled>ລາວ</option>
-          <option value="" disabled>Lietuvių</option>
-          <option value="" disabled>Latviešu</option>
-          <option value="" disabled>Македонски</option>
-          <option value="" disabled>Монгол</option>
-          <option value="" disabled>Bahasa Melayu</option>
-          <option value="" disabled>မြန်မာ</option>
-          <option value="" disabled>नेपाली</option>
-          <option value="" disabled>Nederlands</option>
-          <option value="" disabled>Norsk</option>
-          <option value="" disabled>ਪੰਜਾਬੀ</option>
-          <option value="" disabled>Polski</option>
-          <option value="" disabled>پښتو</option>
-          <option value="" disabled>Português</option>
-          <option value="" disabled>Română</option>
-          <option value="" disabled>Русский</option>
-          <option value="" disabled>සිංහල</option>
-          <option value="" disabled>Slovenčina</option>
-          <option value="" disabled>Slovenščina</option>
-          <option value="" disabled>Soomaali</option>
-          <option value="" disabled>Shqip</option>
-          <option value="" disabled>Shqip (Kosovë)</option>
-          <option value="" disabled>Српски</option>
-          <option value="" disabled>Svenska</option>
-          <option value="" disabled>Kiswahili</option>
-          <option value="" disabled>ไทย</option>
-          <option value="" disabled>Türkmençe</option>
-          <option value="" disabled>Українська</option>
-          <option value="" disabled>اردو</option>
-          <option value="" disabled>Oʻzbekcha</option>
-          <option value="" disabled>Tiếng Việt</option>
-          <option value="" disabled>中文</option>
-        </optgroup>
-      </select>
-      <p class="small">web sitesi İngilizce ve Türkçe; uygulamanın kendisi 64 dille geliyor.</p>
-    </div>
-    <div class="footer-base">
-      <img src="../assets/img/logo-mark-dark.svg" width="32" height="30" alt="">
-      <p>kaynağı açık e-posta, kendi bilgisayarında</p>
-      <p class="copyright">© 2026 guvercin — kaynağı açık, özenle yapıldı.</p>
+    <div class="colophon__base">
+      <p>© 2026 guvercin — kaynağı açık, özenle yapıldı.</p>
+      <p class="colophon__ver">v0.9.0 · macOS · windows · linux</p>
     </div>
   </div>
 </footer>

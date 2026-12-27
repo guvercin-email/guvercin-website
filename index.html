@@ -23,11 +23,13 @@
 <meta name="twitter:title" content="guvercin — free &amp; source-available desktop email client for macOS, Windows and Linux">
 <meta name="twitter:description" content="A free, source-available email client for macOS, Windows and Linux. Keep your mail, calendar, contacts and tasks in one app, on your own computer.">
 <meta name="twitter:image" content="https://guvercin.email/assets/img/og-card.png">
-<meta name="theme-color" content="#4A4B4B">
+<meta name="theme-color" content="#FBF7EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1D1B18" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/HankenGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <!-- Google Analytics 4 loads only after the visitor accepts it in the consent banner
      (assets/js/main.js). Without a stored "granted" choice nothing is requested from Google. -->
@@ -76,292 +78,264 @@ if(here==="en"&&""===""&&want==="tr"&&location.protocol.indexOf("http")===0){loc
 </head>
 <body>
 <a class="skip-link" href="#main">skip to content</a>
-<header class="site-header">
-  <div class="wrap site-header__inner">
-    <a class="brand" href="index.html" aria-label="guvercin home"><img class="brand__mark--light" src="assets/img/logo-mark-light.svg" width="34" height="32" alt=""><img class="brand__mark--dark" src="assets/img/logo-mark-dark.svg" width="34" height="32" alt=""><span>guvercin</span></a>
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="brand" href="index.html" aria-label="guvercin home"><img class="mark-light" src="assets/img/logo-mark-light.svg" width="30" height="28" alt=""><img class="mark-dark" src="assets/img/logo-mark-dark.svg" width="30" height="28" alt=""><span class="brand__word">guvercin</span></a>
     <nav class="nav" aria-label="main">
-      <ul><li><a href="features.html">Features</a></li><li><a href="download.html">Download</a></li><li><a href="open-source.html">Source</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <ul><li><a href="features.html">features</a></li><li><a href="download.html">download</a></li><li><a href="open-source.html">source</a></li><li><a href="faq.html">faq</a></li><li><a href="contact.html">contact</a></li></ul>
     </nav>
-    <div class="header-actions">
-      <a class="btn btn--secondary btn--sm try-link" href="https://try.guvercin.email" target="_blank" rel="noopener">Try online</a>
-      <a class="icon-btn github-link" href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener" aria-label="guvercin on GitHub"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
-      <button class="icon-btn theme-toggle" type="button" aria-label="switch theme"><svg class="icon-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg><svg class="icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8Z"/></svg></button>
-      <button class="icon-btn nav-toggle" type="button" aria-label="menu" aria-expanded="false" aria-controls="mobile-menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg></button>
-      <a class="btn btn--primary btn--sm" href="download.html">Download</a>
+    <div class="masthead__tools">
+      <div class="lang-toggle" role="group" aria-label="language"><a href="/" hreflang="en" lang="en" data-lang-link="en" aria-current="true">en</a><span aria-hidden="true">/</span><a href="/tr/" hreflang="tr" lang="tr" data-lang-link="tr">tr</a></div>
+      <button class="tool theme-toggle" type="button" aria-label="switch between light and dark"><svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg><svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8Z"/></svg></button>
+      <a class="tool tool--gh" href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener" aria-label="guvercin on GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a class="btn btn--primary btn--sm masthead__cta" href="download.html">download</a>
+      <button class="tool nav-toggle" type="button" aria-label="menu" aria-expanded="false" aria-controls="mobile-menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
     </div>
   </div>
 </header>
 <div class="mobile-panel" id="mobile-menu" hidden>
-  <ul><li><a href="features.html">Features</a></li><li><a href="download.html">Download</a></li><li><a href="open-source.html">Source</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li><li><a href="https://try.guvercin.email" target="_blank" rel="noopener">Try online</a></li><li><a href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">GitHub</a></li></ul>
+  <ul><li><a href="features.html">features</a></li><li><a href="download.html">download</a></li><li><a href="open-source.html">source</a></li><li><a href="faq.html">faq</a></li><li><a href="contact.html">contact</a></li><li><a href="https://try.guvercin.email" target="_blank" rel="noopener">try it online</a></li><li><a href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">github</a></li></ul>
 </div>
 <main id="main">
 
 <section class="hero">
-  <div class="wrap center">
-    <p class="overline"><span class="pill pill--yellow pill--dot">v0.9.0 · free &amp; source-available</span></p>
-    <h1>your inbox, on your desktop</h1>
-    <p class="lede">a free, source-available email client for macOS, Windows and Linux — with a calendar,
-      contacts and tasks built in. your mail lives on your machine, not on ours.</p>
-    <div class="btn-row">
-      <a class="btn btn--primary btn--lg" href="download.html" data-os-button="long">Download free</a>
-      <a class="btn btn--secondary btn--lg" href="https://try.guvercin.email" target="_blank" rel="noopener">try it in your browser</a>
-    </div>
-    <p class="small">free forever · no account required · no tracking ·
-      <a href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">view on GitHub</a></p>
-  </div>
-  <div class="wrap hero__figure">
-    <div class="frame frame--hero"><img class="shot shot--light" src="assets/img/shot-mail-light.webp" width="1600" height="1000" alt="the guvercin mail view: a folder tree on the left, a message list in the middle and the open message on the right" loading="eager" decoding="async" fetchpriority="high"><img class="shot shot--dark" src="assets/img/shot-mail-dark.webp" width="1600" height="1000" alt="the guvercin mail view: a folder tree on the left, a message list in the middle and the open message on the right" loading="lazy" decoding="async"></div>
-  </div>
-</section>
-
-<section class="trust">
   <div class="wrap">
-    <ul>
-      <li>100% public source code</li>
-      <li>no ads, no tracking</li>
-      <li>works with any IMAP account</li>
-      <li>64 languages</li>
-      <li>macOS, Windows &amp; Linux</li>
-    </ul>
+    <div class="hero__top">
+      <div>
+        <div class="hero__kicker"><p class="folio"><span class="folio__n">v0.9.0</span><span class="folio__t">a desktop email client</span></p></div>
+        <h1>your inbox, on your <span class="hl">desktop</span></h1>
+        <p class="lede">guvercin is a free, source-available email client for macOS, Windows and
+          Linux — with a calendar, contacts and tasks built in. your mail lives on your machine,
+          not on ours.</p>
+        <div class="actions">
+  <a class="btn btn--primary btn--lg" href="download.html" data-os-button="long">download free</a><a class="btn btn--ink btn--lg" href="https://try.guvercin.email" target="_blank" rel="noopener">try it in your browser</a>
+</div>
+        <ul class="hero__facts">
+          <li>no account</li><li>no tracking</li><li>no subscription</li>
+          <li><a href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">read the source</a></li>
+        </ul>
+      </div>
+      <div class="hero__aside"><div class="postmark" aria-hidden="true"><div class="postmark__ring"><span class="postmark__top">guvercin.email</span><span class="postmark__mid">v0.9.0</span><span class="postmark__bottom">2026</span></div><svg class="postmark__waves" viewBox="0 0 120 60" aria-hidden="true" focusable="false"><path d="M0 12 q 10 -6 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0"/><path d="M0 24 q 10 -6 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0"/><path d="M0 36 q 10 -6 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0"/><path d="M0 48 q 10 -6 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0"/></svg></div></div>
+    </div>
+    <div class="hero__stage">
+      <figure class="stage" data-shot-stage>
+  <div class="window window--stage">
+    <div class="window__bar">
+      <span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="stage__tabs" role="tablist" aria-label="screens from guvercin 0.9.0" data-shot-tabs>
+      <button class="stage__tab" type="button" role="tab" id="stage-tab-mail" aria-controls="stage-panel-mail" aria-selected="true" tabindex="0" data-shot-tab="mail"><span class="stage__label">mail</span></button>
+      <button class="stage__tab" type="button" role="tab" id="stage-tab-calendar" aria-controls="stage-panel-calendar" aria-selected="false" tabindex="-1" data-shot-tab="calendar"><span class="stage__label">calendar</span></button>
+      <button class="stage__tab" type="button" role="tab" id="stage-tab-contacts" aria-controls="stage-panel-contacts" aria-selected="false" tabindex="-1" data-shot-tab="contacts"><span class="stage__label">contacts</span></button>
+      <button class="stage__tab" type="button" role="tab" id="stage-tab-tasks" aria-controls="stage-panel-tasks" aria-selected="false" tabindex="-1" data-shot-tab="tasks"><span class="stage__label">tasks</span></button>
+      <button class="stage__tab" type="button" role="tab" id="stage-tab-composer" aria-controls="stage-panel-composer" aria-selected="false" tabindex="-1" data-shot-tab="composer"><span class="stage__label">composer</span></button>
+      <button class="stage__tab" type="button" role="tab" id="stage-tab-offline" aria-controls="stage-panel-offline" aria-selected="false" tabindex="-1" data-shot-tab="offline"><span class="stage__label">offline</span></button>
+      </div>
+    </div>
+    <div class="window__view stage__view">
+      <div class="stage__panel" role="tabpanel" id="stage-panel-mail" aria-labelledby="stage-tab-mail" data-shot-panel="mail"><div class="shots"><img class="shot shot--light" src="assets/img/shot-mail-light.webp" width="1600" height="1000" alt="the guvercin mail view: a folder tree on the left, a message list in the middle and the open message on the right" loading="eager" decoding="async" fetchpriority="high"><img class="shot shot--dark" src="assets/img/shot-mail-dark.webp" width="1600" height="1000" alt="the guvercin mail view: a folder tree on the left, a message list in the middle and the open message on the right" loading="lazy" decoding="async"></div></div>
+      <div class="stage__panel" role="tabpanel" id="stage-panel-calendar" aria-labelledby="stage-tab-calendar" data-shot-panel="calendar" hidden><div class="shots"><img class="shot shot--light" src="assets/img/shot-calendar-light.webp" width="1600" height="1000" alt="a month view of the built-in calendar with several coloured events" loading="lazy" decoding="async"><img class="shot shot--dark" src="assets/img/shot-calendar-dark.webp" width="1600" height="1000" alt="a month view of the built-in calendar with several coloured events" loading="lazy" decoding="async"></div></div>
+      <div class="stage__panel" role="tabpanel" id="stage-panel-contacts" aria-labelledby="stage-tab-contacts" data-shot-panel="contacts" hidden><div class="shots"><img class="shot shot--light" src="assets/img/shot-contacts-light.webp" width="1600" height="1000" alt="the contacts view with a searchable list and a contact detail panel" loading="lazy" decoding="async"><img class="shot shot--dark" src="assets/img/shot-contacts-dark.webp" width="1600" height="1000" alt="the contacts view with a searchable list and a contact detail panel" loading="lazy" decoding="async"></div></div>
+      <div class="stage__panel" role="tabpanel" id="stage-panel-tasks" aria-labelledby="stage-tab-tasks" data-shot-panel="tasks" hidden><div class="shots"><img class="shot shot--light" src="assets/img/shot-tasks-light.webp" width="1600" height="1000" alt="three task lists shown side by side with checkboxes, some items completed" loading="lazy" decoding="async"><img class="shot shot--dark" src="assets/img/shot-tasks-dark.webp" width="1600" height="1000" alt="three task lists shown side by side with checkboxes, some items completed" loading="lazy" decoding="async"></div></div>
+      <div class="stage__panel" role="tabpanel" id="stage-panel-composer" aria-labelledby="stage-tab-composer" data-shot-panel="composer" hidden><div class="shots"><img class="shot shot--light" src="assets/img/shot-composer-light.webp" width="1600" height="1000" alt="a popped-out compose window with a formatting ribbon, address fields and two attached files" loading="lazy" decoding="async"><img class="shot shot--dark" src="assets/img/shot-composer-dark.webp" width="1600" height="1000" alt="a popped-out compose window with a formatting ribbon, address fields and two attached files" loading="lazy" decoding="async"></div></div>
+      <div class="stage__panel" role="tabpanel" id="stage-panel-offline" aria-labelledby="stage-tab-offline" data-shot-panel="offline" hidden><div class="shots"><img class="shot shot--light" src="assets/img/shot-offline-light.webp" width="1600" height="1000" alt="the network panel reporting the internet as offline, with the message list still readable behind it" loading="lazy" decoding="async"><img class="shot shot--dark" src="assets/img/shot-offline-dark.webp" width="1600" height="1000" alt="the network panel reporting the internet as offline, with the message list still readable behind it" loading="lazy" decoding="async"></div></div>
+    </div>
   </div>
-</section>
-
-<section class="section section--after-hero">
-  <div class="wrap">
-    <h2 class="visually-hidden">what you get</h2>
-    <div class="grid grid--4">
-      <div class="card card--link reveal" data-delay="0">
-        <svg class="card__icon" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13.5 20 6l15 7.5-15 7.5Z"/><path d="M5 20.5 20 28l15-7.5"/><path d="M5 27.5 20 35l15-7.5"/></svg>
-        <h3>all your accounts in one place</h3>
-        <p>add as many IMAP and SMTP accounts as you like, switch with Ctrl/Cmd+1–9, and get
-          multi-account notifications — or sign in to Google or Microsoft / Outlook with one click.</p>
-      </div>
-      <div class="card card--link reveal" data-delay="1">
-        <svg class="card__icon" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="8.5" width="29" height="26" rx="4"/><path d="M5.5 16h29"/><path d="M13 5v7M27 5v7"/><path d="M12 23h4M18 23h4M24 23h4M12 29h4M18 29h4"/></svg>
-        <h3>more than mail</h3>
-        <p>a calendar, an address book and a task list, in the same window.</p>
-      </div>
-      <div class="card card--link reveal" data-delay="2">
-        <svg class="card__icon" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="17.5" width="23" height="16" rx="4"/><path d="M14 17.5v-4a6 6 0 0 1 12 0v4"/><path d="M20 24v3"/></svg>
-        <h3>private by design</h3>
-        <p>SQLCipher-encrypted local storage, TLS and privacy hardening, encrypted
-          .guvercin-backup exports, and nothing ever uploaded to us.</p>
-      </div>
-      <div class="card card--link reveal" data-delay="3">
-        <svg class="card__icon" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 33S6.5 25.4 6.5 16.4A6.9 6.9 0 0 1 20 13a6.9 6.9 0 0 1 13.5 3.4C33.5 25.4 20 33 20 33Z"/></svg>
-        <h3>yours to keep</h3>
-        <p>source-available, free forever, no subscription and nothing to upgrade.</p>
-      </div>
+  <figcaption class="stage__captions">
+      <p class="stage__caption" data-shot-caption="mail"><span class="stage__fig">fig. 1</span> the mail view — folders, a message list and the reading pane, side by side.</p>
+      <p class="stage__caption" data-shot-caption="calendar" hidden><span class="stage__fig">fig. 2</span> the calendar sits beside your mail, not in another tab. CalDAV and Google Calendar sync.</p>
+      <p class="stage__caption" data-shot-caption="contacts" hidden><span class="stage__fig">fig. 3</span> an address book that lives on your disk, with vCard import and Google Contacts sync.</p>
+      <p class="stage__caption" data-shot-caption="tasks" hidden><span class="stage__fig">fig. 4</span> task lists next to the email that created them.</p>
+      <p class="stage__caption" data-shot-caption="composer" hidden><span class="stage__fig">fig. 5</span> a rich-text composer that pops out into its own window. drafts save locally.</p>
+      <p class="stage__caption" data-shot-caption="offline" hidden><span class="stage__fig">fig. 6</span> no connection? mail, attachments and search keep working from the local copy.</p>
+  </figcaption>
+</figure>
     </div>
   </div>
 </section>
 
-<section class="section section--cream">
-  <div class="wrap center">
-    <p class="overline">no install, no account</p>
-    <h2>try guvercin before you download it</h2>
-    <p class="lede">a live version runs in your browser, so you can click through the mail view,
-      the calendar and the settings without putting anything on your disk.</p>
-    <div class="btn-row">
-      <a class="btn btn--primary btn--lg" href="https://try.guvercin.email" target="_blank" rel="noopener">open try.guvercin.email</a>
-      <a class="btn btn--secondary btn--lg" href="download.html" data-os-button="long">Download guvercin</a>
-    </div>
-    <p class="small">the desktop app is the real thing — this is just a look around first.</p>
+<section class="band">
+<div class="wrap">
+<div class="sheet">
+  <div class="sheet__margin"><p class="folio"><span class="folio__n">01</span><span class="folio__t">what’s inside</span></p></div>
+  <div class="sheet__body">
+
+    <h2 class="band__head">one window for the things email touches</h2>
+    <ol class="contents">
+  <li class="contents__row reveal"><span class="contents__n">01</span><h3 class="contents__title"><a href="features.html#mail">all your accounts, one place</a></h3><p class="contents__text">as many IMAP and SMTP accounts as you like, switched with Ctrl/Cmd+1–9 — or sign in to Google or Microsoft / Outlook with one click.</p></li>
+  <li class="contents__row reveal"><span class="contents__n">02</span><h3 class="contents__title"><a href="features.html#calendar">more than mail</a></h3><p class="contents__text">a calendar, an address book and task lists, in the same window as your inbox.</p></li>
+  <li class="contents__row reveal"><span class="contents__n">03</span><h3 class="contents__title"><a href="features.html#privacy">private by design</a></h3><p class="contents__text">SQLCipher-encrypted local storage, remote images blocked until you ask, encrypted .guvercin-backup exports. nothing is ever uploaded to us.</p></li>
+  <li class="contents__row reveal"><span class="contents__n">04</span><h3 class="contents__title"><a href="license.html">yours to keep</a></h3><p class="contents__text">source-available and free for good. no subscription, no paid tier, nothing to upgrade to.</p></li>
+</ol>
   </div>
+</div>
+</div>
 </section>
 
-<section class="section section--alt">
-  <div class="wrap">
-    <div class="split">
-      <div class="split__media reveal">
-        <div class="frame"><img class="shot shot--light" src="assets/img/shot-offline-light.webp" width="1600" height="1000" alt="the network panel open over the mail view, reporting the internet as offline while the message list stays readable from the local copy" loading="lazy" decoding="async"><img class="shot shot--dark" src="assets/img/shot-offline-dark.webp" width="1600" height="1000" alt="the network panel open over the mail view, reporting the internet as offline while the message list stays readable from the local copy" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="reveal">
-        <h2>email that feels like a desktop app</h2>
-        <p>cross-folder conversation threading, IMAP IDLE push sync, an Attachments Hub,
-          Waiting For follow-up tracking, MBOX/.eml archive import, dark-mode HTML email
-          readability, and full IMAP folder management with live mail rules.</p>
-        <p>search runs against the local database, which means it also runs on a train with no
-          signal — alongside OpenPGP key management, full encrypted backups, and optional
-          localhost-only local AI (Ollama).</p>
-        <p><a href="features.html">see all features →</a></p>
-      </div>
-    </div>
+
+<section class="band band--deep">
+<div class="wrap">
+<div class="split">
+  <div>
+    <p class="folio"><span class="folio__n">02</span><span class="folio__t">offline</span></p>
+    <h2 class="mt-s">email that behaves like a desktop app</h2>
+    <p>conversation threading across folders, IMAP IDLE push, an attachments hub, “waiting for”
+      follow-ups, MBOX and .eml import, and live mail rules with a dry-run preview.</p>
+    <p>search runs against the local database, so it works on a train with no signal too — next
+      to OpenPGP key management, full encrypted backups and optional, localhost-only AI through
+      Ollama.</p>
+    <p><a class="btn btn--quiet" href="features.html">see everything it does</a></p>
   </div>
+  <div class="reveal"><div class="window">
+  <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — offline</span></div>
+  <div class="window__view"><div class="shots"><img class="shot shot--light" src="assets/img/shot-offline-light.webp" width="1600" height="1000" alt="the network panel open over the mail view, reporting the internet as offline while the message list stays readable from the local copy" loading="lazy" decoding="async"><img class="shot shot--dark" src="assets/img/shot-offline-dark.webp" width="1600" height="1000" alt="the network panel open over the mail view, reporting the internet as offline while the message list stays readable from the local copy" loading="lazy" decoding="async"></div></div>
+</div></div>
+</div>
+</div>
 </section>
 
-<section class="section section--cream">
-  <div class="wrap prose">
-    <h2>we cannot read your mail, and neither can anyone else</h2>
-    <p>there is no guvercin cloud. the app connects from your computer straight to your own
-      provider, and everything it keeps — messages, drafts, attachments, calendar events,
-      contacts, tasks — is stored in a local database on your disk. there is no telemetry, no
-      crash reporting and no advertising, and no account to create in the first place.</p>
-    <p>we have nothing to sell, because we never receive anything.</p>
-    <p><a href="privacy.html">read the privacy policy →</a></p>
+
+<section class="band band--cream">
+<div class="wrap">
+<div class="sheet">
+  <div class="sheet__margin"><p class="folio"><span class="folio__n">03</span><span class="folio__t">privacy</span></p></div>
+  <div class="sheet__body">
+
+    <p class="pull">we cannot read your mail, and neither can anyone else.</p>
+    <div class="prose mt-m">
+      <p>there is no guvercin cloud. the app connects from your computer straight to your own
+        provider, and everything it keeps — messages, drafts, attachments, events, contacts, tasks —
+        stays in a local database on your disk. no telemetry, no crash reporting, no advertising,
+        and no account to create in the first place.</p>
+      <p>we have nothing to sell, because we never receive anything.</p>
+      <p><a class="btn btn--quiet" href="privacy.html">read the privacy policy</a></p>
+    </div>
   </div>
+</div>
+</div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <h2>questions people ask first</h2>
-    <div class="accordion">
-      <details>
-        <summary>is guvercin really free?</summary>
-        <div class="answer">
-          <p>yes. it is free and source-available, with no subscription, no paid tier and nothing to
-            upgrade to. the one thing you may not do is sell it.</p>
-        </div>
-      </details>
-      <details>
-        <summary>which email providers work?</summary>
-        <div class="answer">
-          <p>any provider that speaks IMAP and SMTP — Gmail, Outlook and Hotmail, Yandex, iCloud,
-            Fastmail, your university, your own server. Google accounts can sign in with a single
-            click.</p>
-        </div>
-      </details>
-      <details>
-        <summary>where is my mail stored?</summary>
-        <div class="answer">
-          <p>in a local database on your own computer. nothing reaches our servers, because there
-            are no servers.</p>
-        </div>
-      </details>
-    </div>
-    <p style="margin-top:24px"><a href="faq.html">see all questions →</a></p>
+
+<section class="band">
+<div class="wrap">
+<div class="sheet">
+  <div class="sheet__margin"><p class="folio"><span class="folio__n">04</span><span class="folio__t">first questions</span></p></div>
+  <div class="sheet__body">
+
+    <h2 class="band__head">questions people ask first</h2>
+    <div class="qa-list"><details class="qa"><summary>is guvercin really free?</summary><div class="qa__a"><p>yes. it is free and source-available, with no subscription, no paid tier and nothing to upgrade to. the one thing you may not do is sell it.</p></div></details><details class="qa"><summary>which email providers work?</summary><div class="qa__a"><p>any provider that speaks IMAP and SMTP — Gmail, Outlook and Hotmail, Yandex, iCloud, Fastmail, your university, your own server. Google and Microsoft accounts can sign in with one click.</p></div></details><details class="qa"><summary>where is my mail stored?</summary><div class="qa__a"><p>in an encrypted local database on your own computer. nothing reaches our servers, because there are no servers.</p></div></details></div>
+    <p class="mt-m"><a class="btn btn--quiet" href="faq.html">all questions</a></p>
   </div>
+</div>
+</div>
 </section>
+
 
 </main>
-<section class="cta-band on-dark">
+<section class="band band--closing" aria-labelledby="closing-title">
   <div class="wrap">
-    <h2>ready to take your inbox back?</h2>
-    <p>free, source-available, and the app never phones home.</p>
-    <div class="btn-row">
-      <a class="btn btn--primary btn--lg" href="download.html" data-os-button="long">Download guvercin</a>
-      <a class="btn btn--secondary btn--lg" href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">view on GitHub</a>
+    <div class="letter airmail">
+      <div class="letter__body">
+        <h2 id="closing-title">ready to take your inbox back?</h2>
+        <p class="lede">free, source-available, and the app never phones home.</p>
+        <div class="actions">
+  <a class="btn btn--primary btn--lg" href="download.html" data-os-button="long">download guvercin</a><a class="btn btn--ink btn--lg" href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">read the source</a>
+  <p class="actions__note">macOS · Windows · Linux — version 0.9.0</p>
+</div>
+        <p class="ps"><span class="ps__mark">p.s.</span> <a href="https://try.guvercin.email" target="_blank" rel="noopener">you can try it in your browser first.</a></p>
+      </div>
+      <div class="letter__corner">
+        <div class="stamp" aria-hidden="true"><div class="stamp__face"><img class="mark-light" src="assets/img/logo-mark-light.svg" width="74" height="68" alt=""><img class="mark-dark" src="assets/img/logo-mark-dark.svg" width="74" height="68" alt=""><span class="stamp__cap">guvercin</span></div></div>
+        <div class="postmark" aria-hidden="true"><div class="postmark__ring"><span class="postmark__top">guvercin.email</span><span class="postmark__mid">v0.9.0</span><span class="postmark__bottom">2026</span></div><svg class="postmark__waves" viewBox="0 0 120 60" aria-hidden="true" focusable="false"><path d="M0 12 q 10 -6 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0"/><path d="M0 24 q 10 -6 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0"/><path d="M0 36 q 10 -6 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0"/><path d="M0 48 q 10 -6 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0"/></svg></div>
+      </div>
     </div>
-    <p class="small"><a href="https://try.guvercin.email" target="_blank" rel="noopener">or try it in your browser first →</a></p>
-    <p class="small">macOS · Windows · Linux — version 0.9.0</p>
   </div>
 </section>
-<footer class="site-footer">
+<footer class="colophon">
   <div class="wrap">
-    <div class="footer-cols">
-      <div>
-        <h2>Product</h2>
-        <ul>
-          <li><a href="features.html">Features</a></li>
-          <li><a href="download.html">Download</a></li>
-          <li><a href="https://try.guvercin.email" target="_blank" rel="noopener">Try online</a></li>
-          <li><a href="download.html#whats-new">What’s new</a></li>
-          <li><a href="https://github.com/guvercin-email/guvercin-desktop/releases" target="_blank" rel="noopener">Changelog</a></li>
-        </ul>
+    <div class="colophon__grid">
+      <div class="colophon__sign">
+        <p class="colophon__word"><img class="mark-light" src="assets/img/logo-mark-light.svg" width="34" height="32" alt=""><img class="mark-dark" src="assets/img/logo-mark-dark.svg" width="34" height="32" alt=""><span>guvercin</span></p>
+        <p class="colophon__tag">source-available email, on your own machine.</p>
+      <div class="lang-picker">
+        <label for="lang-select">language</label>
+        <select id="lang-select" class="lang-select">
+          <optgroup label="this website">
+            <option value="/" data-lang="en" selected>English</option>
+            <option value="/tr/" data-lang="tr">Türkçe</option>
+          </optgroup>
+          <optgroup label="the app speaks these too (64)">
+            <option value="" disabled>العربية</option>
+            <option value="" disabled>العربية (البحرين)</option>
+            <option value="" disabled>العربية (فلسطين)</option>
+            <option value="" disabled>Azərbaycanca</option>
+            <option value="" disabled>Български</option>
+            <option value="" disabled>বাংলা</option>
+            <option value="" disabled>Bosanski</option>
+            <option value="" disabled>Català</option>
+            <option value="" disabled>Čeština</option>
+            <option value="" disabled>Dansk</option>
+            <option value="" disabled>Deutsch</option>
+            <option value="" disabled>Ελληνικά</option>
+            <option value="" disabled>Español</option>
+            <option value="" disabled>Eesti</option>
+            <option value="" disabled>فارسی</option>
+            <option value="" disabled>Suomi</option>
+            <option value="" disabled>Filipino</option>
+            <option value="" disabled>Français</option>
+            <option value="" disabled>हिन्दी</option>
+            <option value="" disabled>Hrvatski</option>
+            <option value="" disabled>Magyar</option>
+            <option value="" disabled>Հայերեն</option>
+            <option value="" disabled>Bahasa Indonesia</option>
+            <option value="" disabled>Íslenska</option>
+            <option value="" disabled>Italiano</option>
+            <option value="" disabled>日本語</option>
+            <option value="" disabled>ქართული</option>
+            <option value="" disabled>Қазақша</option>
+            <option value="" disabled>한국어</option>
+            <option value="" disabled>Кыргызча</option>
+            <option value="" disabled>ລາວ</option>
+            <option value="" disabled>Lietuvių</option>
+            <option value="" disabled>Latviešu</option>
+            <option value="" disabled>Македонски</option>
+            <option value="" disabled>Монгол</option>
+            <option value="" disabled>Bahasa Melayu</option>
+            <option value="" disabled>မြန်မာ</option>
+            <option value="" disabled>नेपाली</option>
+            <option value="" disabled>Nederlands</option>
+            <option value="" disabled>Norsk</option>
+            <option value="" disabled>ਪੰਜਾਬੀ</option>
+            <option value="" disabled>Polski</option>
+            <option value="" disabled>پښتو</option>
+            <option value="" disabled>Português</option>
+            <option value="" disabled>Română</option>
+            <option value="" disabled>Русский</option>
+            <option value="" disabled>සිංහල</option>
+            <option value="" disabled>Slovenčina</option>
+            <option value="" disabled>Slovenščina</option>
+            <option value="" disabled>Soomaali</option>
+            <option value="" disabled>Shqip</option>
+            <option value="" disabled>Shqip (Kosovë)</option>
+            <option value="" disabled>Српски</option>
+            <option value="" disabled>Svenska</option>
+            <option value="" disabled>Kiswahili</option>
+            <option value="" disabled>ไทย</option>
+            <option value="" disabled>Türkmençe</option>
+            <option value="" disabled>Українська</option>
+            <option value="" disabled>اردو</option>
+            <option value="" disabled>Oʻzbekcha</option>
+            <option value="" disabled>Tiếng Việt</option>
+            <option value="" disabled>中文</option>
+          </optgroup>
+        </select>
+        <p class="small">the website is in English and Turkish; the app itself ships 64 languages.</p>
       </div>
-      <div>
-        <h2>Project</h2>
-        <ul>
-          <li><a href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="open-source.html#contribute">Contribute</a></li>
-          <li><a href="open-source.html#roadmap">Roadmap</a></li>
-          <li><a href="license.html">License</a></li>
-        </ul>
       </div>
-      <div>
-        <h2>Support</h2>
-        <ul>
-          <li><a href="faq.html">FAQ</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li><a href="https://github.com/guvercin-email/guvercin-desktop/issues" target="_blank" rel="noopener">Report a bug</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Legal</h2>
-        <ul>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="license.html">License</a></li>
-        </ul>
-      </div>
+      <div class="colophon__col"><h2>product</h2><ul><li><a href="features.html">features</a></li><li><a href="download.html">download</a></li><li><a href="https://try.guvercin.email" target="_blank" rel="noopener">try it online</a></li><li><a href="download.html#whats-new">what’s new</a></li><li><a href="https://github.com/guvercin-email/guvercin-desktop/releases" target="_blank" rel="noopener">changelog</a></li></ul></div><div class="colophon__col"><h2>project</h2><ul><li><a href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">github</a></li><li><a href="open-source.html#contribute">contribute</a></li><li><a href="open-source.html#roadmap">roadmap</a></li><li><a href="license.html">license</a></li></ul></div><div class="colophon__col"><h2>support</h2><ul><li><a href="faq.html">faq</a></li><li><a href="contact.html">contact</a></li><li><a href="https://github.com/guvercin-email/guvercin-desktop/issues" target="_blank" rel="noopener">report a bug</a></li><li><a href="privacy.html">privacy</a></li></ul></div>
     </div>
-    <div class="lang-picker">
-      <label for="lang-select">Language</label>
-      <select id="lang-select" class="lang-select">
-        <optgroup label="this website">
-          <option value="/" data-lang="en" selected>English</option>
-          <option value="/tr/" data-lang="tr">Türkçe</option>
-        </optgroup>
-        <optgroup label="the app speaks these too (64)">
-          <option value="" disabled>العربية</option>
-          <option value="" disabled>العربية (البحرين)</option>
-          <option value="" disabled>العربية (فلسطين)</option>
-          <option value="" disabled>Azərbaycanca</option>
-          <option value="" disabled>Български</option>
-          <option value="" disabled>বাংলা</option>
-          <option value="" disabled>Bosanski</option>
-          <option value="" disabled>Català</option>
-          <option value="" disabled>Čeština</option>
-          <option value="" disabled>Dansk</option>
-          <option value="" disabled>Deutsch</option>
-          <option value="" disabled>Ελληνικά</option>
-          <option value="" disabled>Español</option>
-          <option value="" disabled>Eesti</option>
-          <option value="" disabled>فارسی</option>
-          <option value="" disabled>Suomi</option>
-          <option value="" disabled>Filipino</option>
-          <option value="" disabled>Français</option>
-          <option value="" disabled>हिन्दी</option>
-          <option value="" disabled>Hrvatski</option>
-          <option value="" disabled>Magyar</option>
-          <option value="" disabled>Հայերեն</option>
-          <option value="" disabled>Bahasa Indonesia</option>
-          <option value="" disabled>Íslenska</option>
-          <option value="" disabled>Italiano</option>
-          <option value="" disabled>日本語</option>
-          <option value="" disabled>ქართული</option>
-          <option value="" disabled>Қазақша</option>
-          <option value="" disabled>한국어</option>
-          <option value="" disabled>Кыргызча</option>
-          <option value="" disabled>ລາວ</option>
-          <option value="" disabled>Lietuvių</option>
-          <option value="" disabled>Latviešu</option>
-          <option value="" disabled>Македонски</option>
-          <option value="" disabled>Монгол</option>
-          <option value="" disabled>Bahasa Melayu</option>
-          <option value="" disabled>မြန်မာ</option>
-          <option value="" disabled>नेपाली</option>
-          <option value="" disabled>Nederlands</option>
-          <option value="" disabled>Norsk</option>
-          <option value="" disabled>ਪੰਜਾਬੀ</option>
-          <option value="" disabled>Polski</option>
-          <option value="" disabled>پښتو</option>
-          <option value="" disabled>Português</option>
-          <option value="" disabled>Română</option>
-          <option value="" disabled>Русский</option>
-          <option value="" disabled>සිංහල</option>
-          <option value="" disabled>Slovenčina</option>
-          <option value="" disabled>Slovenščina</option>
-          <option value="" disabled>Soomaali</option>
-          <option value="" disabled>Shqip</option>
-          <option value="" disabled>Shqip (Kosovë)</option>
-          <option value="" disabled>Српски</option>
-          <option value="" disabled>Svenska</option>
-          <option value="" disabled>Kiswahili</option>
-          <option value="" disabled>ไทย</option>
-          <option value="" disabled>Türkmençe</option>
-          <option value="" disabled>Українська</option>
-          <option value="" disabled>اردو</option>
-          <option value="" disabled>Oʻzbekcha</option>
-          <option value="" disabled>Tiếng Việt</option>
-          <option value="" disabled>中文</option>
-        </optgroup>
-      </select>
-      <p class="small">the website is in English and Turkish; the app itself ships 64 languages.</p>
-    </div>
-    <div class="footer-base">
-      <img src="assets/img/logo-mark-dark.svg" width="32" height="30" alt="">
-      <p>source-available email, on your own machine</p>
-      <p class="copyright">© 2026 guvercin — source-available, made with care.</p>
+    <div class="colophon__base">
+      <p>© 2026 guvercin — source-available, made with care.</p>
+      <p class="colophon__ver">v0.9.0 · macOS · windows · linux</p>
     </div>
   </div>
 </footer>

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the static guvercin.email site.
 
-The header, the closing CTA band and the footer live here once, which is why
+The masthead, the closing airmail letter and the colophon live here once, which is why
 they are identical markup on every page. Page bodies come from content_en.py
 and content_tr.py. English is written to the site root, Turkish to /tr/.
 
@@ -10,12 +10,14 @@ and content_tr.py. English is written to the site root, Turkish to /tr/.
 The output is plain static HTML; the deployed site has no build step.
 """
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from common import (  # noqa: E402
-    OUT, SITE, REPO, RELEASES, ISSUES, TRY, LANGUAGES, WEB_LANGS,
+    OUT, SITE, REPO, RELEASES, ISSUES, TRY, VERSION, RELEASE_YEAR, LANGUAGES, WEB_LANGS,
+    actions, btn, ext, postmark, ps, stamp,
 )
 import content_en  # noqa: E402
 import content_tr  # noqa: E402
@@ -58,11 +60,13 @@ def head(mod, page, title, desc, extra=""):
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{SITE}/assets/img/og-card.png">
-<meta name="theme-color" content="#4A4B4B">
+<meta name="theme-color" content="#FBF7EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1D1B18" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{up}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{up}assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{up}assets/img/apple-touch-icon.png">
 <link rel="manifest" href="{up}site.webmanifest">
+<link rel="preload" href="{up}assets/fonts/HankenGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}assets/css/style.css">
 <!-- Google Analytics 4 loads only after the visitor accepts it in the consent banner
      (assets/js/main.js). Without a stored "granted" choice nothing is requested from Google. -->
@@ -99,39 +103,54 @@ if(here==="en"&&"{slug}"===""&&want==="tr"&&location.protocol.indexOf("http")===
 
 # ------------------------------------------------------------------ header --
 GITHUB_ICON = (
-    '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+    'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
     '<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 '
     '6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0'
     'C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7'
     'A3.37 3.37 0 0 0 9 18.13V22"/></svg>'
 )
 SUN_ICON = (
-    '<svg class="icon-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" '
-    'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">'
+    '<svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" '
+    'stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">'
     '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6'
     'M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>'
 )
 MOON_ICON = (
-    '<svg class="icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" '
-    'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" '
+    '<svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" '
+    'stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" '
     'aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8Z"/></svg>'
 )
 MENU_ICON = (
-    '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-    'stroke-width="1.8" stroke-linecap="round" aria-hidden="true">'
-    '<path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg>'
+    '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+    'stroke-width="1.7" stroke-linecap="round" aria-hidden="true">'
+    '<path d="M4 8h16M4 16h16"/></svg>'
 )
 
 
-def mark(up):
+def mark(up, w=30, h=28):
     return (
-        f'<img class="brand__mark--light" src="{up}assets/img/logo-mark-light.svg" width="34" height="32" alt="">'
-        f'<img class="brand__mark--dark" src="{up}assets/img/logo-mark-dark.svg" width="34" height="32" alt="">'
+        f'<img class="mark-light" src="{up}assets/img/logo-mark-light.svg" width="{w}" height="{h}" alt="">'
+        f'<img class="mark-dark" src="{up}assets/img/logo-mark-dark.svg" width="{w}" height="{h}" alt="">'
     )
 
 
-def header(mod, active):
+def lang_toggle(mod, page):
+    """Inline en / tr switch. Each link records the choice (main.js reads
+    [data-lang-link]) so the head redirect stops guessing afterwards."""
+    slug = "" if page == "index.html" else page
+    out = []
+    for code in WEB_LANGS:
+        href = "/" + WEB_LANGS[code] + slug
+        cur = ' aria-current="true"' if code == mod.LANG else ""
+        out.append(
+            f'<a href="{href}" hreflang="{code}" lang="{code}" data-lang-link="{code}"{cur}>{code}</a>'
+        )
+    return (f'<div class="lang-toggle" role="group" aria-label="{mod.S["lang_label"]}">'
+            + '<span aria-hidden="true">/</span>'.join(out) + "</div>")
+
+
+def header(mod, active, page):
     S = mod.S
     up = "../" if mod.DIR else ""
     items, mobile = [], []
@@ -140,20 +159,20 @@ def header(mod, active):
         items.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
         mobile.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
     mobile.append(f'<li><a href="{TRY}" target="_blank" rel="noopener">{S["try_nav"]}</a></li>')
-    mobile.append(f'<li><a href="{REPO}" target="_blank" rel="noopener">GitHub</a></li>')
+    mobile.append(f'<li><a href="{REPO}" target="_blank" rel="noopener">github</a></li>')
     return f"""<a class="skip-link" href="#main">{S["skip"]}</a>
-<header class="site-header">
-  <div class="wrap site-header__inner">
-    <a class="brand" href="index.html" aria-label="{S["home_label"]}">{mark(up)}<span>guvercin</span></a>
-    <nav class="nav" aria-label="main">
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="brand" href="index.html" aria-label="{S["home_label"]}">{mark(up)}<span class="brand__word">guvercin</span></a>
+    <nav class="nav" aria-label="{S["nav_label"]}">
       <ul>{''.join(items)}</ul>
     </nav>
-    <div class="header-actions">
-      <a class="btn btn--secondary btn--sm try-link" href="{TRY}" target="_blank" rel="noopener">{S["try_nav"]}</a>
-      <a class="icon-btn github-link" href="{REPO}" target="_blank" rel="noopener" aria-label="{S["github_label"]}">{GITHUB_ICON}</a>
-      <button class="icon-btn theme-toggle" type="button" aria-label="{S["theme_label"]}">{SUN_ICON}{MOON_ICON}</button>
-      <button class="icon-btn nav-toggle" type="button" aria-label="{S["menu_label"]}" aria-expanded="false" aria-controls="mobile-menu">{MENU_ICON}</button>
-      <a class="btn btn--primary btn--sm" href="download.html">{S["download"]}</a>
+    <div class="masthead__tools">
+      {lang_toggle(mod, page)}
+      <button class="tool theme-toggle" type="button" aria-label="{S["theme_label"]}">{SUN_ICON}{MOON_ICON}</button>
+      <a class="tool tool--gh" href="{REPO}" target="_blank" rel="noopener" aria-label="{S["github_label"]}">{GITHUB_ICON}</a>
+      <a class="btn btn--primary btn--sm masthead__cta" href="download.html">{S["download"]}</a>
+      <button class="tool nav-toggle" type="button" aria-label="{S["menu_label"]}" aria-expanded="false" aria-controls="mobile-menu">{MENU_ICON}</button>
     </div>
   </div>
 </header>
@@ -163,19 +182,27 @@ def header(mod, active):
 """
 
 
-# ---------------------------------------------------------------- cta band --
+# ------------------------------------------------------------ closing note --
 def cta(mod):
+    """The closing 'airmail letter' that ends most pages."""
     S = mod.S
-    return f"""<section class="cta-band on-dark">
+    return f"""<section class="band band--closing" aria-labelledby="closing-title">
   <div class="wrap">
-    <h2>{S["cta_h2"]}</h2>
-    <p>{S["cta_p"]}</p>
-    <div class="btn-row">
-      <a class="btn btn--primary btn--lg" href="download.html" data-os-button="long">{S["cta_primary"]}</a>
-      <a class="btn btn--secondary btn--lg" href="{REPO}" target="_blank" rel="noopener">{S["cta_secondary"]}</a>
+    <div class="letter airmail">
+      <div class="letter__body">
+        <h2 id="closing-title">{S["cta_h2"]}</h2>
+        <p class="lede">{S["cta_p"]}</p>
+        {actions(
+            btn("download.html", S["cta_primary"], "primary", "lg", attrs='data-os-button="long"'),
+            btn(REPO, S["cta_secondary"], "ink", "lg", external=True),
+            note=S["cta_small"])}
+        {ps(S["ps"], ext(TRY, S["cta_try"]))}
+      </div>
+      <div class="letter__corner">
+        {stamp()}
+        {postmark("guvercin.email", "v" + VERSION, RELEASE_YEAR)}
+      </div>
     </div>
-    <p class="small"><a href="{TRY}" target="_blank" rel="noopener">{S["cta_try"]}</a></p>
-    <p class="small">{S["cta_small"]}</p>
   </div>
 </section>
 """
@@ -183,12 +210,9 @@ def cta(mod):
 
 # ----------------------------------------------------------- language picker --
 def lang_picker(mod, page):
-    """A quiet switcher in the footer.
-
-    English and Turkish are real pages and navigate. The other 62 are the
-    languages the desktop app ships with; they are listed so the count is
-    visible and honest, and marked as app-only rather than pretending.
-    """
+    """The footer list of every language. English and Turkish are real pages
+    and navigate; the other 62 ship in the desktop app and are shown, honestly,
+    as app-only."""
     S = mod.S
     slug = "" if page == "index.html" else page
     site_opts, app_opts = [], []
@@ -200,66 +224,54 @@ def lang_picker(mod, page):
         else:
             app_opts.append(f'<option value="" disabled>{name}</option>')
     nl = chr(10)
-    return f"""    <div class="lang-picker">
-      <label for="lang-select">{S["lang_label"]}</label>
-      <select id="lang-select" class="lang-select">
-        <optgroup label="{S["lang_site"]}">
-{nl.join('          ' + o for o in site_opts)}
-        </optgroup>
-        <optgroup label="{S["lang_app"]} ({len(LANGUAGES)})">
-{nl.join('          ' + o for o in app_opts)}
-        </optgroup>
-      </select>
-      <p class="small">{S["lang_note"]}</p>
-    </div>
+    return f"""      <div class="lang-picker">
+        <label for="lang-select">{S["lang_label"]}</label>
+        <select id="lang-select" class="lang-select">
+          <optgroup label="{S["lang_site"]}">
+{nl.join('            ' + o for o in site_opts)}
+          </optgroup>
+          <optgroup label="{S["lang_app"]} ({len(LANGUAGES)})">
+{nl.join('            ' + o for o in app_opts)}
+          </optgroup>
+        </select>
+        <p class="small">{S["lang_note"]}</p>
+      </div>
 """
 
 
 def footer(mod, page):
     S = mod.S
     up = "../" if mod.DIR else ""
-    return f"""<footer class="site-footer">
+
+    def col(title, links):
+        lis = "".join(
+            f'<li><a href="{h}" target="_blank" rel="noopener">{l}</a></li>' if h.startswith("http")
+            else f'<li><a href="{h}">{l}</a></li>'
+            for h, l in links
+        )
+        return f'<div class="colophon__col"><h2>{title}</h2><ul>{lis}</ul></div>'
+
+    cols = "".join([
+        col(S["f_product"], [("features.html", S["f_features"]), ("download.html", S["f_download"]),
+                             (TRY, S["f_try"]), ("download.html#whats-new", S["f_beta"]),
+                             (RELEASES, S["f_changelog"])]),
+        col(S["f_project"], [(REPO, S["f_github"]), ("open-source.html#contribute", S["f_contribute"]),
+                             ("open-source.html#roadmap", S["f_roadmap"]), ("license.html", S["f_license"])]),
+        col(S["f_support"], [("faq.html", S["f_faq"]), ("contact.html", S["f_contact"]),
+                             (ISSUES, S["f_bug"]), ("privacy.html", S["f_privacy"])]),
+    ])
+    return f"""<footer class="colophon">
   <div class="wrap">
-    <div class="footer-cols">
-      <div>
-        <h2>{S["f_product"]}</h2>
-        <ul>
-          <li><a href="features.html">{S["f_features"]}</a></li>
-          <li><a href="download.html">{S["f_download"]}</a></li>
-          <li><a href="{TRY}" target="_blank" rel="noopener">{S["f_try"]}</a></li>
-          <li><a href="download.html#whats-new">{S["f_beta"]}</a></li>
-          <li><a href="{RELEASES}" target="_blank" rel="noopener">{S["f_changelog"]}</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>{S["f_project"]}</h2>
-        <ul>
-          <li><a href="{REPO}" target="_blank" rel="noopener">{S["f_github"]}</a></li>
-          <li><a href="open-source.html#contribute">{S["f_contribute"]}</a></li>
-          <li><a href="open-source.html#roadmap">{S["f_roadmap"]}</a></li>
-          <li><a href="license.html">{S["f_license"]}</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>{S["f_support"]}</h2>
-        <ul>
-          <li><a href="faq.html">{S["f_faq"]}</a></li>
-          <li><a href="contact.html">{S["f_contact"]}</a></li>
-          <li><a href="{ISSUES}" target="_blank" rel="noopener">{S["f_bug"]}</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>{S["f_legal"]}</h2>
-        <ul>
-          <li><a href="privacy.html">{S["f_privacy"]}</a></li>
-          <li><a href="license.html">{S["f_license"]}</a></li>
-        </ul>
-      </div>
+    <div class="colophon__grid">
+      <div class="colophon__sign">
+        <p class="colophon__word">{mark(up, 34, 32)}<span>guvercin</span></p>
+        <p class="colophon__tag">{S["f_tagline"]}</p>
+{lang_picker(mod, page)}      </div>
+      {cols}
     </div>
-{lang_picker(mod, page)}    <div class="footer-base">
-      <img src="{up}assets/img/logo-mark-dark.svg" width="32" height="30" alt="">
-      <p>{S["f_tagline"]}</p>
-      <p class="copyright">{S["f_copyright"]}</p>
+    <div class="colophon__base">
+      <p>{S["f_copyright"]}</p>
+      <p class="colophon__ver">v{VERSION} · macOS · windows · linux</p>
     </div>
   </div>
 </footer>
@@ -272,12 +284,19 @@ def footer(mod, page):
 # ------------------------------------------------------------------- build --
 def build(mod, page, title, desc, active, body, extra_head="", with_cta=True):
     up = "../" if mod.DIR else ""
-    if up:
-        body = body.replace('="assets/', '="' + up + "assets/")
-    html = head(mod, page, title, desc, extra_head) + header(mod, active) + body
     if with_cta:
-        html += cta(mod)
+        body += cta(mod)
+    if up:
+        # helpers write root-relative "assets/…"; walk back out of /tr/
+        body = body.replace('="assets/', '="' + up + "assets/")
+    html = head(mod, page, title, desc, extra_head) + header(mod, active, page) + body
     html += footer(mod, page)
+    if page == "404.html":
+        # the host serves this file for any missing URL at any depth, so every
+        # local path on it must be absolute
+        html = re.sub(r'(href|src)="(?:\.\./)?assets/', r'\1="/assets/', html)
+        html = re.sub(r'href="(?:\.\./)?site\.webmanifest"', 'href="/site.webmanifest"', html)
+        html = re.sub(r'href="([a-z0-9-]+\.html(?:#[^"]*)?)"', r'href="/' + mod.DIR + r'\1"', html)
     directory = os.path.join(OUT, mod.DIR) if mod.DIR else OUT
     os.makedirs(directory, exist_ok=True)
     with open(os.path.join(directory, page), "w", encoding="utf-8") as f:
@@ -299,7 +318,7 @@ if __name__ == "__main__":
   "description": "source-available email, on your own machine",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#FFFFFF",
+  "background_color": "#FBF7EA",
   "theme_color": "#4A4B4B",
   "icons": [
     { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
@@ -323,7 +342,7 @@ if __name__ == "__main__":
             )
             entries.append(
                 f"  <url>\n    <loc>{loc}</loc>\n{links}\n"
-                f"    <lastmod>2026-12-21</lastmod>\n"
+                f"    <lastmod>2026-12-27</lastmod>\n"
                 f"    <priority>{prio.get(slug, '0.6')}</priority>\n  </url>"
             )
     open(os.path.join(OUT, "sitemap.xml"), "w").write(

@@ -8,14 +8,15 @@ languages stay in step if you regenerate.
 
 | file | what it does |
 | --- | --- |
-| `common.py` | constants (repo URLs, `try.guvercin.email`, the 64-language table) and small HTML helpers |
+| `common.py` | constants (repo URLs, release file names, the 64-language table) and the layout helpers (`band`, `sheet`, `stage`, `window`, `ledger`, …) |
+| `DESIGN_HANDOFF.md` | the design system: tokens, classes, helpers, JS hooks and the house rules |
 | `content_en.py` | every English page body + the English chrome strings |
 | `content_tr.py` | every Turkish page body + the Turkish chrome strings |
-| `build_pages.py` | wraps the bodies in the shared header, CTA band and footer; writes English to the root and Turkish to `/tr/`, plus `sitemap.xml`, `robots.txt`, `site.webmanifest` |
+| `build_pages.py` | wraps the bodies in the shared masthead, closing airmail letter and colophon; writes English to the root and Turkish to `/tr/`, plus `sitemap.xml`, `robots.txt`, `site.webmanifest` |
 | `capture_shots.mjs` | drives `try.guvercin.email` and photographs each screen, in both themes |
 | `shots_to_webp.py` | turns those PNGs into the WebP files `assets/img/` serves |
 
-Building the pages is plain Python 3 with no dependencies:
+Building the pages is plain Python 3.12+ with no dependencies:
 
 ```bash
 python3 tools/build_pages.py

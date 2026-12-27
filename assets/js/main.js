@@ -24,27 +24,27 @@
   var LANG = document.documentElement.lang === "tr" ? "tr" : "en";
   var T = {
     en: {
-      macos: "Download for macOS",
-      windows: "Download for Windows",
-      linux: "Download for Linux",
-      recommended: "recommended for you",
+      macos: "download for macOS",
+      windows: "download for Windows",
+      linux: "download for Linux",
+      recommended: "for this computer",
       copied: "copied",
       consentText: "May we count this visit with Google Analytics? It only measures page views. The app itself never collects anything.",
       consentLink: "privacy policy",
-      consentAccept: "Allow",
-      consentDecline: "No thanks",
+      consentAccept: "allow",
+      consentDecline: "no thanks",
       consentChanged: "Your analytics choice was cleared. You will be asked again."
     },
     tr: {
       macos: "macOS için indir",
       windows: "Windows için indir",
       linux: "Linux için indir",
-      recommended: "senin için önerilen",
+      recommended: "bu bilgisayar için",
       copied: "kopyalandı",
       consentText: "Bu ziyareti Google Analytics ile sayabilir miyiz? Yalnızca sayfa görüntülemelerini ölçer. Uygulamanın kendisi hiçbir şey toplamaz.",
       consentLink: "gizlilik politikası",
-      consentAccept: "İzin ver",
-      consentDecline: "Hayır, teşekkürler",
+      consentAccept: "izin ver",
+      consentDecline: "hayır, teşekkürler",
       consentChanged: "Analitik tercihin silindi. Sana yeniden sorulacak."
     }
   }[LANG];
@@ -56,16 +56,12 @@
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].textContent = T[os];
     }
-    var card = document.querySelector('[data-os-card="' + os + '"]');
-    if (card) {
-      card.classList.add("card--highlight");
-      var slot = card.querySelector("[data-os-pill]");
-      if (slot) {
-        var pill = document.createElement("span");
-        pill.className = "pill pill--yellow";
-        pill.textContent = T.recommended;
-        slot.appendChild(pill);
-      }
+    /* download ledger: mark every row for this OS and fill its note slot */
+    var rows = document.querySelectorAll('[data-os-row="' + os + '"]');
+    for (var r0 = 0; r0 < rows.length; r0++) {
+      rows[r0].classList.add("is-detected");
+      var slot = rows[r0].querySelector("[data-os-note]");
+      if (slot && r0 === 0) slot.textContent = T.recommended;
     }
   }
 
@@ -142,6 +138,56 @@
 
     window.addEventListener("resize", function () {
       if (open && window.innerWidth > 900) setOpen(false);
+    });
+  }
+
+  /* ------------------------------------------------- screenshot stage -- */
+  /* [data-shot-stage] holds a role=tablist ([data-shot-tabs]) of
+     [data-shot-tab=key] buttons, the matching [data-shot-panel=key] panels and
+     [data-shot-caption=key] captions. Arrow keys, Home and End move focus. */
+  var stages = document.querySelectorAll("[data-shot-stage]");
+  for (var st = 0; st < stages.length; st++) {
+    (function (stageEl) {
+      var tabs = stageEl.querySelectorAll("[data-shot-tab]");
+      var select = function (tab, focus) {
+        var key = tab.getAttribute("data-shot-tab");
+        for (var t = 0; t < tabs.length; t++) {
+          var on = tabs[t] === tab;
+          tabs[t].setAttribute("aria-selected", on ? "true" : "false");
+          tabs[t].tabIndex = on ? 0 : -1;
+        }
+        var parts = stageEl.querySelectorAll("[data-shot-panel], [data-shot-caption]");
+        for (var p = 0; p < parts.length; p++) {
+          var k = parts[p].getAttribute("data-shot-panel") || parts[p].getAttribute("data-shot-caption");
+          parts[p].hidden = k !== key;
+        }
+        if (focus) tab.focus();
+        if (tab.scrollIntoView && focus) tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+      };
+      for (var i2 = 0; i2 < tabs.length; i2++) {
+        tabs[i2].addEventListener("click", function (e) { select(e.currentTarget, false); });
+        tabs[i2].addEventListener("keydown", function (e) {
+          var list = Array.prototype.slice.call(tabs);
+          var at = list.indexOf(e.currentTarget);
+          var next = null;
+          if (e.key === "ArrowRight") next = list[(at + 1) % list.length];
+          else if (e.key === "ArrowLeft") next = list[(at - 1 + list.length) % list.length];
+          else if (e.key === "Home") next = list[0];
+          else if (e.key === "End") next = list[list.length - 1];
+          if (next) { e.preventDefault(); select(next, true); }
+        });
+      }
+    })(stages[st]);
+  }
+
+  /* --------------------------------------------------- en / tr toggle -- */
+  /* Record the choice so the redirect in the page head stops guessing. */
+  var langLinks = document.querySelectorAll("[data-lang-link]");
+  for (var ll = 0; ll < langLinks.length; ll++) {
+    langLinks[ll].addEventListener("click", function (e) {
+      try {
+        localStorage.setItem("guvercin-lang", e.currentTarget.getAttribute("data-lang-link"));
+      } catch (err) { /* private mode */ }
     });
   }
 

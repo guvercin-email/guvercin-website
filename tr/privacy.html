@@ -23,11 +23,13 @@
 <meta name="twitter:title" content="gizlilik politikası — guvercin">
 <meta name="twitter:description" content="guvercin'in sunucusu, hesabı ve telemetrisi yok; dolayısıyla toplayacağımız bir şey de yok. uygulamanın ve bu sitenin verini nasıl ele aldığını oku.">
 <meta name="twitter:image" content="https://guvercin.email/assets/img/og-card.png">
-<meta name="theme-color" content="#4A4B4B">
+<meta name="theme-color" content="#FBF7EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1D1B18" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../assets/fonts/HankenGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/style.css">
 <!-- Google Analytics 4 loads only after the visitor accepts it in the consent banner
      (assets/js/main.js). Without a stored "granted" choice nothing is requested from Google. -->
@@ -60,220 +62,196 @@ if(here==="en"&&"privacy.html"===""&&want==="tr"&&location.protocol.indexOf("htt
 </head>
 <body>
 <a class="skip-link" href="#main">içeriğe geç</a>
-<header class="site-header">
-  <div class="wrap site-header__inner">
-    <a class="brand" href="index.html" aria-label="guvercin ana sayfa"><img class="brand__mark--light" src="../assets/img/logo-mark-light.svg" width="34" height="32" alt=""><img class="brand__mark--dark" src="../assets/img/logo-mark-dark.svg" width="34" height="32" alt=""><span>guvercin</span></a>
-    <nav class="nav" aria-label="main">
-      <ul><li><a href="features.html">Özellikler</a></li><li><a href="download.html">İndir</a></li><li><a href="open-source.html">Kaynak Kodu</a></li><li><a href="faq.html">SSS</a></li><li><a href="contact.html">İletişim</a></li></ul>
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="brand" href="index.html" aria-label="guvercin ana sayfa"><img class="mark-light" src="../assets/img/logo-mark-light.svg" width="30" height="28" alt=""><img class="mark-dark" src="../assets/img/logo-mark-dark.svg" width="30" height="28" alt=""><span class="brand__word">guvercin</span></a>
+    <nav class="nav" aria-label="ana menü">
+      <ul><li><a href="features.html">özellikler</a></li><li><a href="download.html">indir</a></li><li><a href="open-source.html">kaynak</a></li><li><a href="faq.html">sss</a></li><li><a href="contact.html">iletişim</a></li></ul>
     </nav>
-    <div class="header-actions">
-      <a class="btn btn--secondary btn--sm try-link" href="https://try.guvercin.email" target="_blank" rel="noopener">Çevrimiçi dene</a>
-      <a class="icon-btn github-link" href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener" aria-label="guvercin GitHub'da"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
-      <button class="icon-btn theme-toggle" type="button" aria-label="temayı değiştir"><svg class="icon-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg><svg class="icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8Z"/></svg></button>
-      <button class="icon-btn nav-toggle" type="button" aria-label="menü" aria-expanded="false" aria-controls="mobile-menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg></button>
-      <a class="btn btn--primary btn--sm" href="download.html">İndir</a>
+    <div class="masthead__tools">
+      <div class="lang-toggle" role="group" aria-label="dil"><a href="/privacy.html" hreflang="en" lang="en" data-lang-link="en">en</a><span aria-hidden="true">/</span><a href="/tr/privacy.html" hreflang="tr" lang="tr" data-lang-link="tr" aria-current="true">tr</a></div>
+      <button class="tool theme-toggle" type="button" aria-label="açık ve koyu tema arasında geç"><svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg><svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8Z"/></svg></button>
+      <a class="tool tool--gh" href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener" aria-label="guvercin GitHub'da"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a class="btn btn--primary btn--sm masthead__cta" href="download.html">indir</a>
+      <button class="tool nav-toggle" type="button" aria-label="menü" aria-expanded="false" aria-controls="mobile-menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
     </div>
   </div>
 </header>
 <div class="mobile-panel" id="mobile-menu" hidden>
-  <ul><li><a href="features.html">Özellikler</a></li><li><a href="download.html">İndir</a></li><li><a href="open-source.html">Kaynak Kodu</a></li><li><a href="faq.html">SSS</a></li><li><a href="contact.html">İletişim</a></li><li><a href="https://try.guvercin.email" target="_blank" rel="noopener">Çevrimiçi dene</a></li><li><a href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">GitHub</a></li></ul>
+  <ul><li><a href="features.html">özellikler</a></li><li><a href="download.html">indir</a></li><li><a href="open-source.html">kaynak</a></li><li><a href="faq.html">sss</a></li><li><a href="contact.html">iletişim</a></li><li><a href="https://try.guvercin.email" target="_blank" rel="noopener">çevrimiçi dene</a></li><li><a href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">github</a></li></ul>
 </div>
 <main id="main">
 
-<section class="section">
-  <div class="wrap prose">
-    <h1>Gizlilik Politikası</h1>
-    <p class="note">sade özet: guvercin'in sunucusu yok, dolayısıyla toplayabileceğimiz bir şey de
-      yok. bu sayfa bunu ayrıntılı anlatıyor.</p>
-    <p class="small">son güncelleme 11 Aralık 2026</p>
-
-    <div class="toc" style="margin:32px 0">
-      <h2 style="font-size:16px;margin-bottom:12px">bu sayfada</h2>
-      <ul>
-        <li><a href="#app">uygulama</a></li>
-        <li><a href="#third-parties">üçüncü taraflar</a></li>
-        <li><a href="#analytics">analitik ve telemetri</a></li>
-        <li><a href="#website">web sitesi</a></li>
-        <li><a href="#email">e-posta</a></li>
-        <li><a href="#children">çocuklar</a></li>
-        <li><a href="#rights">haklarınız</a></li>
-        <li><a href="#changes">değişiklikler</a></li>
-      </ul>
+<header class="intro">
+  <div class="wrap">
+    <div class="sheet">
+      <div class="sheet__margin"><p class="folio"><span class="folio__t">gizlilik</span></p></div>
+      <div class="sheet__body">
+        <h1 class="intro__title">gizlilik politikası</h1>
+        <p class="lede">kısacası: guvercin'in sunucusu yok, dolayısıyla toplayabileceğimiz bir şey de yok. bu sayfa bunu ayrıntılı anlatıyor.</p>
+        <p class="meta">son güncelleme 11 Aralık 2026</p>
+      </div>
     </div>
+  </div>
+</header>
 
-    <p>guvercin kaynağı açık bir masaüstü e-posta uygulamasıdır. Bu politika hem guvercin.email
+
+<section class="band">
+<div class="wrap">
+<div class="sheet sheet--sticky">
+  <div class="sheet__margin"><nav aria-label="bu sayfada"><ul class="toc"><li><a href="#app">uygulama</a></li><li><a href="#third-parties">üçüncü taraflar</a></li><li><a href="#analytics">analitik ve telemetri</a></li><li><a href="#website">web sitesi</a></li><li><a href="#email">e-posta</a></li><li><a href="#children">çocuklar</a></li><li><a href="#rights">hakların</a></li><li><a href="#changes">değişiklikler</a></li></ul></nav></div>
+  <div class="sheet__body">
+<div class="prose legal">
+    <p>guvercin kaynağı açık bir masaüstü e-posta uygulamasıdır. bu politika hem guvercin.email
       web sitesini hem de masaüstü uygulamasını kapsar.</p>
 
-    <h2 id="app" style="font-size:24px">Uygulama</h2>
-    <p>guvercin tamamen kendi bilgisayarınızda çalışır. İletileriniz, taslaklarınız, ekleriniz,
-      takvim etkinlikleriniz, kişileriniz ve görevleriniz cihazınızdaki yerel bir veritabanında
-      saklanır. Hesap kimlik bilgileriniz ve OAuth jetonlarınız da hiçbir zaman düz metin olarak
-      değil, bu şifreli veritabanının içinde tutulur; veritabanı anahtarı işletim sisteminin anahtarlığında saklanır. Hiçbir sunucu, hesap ya da bulut depolama işletmiyoruz —
-      verileriniz bize hiçbir zaman yüklenmez, çünkü gidebileceği bir yer yok.</p>
+    <h2 id="app">uygulama</h2>
+    <p>guvercin tamamen kendi bilgisayarında çalışır. iletilerin, taslakların, eklerin, takvim
+      etkinliklerin, kişilerin ve görevlerin cihazındaki yerel bir veritabanında saklanır. hesap
+      kimlik bilgilerin ve OAuth jetonların da hiçbir zaman düz metin olarak değil, bu şifreli
+      veritabanının içinde tutulur; veritabanı anahtarı işletim sisteminin anahtarlığında durur.
+      hiçbir sunucu, hesap ya da bulut depolama işletmiyoruz — verilerin bize hiçbir zaman
+      yüklenmez, çünkü gidebileceği bir yer yok.</p>
 
-    <h2 id="third-parties" style="font-size:24px">Üçüncü taraflar</h2>
-    <p>Bir hesap eklediğinizde uygulama, bilgisayarınızdan doğrudan kendi e-posta, takvim veya kişi
-      sağlayıcınıza bağlanır (örneğin Gmail, Outlook, Yandex ya da kendi IMAP/SMTP veya CalDAV
-      sunucunuz). Bu bağlantılar ilgili sağlayıcının gizlilik politikasına tabidir. İletilerin
-      içindeki uzak görseller siz yüklemeyi seçene kadar hiç çekilmez; gönderen avatarları üçüncü
-      taraf servislerden istenebilir. İkisi de Ayarlar'dan kapatılabilir. Bir e-postadaki bağlantıyı açmak onu kendi tarayıcınızda açar.</p>
+    <h2 id="third-parties">üçüncü taraflar</h2>
+    <p>bir hesap eklediğinde uygulama, bilgisayarından doğrudan kendi e-posta, takvim veya kişi
+      sağlayıcına bağlanır (örneğin Gmail, Outlook, Yandex ya da kendi IMAP/SMTP veya CalDAV
+      sunucun). bu bağlantılar ilgili sağlayıcının gizlilik politikasına tabidir. iletilerin
+      içindeki uzak görseller sen yüklemeyi seçene kadar hiç çekilmez; gönderen avatarları üçüncü
+      taraf servislerden istenebilir. ikisi de ayarlardan kapatılabilir. bir e-postadaki bağlantıyı
+      açmak onu kendi tarayıcında açar.</p>
 
-    <h2 id="analytics" style="font-size:24px">Analitik ve telemetri</h2>
-    <p>Uygulama hiçbir analitik, kullanım istatistiği veya çökme telemetrisi toplamaz ve içinde
-      reklam ya da takip kodu bulunmaz. Güncelleme sunabilmek için günde bir kez GitHub'dan en
-      yeni sürümü listeleyen küçük bir dosya ister; bu istek sen ya da postan hakkında hiçbir
-      bilgi taşımaz ve Ayarlar → Genel altından kapatılabilir.</p>
+    <h2 id="analytics">analitik ve telemetri</h2>
+    <p>uygulama hiçbir analitik, kullanım istatistiği veya çökme telemetrisi toplamaz ve içinde
+      reklam ya da takip kodu bulunmaz. güncelleme sunabilmek için günde bir kez GitHub'dan en yeni
+      sürümü listeleyen küçük bir dosya ister; bu istek sen ya da postan hakkında hiçbir bilgi
+      taşımaz ve ayarlar → genel altından kapatılabilir.</p>
 
-    <h2 id="website" style="font-size:24px">Web sitesi</h2>
-    <p>guvercin.email statik bir sitedir. Yalnızca onay penceresinde “İzin ver” seçersen Google
-      Analytics 4, IP anonimleştirmesi açık olarak sayfa görüntülemelerini ve tahmini tekil ziyaretçi
-      sayısını ölçer; Google bu durumda kullanım ve cihaz verilerini kendi gizlilik koşullarına göre
-      işleyebilir. “Hayır, teşekkürler” dersen ya da pencereyi yanıtlamazsan Google’dan hiçbir şey
-      yüklenmez. Tercihin tarayıcında saklanır; <button type="button" class="btn btn--ghost"
-      data-consent-reset>analitik tercihini değiştir</button>. Tarayıcınızda açık/koyu tema ve dil tercihiniz
-      saklanır. Barındırma sağlayıcımız güvenlik ve güvenilirlik için standart sunucu günlükleri
-      (IP adresi, tarayıcı türü, istenen sayfa) tutabilir. İndirmeler GitHub üzerinden sunulur; bir
-      sürüm indirdiğinizde GitHub'ın kendi gizlilik politikası geçerlidir.</p>
+    <h2 id="website">web sitesi</h2>
+    <p>guvercin.email statik bir sitedir. yalnızca onay penceresinde “izin ver” seçersen Google
+      Analytics 4, IP anonimleştirmesi açık olarak sayfa görüntülemelerini ve tahmini tekil
+      ziyaretçi sayısını ölçer; Google bu durumda kullanım ve cihaz verilerini kendi gizlilik
+      koşullarına göre işleyebilir. “hayır, teşekkürler” dersen ya da pencereyi yanıtlamazsan
+      Google’dan hiçbir şey yüklenmez. tercihin tarayıcında saklanır; <button type="button"
+      class="btn btn--ghost" data-consent-reset>analitik tercihini değiştir</button>. tema ve dil
+      tercihin de tarayıcında saklanır. barındırma sağlayıcımız güvenlik ve güvenilirlik için
+      standart sunucu günlükleri (IP adresi, tarayıcı türü, istenen sayfa) tutabilir. indirmeler
+      GitHub üzerinden sunulur; bir sürüm indirdiğinde GitHub'ın kendi gizlilik politikası
+      geçerlidir.</p>
 
-    <h2 id="email" style="font-size:24px">E-posta</h2>
+    <h2 id="email">e-posta</h2>
     <p><a href="mailto:hello@guvercin.email">hello@guvercin.email</a> veya
-      <a href="mailto:support@guvercin.email">support@guvercin.email</a> adresine yazarsanız,
-      iletinizi ve adresinizi yalnızca size yanıt vermek ve konunun kaydını tutmak için gereken
-      süre boyunca saklarız; hiçbir zaman pazarlama için kullanmayız.</p>
+      <a href="mailto:support@guvercin.email">support@guvercin.email</a> adresine yazarsan,
+      iletini ve adresini yalnızca sana yanıt vermek ve konunun kaydını tutmak için gereken süre
+      boyunca saklarız; hiçbir zaman pazarlama için kullanmayız.</p>
 
-    <h2 id="children" style="font-size:24px">Çocuklar</h2>
+    <h2 id="children">çocuklar</h2>
     <p>guvercin 13 yaşın altındaki çocuklara yönelik değildir.</p>
 
-    <h2 id="rights" style="font-size:24px">Haklarınız</h2>
-    <p>Hakkınızda hiçbir kişisel veri tutmadığımız için dışa aktaracağımız veya sileceğimiz bir şey
-      yok — verileriniz zaten kendi elinizde, kendi diskinizde. Bize e-posta yazdıysanız ve o
-      yazışmanın silinmesini istiyorsanız, söyleyin, sileriz.</p>
+    <h2 id="rights">hakların</h2>
+    <p>hakkında hiçbir kişisel veri tutmadığımız için dışa aktaracağımız veya sileceğimiz bir şey
+      yok — verilerin zaten kendi elinde, kendi diskinde. bize yazdıysan ve o yazışmanın
+      silinmesini istiyorsan, söyle, sileriz.</p>
 
-    <h2 id="changes" style="font-size:24px">Değişiklikler</h2>
-    <p>Bu politika değişirse yukarıdaki tarih güncellenir ve değişiklik web sitesinin herkese açık
+    <h2 id="changes">değişiklikler</h2>
+    <p>bu politika değişirse yukarıdaki tarih güncellenir ve değişiklik web sitesinin herkese açık
       depo geçmişinde görünür olur.</p>
 
-    <p>Sorular: <a href="mailto:hello@guvercin.email">hello@guvercin.email</a></p>
+    <p>sorular: <a href="mailto:hello@guvercin.email">hello@guvercin.email</a></p>
+    </div>
   </div>
+</div>
+</div>
 </section>
 
+
 </main>
-<footer class="site-footer">
+<footer class="colophon">
   <div class="wrap">
-    <div class="footer-cols">
-      <div>
-        <h2>Ürün</h2>
-        <ul>
-          <li><a href="features.html">Özellikler</a></li>
-          <li><a href="download.html">İndir</a></li>
-          <li><a href="https://try.guvercin.email" target="_blank" rel="noopener">Çevrimiçi dene</a></li>
-          <li><a href="download.html#whats-new">Yenilikler</a></li>
-          <li><a href="https://github.com/guvercin-email/guvercin-desktop/releases" target="_blank" rel="noopener">Değişiklik günlüğü</a></li>
-        </ul>
+    <div class="colophon__grid">
+      <div class="colophon__sign">
+        <p class="colophon__word"><img class="mark-light" src="../assets/img/logo-mark-light.svg" width="34" height="32" alt=""><img class="mark-dark" src="../assets/img/logo-mark-dark.svg" width="34" height="32" alt=""><span>guvercin</span></p>
+        <p class="colophon__tag">kaynağı açık e-posta, kendi bilgisayarında.</p>
+      <div class="lang-picker">
+        <label for="lang-select">dil</label>
+        <select id="lang-select" class="lang-select">
+          <optgroup label="bu web sitesi">
+            <option value="/privacy.html" data-lang="en">English</option>
+            <option value="/tr/privacy.html" data-lang="tr" selected>Türkçe</option>
+          </optgroup>
+          <optgroup label="uygulama bunları da konuşuyor (64)">
+            <option value="" disabled>العربية</option>
+            <option value="" disabled>العربية (البحرين)</option>
+            <option value="" disabled>العربية (فلسطين)</option>
+            <option value="" disabled>Azərbaycanca</option>
+            <option value="" disabled>Български</option>
+            <option value="" disabled>বাংলা</option>
+            <option value="" disabled>Bosanski</option>
+            <option value="" disabled>Català</option>
+            <option value="" disabled>Čeština</option>
+            <option value="" disabled>Dansk</option>
+            <option value="" disabled>Deutsch</option>
+            <option value="" disabled>Ελληνικά</option>
+            <option value="" disabled>Español</option>
+            <option value="" disabled>Eesti</option>
+            <option value="" disabled>فارسی</option>
+            <option value="" disabled>Suomi</option>
+            <option value="" disabled>Filipino</option>
+            <option value="" disabled>Français</option>
+            <option value="" disabled>हिन्दी</option>
+            <option value="" disabled>Hrvatski</option>
+            <option value="" disabled>Magyar</option>
+            <option value="" disabled>Հայերեն</option>
+            <option value="" disabled>Bahasa Indonesia</option>
+            <option value="" disabled>Íslenska</option>
+            <option value="" disabled>Italiano</option>
+            <option value="" disabled>日本語</option>
+            <option value="" disabled>ქართული</option>
+            <option value="" disabled>Қазақша</option>
+            <option value="" disabled>한국어</option>
+            <option value="" disabled>Кыргызча</option>
+            <option value="" disabled>ລາວ</option>
+            <option value="" disabled>Lietuvių</option>
+            <option value="" disabled>Latviešu</option>
+            <option value="" disabled>Македонски</option>
+            <option value="" disabled>Монгол</option>
+            <option value="" disabled>Bahasa Melayu</option>
+            <option value="" disabled>မြန်မာ</option>
+            <option value="" disabled>नेपाली</option>
+            <option value="" disabled>Nederlands</option>
+            <option value="" disabled>Norsk</option>
+            <option value="" disabled>ਪੰਜਾਬੀ</option>
+            <option value="" disabled>Polski</option>
+            <option value="" disabled>پښتو</option>
+            <option value="" disabled>Português</option>
+            <option value="" disabled>Română</option>
+            <option value="" disabled>Русский</option>
+            <option value="" disabled>සිංහල</option>
+            <option value="" disabled>Slovenčina</option>
+            <option value="" disabled>Slovenščina</option>
+            <option value="" disabled>Soomaali</option>
+            <option value="" disabled>Shqip</option>
+            <option value="" disabled>Shqip (Kosovë)</option>
+            <option value="" disabled>Српски</option>
+            <option value="" disabled>Svenska</option>
+            <option value="" disabled>Kiswahili</option>
+            <option value="" disabled>ไทย</option>
+            <option value="" disabled>Türkmençe</option>
+            <option value="" disabled>Українська</option>
+            <option value="" disabled>اردو</option>
+            <option value="" disabled>Oʻzbekcha</option>
+            <option value="" disabled>Tiếng Việt</option>
+            <option value="" disabled>中文</option>
+          </optgroup>
+        </select>
+        <p class="small">web sitesi İngilizce ve Türkçe; uygulamanın kendisi 64 dille geliyor.</p>
       </div>
-      <div>
-        <h2>Proje</h2>
-        <ul>
-          <li><a href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="open-source.html#contribute">Katkıda bulun</a></li>
-          <li><a href="open-source.html#roadmap">Yol haritası</a></li>
-          <li><a href="license.html">Lisans</a></li>
-        </ul>
       </div>
-      <div>
-        <h2>Destek</h2>
-        <ul>
-          <li><a href="faq.html">SSS</a></li>
-          <li><a href="contact.html">İletişim</a></li>
-          <li><a href="https://github.com/guvercin-email/guvercin-desktop/issues" target="_blank" rel="noopener">Hata bildir</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Yasal</h2>
-        <ul>
-          <li><a href="privacy.html">Gizlilik Politikası</a></li>
-          <li><a href="license.html">Lisans</a></li>
-        </ul>
-      </div>
+      <div class="colophon__col"><h2>ürün</h2><ul><li><a href="features.html">özellikler</a></li><li><a href="download.html">indir</a></li><li><a href="https://try.guvercin.email" target="_blank" rel="noopener">çevrimiçi dene</a></li><li><a href="download.html#whats-new">yenilikler</a></li><li><a href="https://github.com/guvercin-email/guvercin-desktop/releases" target="_blank" rel="noopener">değişiklik günlüğü</a></li></ul></div><div class="colophon__col"><h2>proje</h2><ul><li><a href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">github</a></li><li><a href="open-source.html#contribute">katkıda bulun</a></li><li><a href="open-source.html#roadmap">yol haritası</a></li><li><a href="license.html">lisans</a></li></ul></div><div class="colophon__col"><h2>destek</h2><ul><li><a href="faq.html">sss</a></li><li><a href="contact.html">iletişim</a></li><li><a href="https://github.com/guvercin-email/guvercin-desktop/issues" target="_blank" rel="noopener">hata bildir</a></li><li><a href="privacy.html">gizlilik</a></li></ul></div>
     </div>
-    <div class="lang-picker">
-      <label for="lang-select">Dil</label>
-      <select id="lang-select" class="lang-select">
-        <optgroup label="bu web sitesi">
-          <option value="/privacy.html" data-lang="en">English</option>
-          <option value="/tr/privacy.html" data-lang="tr" selected>Türkçe</option>
-        </optgroup>
-        <optgroup label="uygulama bunları da konuşuyor (64)">
-          <option value="" disabled>العربية</option>
-          <option value="" disabled>العربية (البحرين)</option>
-          <option value="" disabled>العربية (فلسطين)</option>
-          <option value="" disabled>Azərbaycanca</option>
-          <option value="" disabled>Български</option>
-          <option value="" disabled>বাংলা</option>
-          <option value="" disabled>Bosanski</option>
-          <option value="" disabled>Català</option>
-          <option value="" disabled>Čeština</option>
-          <option value="" disabled>Dansk</option>
-          <option value="" disabled>Deutsch</option>
-          <option value="" disabled>Ελληνικά</option>
-          <option value="" disabled>Español</option>
-          <option value="" disabled>Eesti</option>
-          <option value="" disabled>فارسی</option>
-          <option value="" disabled>Suomi</option>
-          <option value="" disabled>Filipino</option>
-          <option value="" disabled>Français</option>
-          <option value="" disabled>हिन्दी</option>
-          <option value="" disabled>Hrvatski</option>
-          <option value="" disabled>Magyar</option>
-          <option value="" disabled>Հայերեն</option>
-          <option value="" disabled>Bahasa Indonesia</option>
-          <option value="" disabled>Íslenska</option>
-          <option value="" disabled>Italiano</option>
-          <option value="" disabled>日本語</option>
-          <option value="" disabled>ქართული</option>
-          <option value="" disabled>Қазақша</option>
-          <option value="" disabled>한국어</option>
-          <option value="" disabled>Кыргызча</option>
-          <option value="" disabled>ລາວ</option>
-          <option value="" disabled>Lietuvių</option>
-          <option value="" disabled>Latviešu</option>
-          <option value="" disabled>Македонски</option>
-          <option value="" disabled>Монгол</option>
-          <option value="" disabled>Bahasa Melayu</option>
-          <option value="" disabled>မြန်မာ</option>
-          <option value="" disabled>नेपाली</option>
-          <option value="" disabled>Nederlands</option>
-          <option value="" disabled>Norsk</option>
-          <option value="" disabled>ਪੰਜਾਬੀ</option>
-          <option value="" disabled>Polski</option>
-          <option value="" disabled>پښتو</option>
-          <option value="" disabled>Português</option>
-          <option value="" disabled>Română</option>
-          <option value="" disabled>Русский</option>
-          <option value="" disabled>සිංහල</option>
-          <option value="" disabled>Slovenčina</option>
-          <option value="" disabled>Slovenščina</option>
-          <option value="" disabled>Soomaali</option>
-          <option value="" disabled>Shqip</option>
-          <option value="" disabled>Shqip (Kosovë)</option>
-          <option value="" disabled>Српски</option>
-          <option value="" disabled>Svenska</option>
-          <option value="" disabled>Kiswahili</option>
-          <option value="" disabled>ไทย</option>
-          <option value="" disabled>Türkmençe</option>
-          <option value="" disabled>Українська</option>
-          <option value="" disabled>اردو</option>
-          <option value="" disabled>Oʻzbekcha</option>
-          <option value="" disabled>Tiếng Việt</option>
-          <option value="" disabled>中文</option>
-        </optgroup>
-      </select>
-      <p class="small">web sitesi İngilizce ve Türkçe; uygulamanın kendisi 64 dille geliyor.</p>
-    </div>
-    <div class="footer-base">
-      <img src="../assets/img/logo-mark-dark.svg" width="32" height="30" alt="">
-      <p>kaynağı açık e-posta, kendi bilgisayarında</p>
-      <p class="copyright">© 2026 guvercin — kaynağı açık, özenle yapıldı.</p>
+    <div class="colophon__base">
+      <p>© 2026 guvercin — kaynağı açık, özenle yapıldı.</p>
+      <p class="colophon__ver">v0.9.0 · macOS · windows · linux</p>
     </div>
   </div>
 </footer>
