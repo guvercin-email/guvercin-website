@@ -87,7 +87,7 @@ if(here==="en"&&"privacy.html"===""&&want==="tr"&&location.protocol.indexOf("htt
     <div class="sheet">
       <div class="sheet__margin"><p class="folio"><span class="folio__t">gizlilik</span></p></div>
       <div class="sheet__body">
-        <h1 class="intro__title">gizlilik politikası</h1>
+        <h1 class="intro__title"><span class="hl">gizlilik</span> politikası</h1>
         <p class="lede">kısacası: guvercin'in sunucusu yok, dolayısıyla toplayabileceğimiz bir şey de yok. bu sayfa bunu ayrıntılı anlatıyor.</p>
         <p class="meta">son güncelleme 11 Aralık 2026</p>
       </div>
@@ -107,19 +107,22 @@ if(here==="en"&&"privacy.html"===""&&want==="tr"&&location.protocol.indexOf("htt
 
     <h2 id="app">uygulama</h2>
     <p>guvercin tamamen kendi bilgisayarında çalışır. iletilerin, taslakların, eklerin, takvim
-      etkinliklerin, kişilerin ve görevlerin cihazındaki yerel bir veritabanında saklanır. hesap
-      kimlik bilgilerin ve OAuth jetonların da hiçbir zaman düz metin olarak değil, bu şifreli
-      veritabanının içinde tutulur; veritabanı anahtarı işletim sisteminin anahtarlığında durur.
-      hiçbir sunucu, hesap ya da bulut depolama işletmiyoruz — verilerin bize hiçbir zaman
-      yüklenmez, çünkü gidebileceği bir yer yok.</p>
+      etkinliklerin, kişilerin ve görevlerin cihazındaki SQLCipher ile şifreli yerel bir
+      veritabanında saklanır; önbellekteki dosyalar ve kurtarılan taslaklar XChaCha20-Poly1305 ile
+      mühürlenir. hesap kimlik bilgilerin ve OAuth jetonların da hiçbir zaman düz metin olarak
+      değil, bu şifreli veritabanının içinde tutulur; veritabanı anahtarı işletim sisteminin
+      anahtarlığında durur. hiçbir sunucu, hesap ya da bulut depolama işletmiyoruz — verilerin bize
+      hiçbir zaman yüklenmez, çünkü gidebileceği bir yer yok.</p>
 
     <h2 id="third-parties">üçüncü taraflar</h2>
     <p>bir hesap eklediğinde uygulama, bilgisayarından doğrudan kendi e-posta, takvim veya kişi
       sağlayıcına bağlanır (örneğin Gmail, Outlook, Yandex ya da kendi IMAP/SMTP veya CalDAV
       sunucun). bu bağlantılar ilgili sağlayıcının gizlilik politikasına tabidir. iletilerin
-      içindeki uzak görseller sen yüklemeyi seçene kadar hiç çekilmez; gönderen avatarları üçüncü
-      taraf servislerden istenebilir. ikisi de ayarlardan kapatılabilir. bir e-postadaki bağlantıyı
-      açmak onu kendi tarayıcında açar.</p>
+      içindeki uzak görseller sen yüklemeyi seçene kadar hiç çekilmez; izleme pikselleri çevrimdışı
+      engellenir ve bağlantılardaki takip parametreleri yerelde temizlenir. isteğe bağlı yapay zekâ
+      özellikleri yalnızca kendi bilgisayarındaki yerel Ollama örneğine bağlanır. gönderen
+      avatarları üçüncü taraf servislerden istenebilir ve ayarlardan kapatılabilir. bir e-postadaki
+      bağlantıyı açmak onu kendi tarayıcında açar.</p>
 
     <h2 id="analytics">analitik ve telemetri</h2>
     <p>uygulama hiçbir analitik, kullanım istatistiği veya çökme telemetrisi toplamaz ve içinde

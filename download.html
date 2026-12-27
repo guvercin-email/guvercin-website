@@ -126,17 +126,17 @@ if(here==="en"&&"download.html"===""&&want==="tr"&&location.protocol.indexOf("ht
     <article class="release">
       <p class="meta release__date">v0.9.0 · 2026</p>
       <h2>what’s new in 0.9.0</h2>
-      <p>a refreshed V6 interface with 51 redrawn icons and the classic ribbon menu back, a
-        redesigned <strong>unified inbox</strong>, <strong>three list densities</strong>,
+      <p>a refreshed V6 interface with 51 redrawn icons and the classic ribbon menu back, alongside
+        a redesigned <strong>unified inbox</strong>, <strong>three list densities</strong>,
         <strong>schedule send</strong>, <strong>insert free slots</strong> while composing,
         <strong>contact timelines</strong>, natural-language quick-add for calendar and tasks, a
         guided <strong>mail migration wizard</strong> (Thunderbird, Apple Mail, Gmail Takeout,
         Outlook / Proton) and a <strong>sync &amp; health doctor</strong>.</p>
-      <p>also hardened: duplicate-send protection, offline tracker-pixel blocking and tracking-link
-        cleaning, encrypted draft recovery, least-privilege permissions per window, faster startup
-        with smaller bundles, better local AI (8K context, cancellation, local hybrid search),
-        Turkish-Q and international keyboard shortcuts, and full translation parity across 64
-        languages.</p>
+      <p>under the hood: duplicate-send protection, offline tracker-pixel blocking and tracking-link
+        cleaning, SQLCipher encrypted cache and draft recovery, S/MIME and OpenPGP support,
+        least-privilege permissions per window, faster startup with smaller bundles, improved local
+        AI with Ollama (8K context, cancellation, local hybrid search), Turkish-Q and international
+        keyboard shortcuts, and full translation parity across 64 languages.</p>
       <p>already using guvercin? update from settings → updates, or install the new package over
         the old one.</p>
       <p><a href="https://github.com/guvercin-email/guvercin-desktop/releases/latest" target="_blank" rel="noopener">release notes</a> · <a href="https://github.com/guvercin-email/guvercin-desktop/releases/download/v0.9.0/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a></p>
@@ -186,8 +186,8 @@ if(here==="en"&&"download.html"===""&&want==="tr"&&location.protocol.indexOf("ht
   <div>
     <p class="folio"><span class="folio__n">04</span><span class="folio__t">first run</span></p>
     <h2 class="mt-s">add your account in three steps</h2>
-    <ol class="steps"><li>choose “continue with Google” or type your email address</li><li>confirm in your browser, or fill in your IMAP and SMTP details — guvercin tries to detect them for you</li><li>wait for the first sync. after that, your mail is there offline too.</li></ol>
-    <p>add as many accounts as you like; each keeps its own local database.</p>
+    <ol class="steps"><li>choose “continue with Google” or Microsoft, or type your email address</li><li>confirm in your browser, or fill in your IMAP and SMTP details — guvercin tries to detect them for you</li><li>wait for the first sync — or run the migration wizard to import from Thunderbird, Apple Mail, Gmail Takeout, Outlook or Proton.</li></ol>
+    <p>add as many accounts as you like; each keeps its own encrypted local database, and all of them meet in the unified inbox.</p>
   </div>
 </div>
 </div>

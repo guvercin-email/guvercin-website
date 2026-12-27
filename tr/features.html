@@ -87,7 +87,7 @@ if(here==="en"&&"features.html"===""&&want==="tr"&&location.protocol.indexOf("ht
     <div class="sheet">
       <div class="sheet__margin"><p class="folio"><span class="folio__t">özellikler</span></p></div>
       <div class="sheet__body">
-        <h1 class="intro__title">guvercin'in yaptığı her şey</h1>
+        <h1 class="intro__title"><span class="hl">guvercin</span>'in yaptığı her şey</h1>
         <p class="lede">bir posta uygulaması, bir takvim, bir adres defteri ve bir görev listesi — tek bir yerel pencerede, kendi makinende. aşağıdaki her görüntü gerçek 0.9.0 uygulamasından.</p>
         
       </div>
@@ -104,18 +104,18 @@ if(here==="en"&&"features.html"===""&&want==="tr"&&location.protocol.indexOf("ht
 <article class="chapter" id="mail">
   <div class="chapter__head">
     <div><p class="folio"><span class="folio__n">01</span><span class="folio__t">posta</span></p><h2 class="mt-s">uslu duran bir gelen kutusu</h2></div>
-    <div class="chapter__text"><p>birden fazla IMAP ve SMTP hesabı yan yana, her biri kendi yerel veritabanıyla; hepsi için bildirimler ve Ctrl/Cmd+1–9 ile geçiş. tam IMAP klasör yönetimi: klasör oluştur, yeniden adlandır, sil ve sırala; etiket sırası ve okunmamış sayıları da senin elinde.</p><p>otomatik alıntı katlamalı sohbet görünümü, ayarlanabilir okuma bölmesi, hesap başına tema ve yazı boyutu. arama — yapılandırılmış gelişmiş arama dahil — çevrimdışıyken de çalışır.</p></div>
+    <div class="chapter__text"><p>sıfırdan çizilmiş 51 ikonlu V6 arayüzü, klasik şerit menü, baştan tasarlanan birleşik gelen kutusu ve üç liste yoğunluğu. istediğin kadar IMAP ve SMTP hesabını yan yana tut; her biri kendi yerel veritabanıyla çalışır, hepsi için bildirim alırsın ve Ctrl/Cmd+1–9 ile geçersin.</p><p>tam IMAP klasör yönetimi, otomatik alıntı katlamalı sohbet görünümü, ayarlanabilir okuma bölmesi, hesap başına tema ve yazı boyutu. arama — yapılandırılmış gelişmiş arama dahil — çevrimdışıyken de çalışır.</p></div>
   </div>
   <div class="reveal"><div class="window">
   <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — posta</span></div>
   <div class="window__view"><div class="shots"><img class="shot shot--light" src="../assets/img/shot-mail-light.webp" width="1600" height="1000" alt="klasör ağacı, ileti listesi ve okuma bölmesinin yan yana durduğu e-posta görünümü" loading="lazy" decoding="async"><img class="shot shot--dark" src="../assets/img/shot-mail-dark.webp" width="1600" height="1000" alt="klasör ağacı, ileti listesi ve okuma bölmesinin yan yana durduğu e-posta görünümü" loading="lazy" decoding="async"></div></div>
 </div></div>
-  <ul class="ruled"><li>deneme önizlemeli canlı e-posta kuralları, yerel spam ve gönderen engelleme</li><li>kenar çubuğundan doğrudan klasör yönetimi</li><li>.eml dosyalarını doğrudan aç; iletileri .eml ya da ham RFC822 olarak dışa aktar</li><li>iletiyi yazdır</li></ul>
+  <ul class="ruled"><li>deneme önizlemeli canlı e-posta kuralları, yerel spam ve gönderen engelleme</li><li>Thunderbird, Apple Mail, Gmail Takeout, Outlook ve Proton için rehberli taşıma sihirbazı</li><li>.eml ve MBOX dosyalarını doğrudan aç; iletileri .eml ya da ham RFC822 olarak dışa aktar</li><li>ekler merkezi, “yanıt beklenenler” takibi ve ileti yazdırma</li></ul>
 </article>
 <article class="chapter" id="sign-in">
   <div class="chapter__head">
-    <div><p class="folio"><span class="folio__n">02</span><span class="folio__t">giriş</span></p><h2 class="mt-s">Google için tek tık, diğer herkes için düz IMAP</h2></div>
-    <div class="chapter__text"><p>rehberli kurulum ilk hesabında sana eşlik eder. “Google ile devam et”, sistem tarayıcında bir OAuth2 (XOAUTH2) PKCE akışı çalıştırır; yani parolan guvercin'e hiç yazılmaz.</p><p>diğer her şey için guvercin adresinden yola çıkıp sağlayıcının sunucularını yoklar; sunucu, port ve şifrelemeyi elle değiştirebilirsin: Gmail, Outlook ve Hotmail, Yandex, iCloud, Fastmail, kendi sunucun.</p></div>
+    <div><p class="folio"><span class="folio__n">02</span><span class="folio__t">giriş</span></p><h2 class="mt-s">Google ve Microsoft için tek tık, diğer herkes için düz IMAP</h2></div>
+    <div class="chapter__text"><p>rehberli kurulum ilk hesabında sana eşlik eder. Google ve Microsoft / Outlook girişleri sistem tarayıcında bir OAuth2 (XOAUTH2) PKCE akışı çalıştırır; yani parolan guvercin'e hiç yazılmaz.</p><p>diğer her şey için guvercin adresinden yola çıkıp sağlayıcının sunucularını yoklar; sunucu, port ve şifrelemeyi elle değiştirebilirsin: Gmail, Outlook ve Hotmail, Yandex, iCloud, Fastmail ya da kendi sunucun.</p></div>
   </div>
   <div class="reveal"><div class="window">
   <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — giriş</span></div>
@@ -126,7 +126,7 @@ if(here==="en"&&"features.html"===""&&want==="tr"&&location.protocol.indexOf("ht
 <article class="chapter" id="composer">
   <div class="chapter__head">
     <div><p class="folio"><span class="folio__n">03</span><span class="folio__t">yazma</span></p><h2 class="mt-s">düzgün yaz</h2></div>
-    <div class="chapter__text"><p>satır içi hızlı yanıtla konunun içinde yanıtla ya da biçimlendirme şeritli zengin metin editörünü, sürükle bırak ekleri ve ayrı pencereyi kullan. taslaklar yerelde kaydedilir; bekleyen gönderimler giden kutusunda bekler.</p><p>herhangi bir dosyaya sağ tıklayıp “guvercin ile gönder”i seç, dosya ekli bir ileti açılsın — Windows ve Linux'ta otomatik kaydedilir. macOS'te dosyayı pencereye sürükle ya da Birlikte Aç'ı kullan.</p></div>
+    <div class="chapter__text"><p>satır içi hızlı yanıtla konunun içinde yanıtla ya da biçimlendirme şeritli zengin metin editörünü, sürükle bırak ekleri ve ayrı pencereyi kullan. zamanla gönder ile iletinin ne zaman çıkacağını seç, yazarken takviminden müsait saat ekle.</p><p>taslaklar şifreli taslak kurtarmayla yerelde saklanır, çift gönderim kilidi yanlışlıkla iki kez göndermeyi önler, bekleyenler giden kutusunda sırasını bekler. Windows ve Linux'ta herhangi bir dosyaya sağ tıklayıp “guvercin ile gönder”i seç; macOS'te dosyayı pencereye sürükle.</p></div>
   </div>
   <div class="reveal"><div class="window">
   <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — yazma</span></div>
@@ -137,7 +137,7 @@ if(here==="en"&&"features.html"===""&&want==="tr"&&location.protocol.indexOf("ht
 <article class="chapter" id="calendar">
   <div class="chapter__head">
     <div><p class="folio"><span class="folio__n">04</span><span class="folio__t">takvim</span></p><h2 class="mt-s">haftan, aynı pencerede</h2></div>
-    <div class="chapter__text"><p>hesap başına birden fazla takvim, kendi sunucuna CalDAV eşitlemesi, Google Takvim eşitlemesi ve .ics içe/dışa aktarımı.</p><p>başka bir sekmede değil, postanın yanında durur; bütün mesele de bu.</p></div>
+    <div class="chapter__text"><p>hesap başına birden fazla takvim, kendi sunucuna CalDAV eşitlemesi, Google Takvim eşitlemesi ve .ics içe/dışa aktarımı. doğal dille hızlı eklemeyle aklındakini doğrudan yaz, müsait saat ekle ile açık aralıkları yazdığın e-postaya bırak.</p><p>başka bir sekmede değil, postanın yanında durur; bütün mesele de bu.</p></div>
   </div>
   <div class="reveal"><div class="window">
   <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — takvim</span></div>
@@ -148,7 +148,7 @@ if(here==="en"&&"features.html"===""&&want==="tr"&&location.protocol.indexOf("ht
 <article class="chapter" id="contacts">
   <div class="chapter__head">
     <div><p class="folio"><span class="folio__n">05</span><span class="folio__t">kişiler</span></p><h2 class="mt-s">gerçekten senin olan bir adres defteri</h2></div>
-    <div class="chapter__text"><p>kişi listeleri ve gruplar, vCard içe/dışa aktarımı ve Google Kişiler eşitlemesi.</p><p>gönderen avatarları ileti açılırken çözülür, adresler sen yazarken tamamlanır.</p></div>
+    <div class="chapter__text"><p>kişi listeleri ve gruplar, her kişiyle yazışma geçmişini gösteren kişi zaman çizelgeleri, vCard içe/dışa aktarımı ve Google Kişiler eşitlemesi.</p><p>gönderen avatarları ileti açılırken çözülür, adresler sen yazarken tamamlanır.</p></div>
   </div>
   <div class="reveal"><div class="window">
   <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — kişiler</span></div>
@@ -159,7 +159,7 @@ if(here==="en"&&"features.html"===""&&want==="tr"&&location.protocol.indexOf("ht
 <article class="chapter" id="tasks">
   <div class="chapter__head">
     <div><p class="folio"><span class="folio__n">06</span><span class="folio__t">görevler</span></p><h2 class="mt-s">postanın yanında yapılacaklar</h2></div>
-    <div class="chapter__text"><p>birden fazla görev listesi, bitenleri tek dokunuşla temizleme ve Google Görevler eşitlemesi — o e-postayla ilgili yapman gereken şey, e-postanın yanında durur.</p></div>
+    <div class="chapter__text"><p>birden fazla görev listesi, doğal dille hızlı ekleme, bitenleri tek dokunuşla temizleme ve Google Görevler eşitlemesi — o e-postayla ilgili yapman gereken şey, e-postanın yanında durur.</p></div>
   </div>
   <div class="reveal"><div class="window">
   <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — görevler</span></div>
@@ -170,7 +170,7 @@ if(here==="en"&&"features.html"===""&&want==="tr"&&location.protocol.indexOf("ht
 <article class="chapter" id="offline">
   <div class="chapter__head">
     <div><p class="folio"><span class="folio__n">07</span><span class="folio__t">çevrimdışı</span></p><h2 class="mt-s">uçakta da çalışan bir e-posta uygulaması</h2></div>
-    <div class="chapter__text"><p>posta kutuları yerel bir veritabanına eşitlenir; posta, ekler, satır içi görseller ve arama bağlantı olmadan da çalışır.</p><p>giden posta giden kutusunda güvenle bekler, çevrimdışıyken yaptığın her şey döndüğünde tekrar oynatılır. istediğin an tam ya da klasör bazında eşitleme başlatabilirsin.</p></div>
+    <div class="chapter__text"><p>posta kutuları yerel bir veritabanına eşitlenir; posta, ekler, satır içi görseller ve yerel hibrit arama bağlantı olmadan da çalışır. giden posta giden kutusunda güvenle bekler, döndüğünde tekrar oynatılır.</p><p>yerleşik eşitleme &amp; sağlık doktoru eşitleme sorunlarını inceleyip onarır; isteğe bağlı yerel yapay zekâ yalnızca bilgisayarındaki Ollama ile konuşur (8K bağlam, iptal edilebilir) — hiçbir bulut API'sine gitmez.</p></div>
   </div>
   <div class="reveal"><div class="window">
   <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — çevrimdışı</span></div>
@@ -181,7 +181,7 @@ if(here==="en"&&"features.html"===""&&want==="tr"&&location.protocol.indexOf("ht
 <article class="chapter" id="appearance">
   <div class="chapter__head">
     <div><p class="folio"><span class="folio__n">08</span><span class="folio__t">görünüm</span></p><h2 class="mt-s">kendine göre ayarla</h2></div>
-    <div class="chapter__text"><p>açık, koyu ya da sistemi izle — ve dosyadan içe aktarabildiğin özel temalar. uygulamayla 64 arayüz dili geliyor; hepsi depo üzerinden katkıyla geldi.</p><p>guvercin Hanken Grotesk ile gelir ve okuma yazı tipini hesap başına değiştirmene izin verir.</p></div>
+    <div class="chapter__text"><p>51 yeni ikonlu V6 görünümü, klasik şerit menü, üç liste yoğunluğu, açık veya koyu tema, sistemi izle modu ve dosyadan içe aktarabildiğin özel temalar. 64 arayüz dili tam çeviri eşitliğiyle birlikte gelir.</p><p>guvercin Hanken Grotesk ile gelir; okuma yazı tipini ve boyutunu hesap başına değiştirebilirsin.</p></div>
   </div>
   <div class="reveal"><div class="window">
   <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — görünüm</span></div>
@@ -192,7 +192,7 @@ if(here==="en"&&"features.html"===""&&want==="tr"&&location.protocol.indexOf("ht
 <article class="chapter" id="keyboard">
   <div class="chapter__head">
     <div><p class="folio"><span class="folio__n">09</span><span class="folio__t">klavye</span></p><h2 class="mt-s">her kısayol senin, değiştirebilirsin</h2></div>
-    <div class="chapter__text"><p>tek tuşluk işlemler (J/K ile gez, E ile arşivle, S ile yıldızla), G ardından I/S/D/T ile gelen kutusu, gönderilenler, taslaklar ve çöp kutusuna atla, Ctrl/Cmd+1–9 ile hesap değiştir.</p><p>kısayollar posta, gezinme ve sekmeler, görünüm ve yerleşim, yazma ve uygulama diye gruplanır — her biri yeniden atanabilir ya da kapatılabilir.</p></div>
+    <div class="chapter__text"><p>tek tuşluk işlemler (J/K ile gez, E ile arşivle, S ile yıldızla), G ardından I/S/D/T ile gelen kutusu, gönderilenler, taslaklar ve çöp kutusuna atla, Ctrl/Cmd+1–9 ile hesap değiştir; Türkçe-Q ve uluslararası klavye düzenleri tam desteklenir.</p><p>kısayollar posta, gezinme ve sekmeler, görünüm ve yerleşim, yazma ve uygulama diye gruplanır — her biri yeniden atanabilir ya da kapatılabilir.</p></div>
   </div>
   <div class="reveal"><div class="window">
   <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — klavye</span></div>
@@ -203,7 +203,7 @@ if(here==="en"&&"features.html"===""&&want==="tr"&&location.protocol.indexOf("ht
 <article class="chapter" id="privacy">
   <div class="chapter__head">
     <div><p class="folio"><span class="folio__n">10</span><span class="folio__t">gizlilik</span></p><h2 class="mt-s">hiçbir şey görmeyelim diye tasarlandı</h2></div>
-    <div class="chapter__text"><p>her veritabanı SQLCipher ile şifrelidir, önbellekteki dosyalar XChaCha20-Poly1305 ile mühürlenir. bu kapatılamaz; anahtar işletim sisteminin anahtarlığında durur. bütün profilini şifreli bir .guvercin-backup dosyası olarak dışa aktarıp geri yükleyebilirsin.</p><p>uzak görseller sen istemeden yüklenmez; yani bir iletiyi açmak gönderene hiçbir şey söylemez. uygulamanın hiçbir yerinde telemetri, çökme raporu ya da reklam yok.</p></div>
+    <div class="chapter__text"><p>her veritabanı SQLCipher ile şifrelidir; önbellekteki dosyalar ve kurtarılan taslaklar XChaCha20-Poly1305 ile mühürlenir. bu kapatılamaz; anahtar işletim sisteminin anahtarlığında durur. S/MIME ve OpenPGP imzalama ve şifreleme yerleşiktir; bütün profilini şifreli .guvercin-backup olarak dışa aktarabilirsin.</p><p>uzak görseller sen istemeden yüklenmez, izleme pikselleri çevrimdışı engellenir ve bağlantılardaki takip parametreleri temizlenir. pencereler en az yetkiyle çalışır; uygulamanın hiçbir yerinde telemetri, çökme raporu ya da reklam yok.</p></div>
   </div>
   <div class="reveal"><div class="window">
   <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — gizlilik</span></div>
@@ -238,7 +238,7 @@ if(here==="en"&&"features.html"===""&&want==="tr"&&location.protocol.indexOf("ht
     <div class="letter airmail">
       <div class="letter__body">
         <h2 id="closing-title">gelen kutunu geri almaya hazır mısın?</h2>
-        <p class="lede">ücretsiz, kaynağı açık ve uygulama hiçbir zaman eve telefon açmaz.</p>
+        <p class="lede">ücretsiz, kaynağı açık ve uygulama dışarıya hiçbir veri göndermez.</p>
         <div class="actions">
   <a class="btn btn--primary btn--lg" href="download.html" data-os-button="long">guvercin'i indir</a><a class="btn btn--ink btn--lg" href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">kaynağı oku</a>
   <p class="actions__note">macOS · Windows · Linux — sürüm 0.9.0</p>

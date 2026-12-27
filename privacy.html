@@ -87,7 +87,7 @@ if(here==="en"&&"privacy.html"===""&&want==="tr"&&location.protocol.indexOf("htt
     <div class="sheet">
       <div class="sheet__margin"><p class="folio"><span class="folio__t">privacy</span></p></div>
       <div class="sheet__body">
-        <h1 class="intro__title">privacy policy</h1>
+        <h1 class="intro__title"><span class="hl">privacy</span> policy</h1>
         <p class="lede">the short version: guvercin has no servers, so there is nothing for us to collect. this page explains that in more detail.</p>
         <p class="meta">last updated 11 December 2026</p>
       </div>
@@ -107,7 +107,8 @@ if(here==="en"&&"privacy.html"===""&&want==="tr"&&location.protocol.indexOf("htt
 
     <h2 id="app">the app</h2>
     <p>guvercin runs entirely on your own computer. your messages, drafts, attachments, calendar
-      events, contacts and tasks are stored in a local database on your device. your account
+      events, contacts and tasks are stored in a SQLCipher-encrypted local database on your device,
+      with cached files and recovered drafts sealed using XChaCha20-Poly1305. your account
       credentials and OAuth tokens are stored inside that encrypted database, never in plain text,
       and the operating system’s credential store holds the database key. we operate no servers,
       no accounts and no cloud storage — your data is never uploaded to us, because there is
@@ -117,9 +118,11 @@ if(here==="en"&&"privacy.html"===""&&want==="tr"&&location.protocol.indexOf("htt
     <p>when you add an account, the app connects directly from your computer to your own email,
       calendar or contacts provider (for example Gmail, Outlook, Yandex, or your own IMAP/SMTP or
       CalDAV server). those connections are governed by that provider’s privacy policy. remote
-      images inside messages are not loaded until you choose to load them, and sender avatars may
-      be requested from third-party services; both can be turned off in settings. opening a link in
-      an email opens it in your own browser.</p>
+      images inside messages are not loaded until you choose to load them, tracker pixels are
+      blocked offline and tracking parameters are stripped from links locally. optional AI features
+      connect only to a local Ollama instance on your own machine. sender avatars may be requested
+      from third-party services and can be turned off in settings. opening a link in an email opens
+      it in your own browser.</p>
 
     <h2 id="analytics">analytics and telemetry</h2>
     <p>the app collects no analytics, no usage statistics and no crash telemetry, and it contains

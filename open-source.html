@@ -87,7 +87,7 @@ if(here==="en"&&"open-source.html"===""&&want==="tr"&&location.protocol.indexOf(
     <div class="sheet">
       <div class="sheet__margin"><p class="folio"><span class="folio__t">source</span></p></div>
       <div class="sheet__body">
-        <h1 class="intro__title">source-available, because it is your mail</h1>
+        <h1 class="intro__title"><span class="hl">source-available</span>, because it is your mail</h1>
         <p class="lede">email is the most personal archive most people own — password resets, contracts, the thread where you agreed the price, letters from people who are gone. software that reads an archive like that should be readable itself.</p>
         
       </div>
@@ -120,7 +120,7 @@ if(here==="en"&&"open-source.html"===""&&want==="tr"&&location.protocol.indexOf(
   <div class="sheet__body">
 
     <h2 class="band__head">four parts, all of them boring on purpose</h2>
-    <dl class="defs"><div><dt>Tauri</dt><dd>the native shell. one small window instead of a browser bundled per app.</dd></div><div><dt>Rust</dt><dd>the mail engine — IMAP, SMTP and sync. memory safety matters when you parse other people’s messages.</dd></div><div><dt>React</dt><dd>the interface. a familiar layer, so a fix does not need a new UI toolkit first.</dd></div><div><dt>SQLite</dt><dd>local storage. your mail ends up in a file you own, on a disk you own.</dd></div></dl>
+    <dl class="defs"><div><dt>Tauri</dt><dd>the native shell. one small window instead of a browser bundled per app.</dd></div><div><dt>Rust</dt><dd>the mail engine — IMAP, SMTP and sync. memory safety matters when you parse other people’s messages.</dd></div><div><dt>React</dt><dd>the interface. a familiar layer, so a fix does not need a new UI toolkit first.</dd></div><div><dt>SQLite</dt><dd>SQLCipher-encrypted local storage. your mail ends up in a file you own, on a disk you own.</dd></div></dl>
   </div>
 </div>
 </div>
@@ -154,7 +154,7 @@ if(here==="en"&&"open-source.html"===""&&want==="tr"&&location.protocol.indexOf(
 
     <h2 class="band__head">roadmap</h2>
     <p class="small">indicative, not a promise — what we would like to do next, in no strict order.</p>
-    <ul class="statuses"><li class="status status--shipped"><span class="status__state">shipped</span><span class="status__name">unified cross-account search</span></li><li class="status status--shipped"><span class="status__state">shipped</span><span class="status__name">OpenPGP WKD, key manager &amp; GPG decrypt / verify</span></li><li class="status status--shipped"><span class="status__state">shipped</span><span class="status__name">Microsoft / Outlook OAuth2</span></li><li class="status status--shipped"><span class="status__state">shipped</span><span class="status__name">signed Tauri auto-updater</span></li><li class="status status--doing"><span class="status__state">in progress</span><span class="status__name">signed and notarized builds</span></li><li class="status status--planned"><span class="status__state">planned</span><span class="status__name">a mobile companion</span></li></ul>
+    <ul class="statuses"><li class="status status--shipped"><span class="status__state">shipped</span><span class="status__name">unified inbox &amp; cross-account search</span></li><li class="status status--shipped"><span class="status__state">shipped</span><span class="status__name">OpenPGP (WKD, key manager, GPG) &amp; S/MIME</span></li><li class="status status--shipped"><span class="status__state">shipped</span><span class="status__name">Microsoft / Outlook OAuth2</span></li><li class="status status--shipped"><span class="status__state">shipped</span><span class="status__name">signed Tauri auto-updater</span></li><li class="status status--doing"><span class="status__state">in progress</span><span class="status__name">signed and notarized builds</span></li><li class="status status--planned"><span class="status__state">planned</span><span class="status__name">a mobile companion</span></li></ul>
     <p>want something else? <a href="https://github.com/guvercin-email/guvercin-desktop/issues" target="_blank" rel="noopener">open an issue</a> — the roadmap follows what people ask for.</p>
   </div>
 </div>

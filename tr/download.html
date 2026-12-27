@@ -127,16 +127,17 @@ if(here==="en"&&"download.html"===""&&want==="tr"&&location.protocol.indexOf("ht
     <article class="release">
       <p class="meta release__date">v0.9.0 · 2026</p>
       <h2>0.9.0 sürümünde neler yeni?</h2>
-      <p>sıfırdan çizilmiş 51 ikonlu yenilenen V6 arayüzü ve geri gelen klasik şerit menü, baştan
-        tasarlanan <strong>birleşik gelen kutusu</strong>, <strong>üç liste yoğunluğu</strong>,
+      <p>sıfırdan çizilmiş 51 ikonlu yenilenen V6 arayüzü ve geri gelen klasik şerit menünün yanında
+        baştan tasarlanan <strong>birleşik gelen kutusu</strong>, <strong>üç liste yoğunluğu</strong>,
         <strong>zamanla gönder</strong>, yazarken <strong>müsait saat ekle</strong>,
         <strong>kişi zaman çizelgesi</strong>, takvim ve görevler için doğal dille hızlı ekleme,
         rehberli <strong>e-posta taşıma sihirbazı</strong> (Thunderbird, Apple Mail, Gmail Takeout,
         Outlook / Proton) ve <strong>eşitleme &amp; sağlık doktoru</strong>.</p>
-      <p>güçlendirilenler: çift gönderim kilidi, çevrimdışı izleme pikseli engelleme ve takip
-        bağlantısı temizleme, şifreli taslak kurtarma, pencere başına en az yetki, daha küçük
-        paketlerle daha hızlı açılış, geliştirilmiş yerel yapay zekâ (8K bağlam, iptal, yerel hibrit
-        arama), Türkçe-Q ve uluslararası klavye kısayolları ve 64 dilde tam çeviri eşitliği.</p>
+      <p>kaputun altında: çift gönderim kilidi, çevrimdışı izleme pikseli engelleme ve takip
+        bağlantısı temizleme, SQLCipher ile şifreli önbellek ve taslak kurtarma, S/MIME ve OpenPGP
+        desteği, pencere başına en az yetki, daha küçük paketlerle daha hızlı açılış, Ollama ile
+        geliştirilmiş yerel yapay zekâ (8K bağlam, iptal, yerel hibrit arama), Türkçe-Q ve
+        uluslararası klavye kısayolları ve 64 dilde tam çeviri eşitliği.</p>
       <p>guvercin’i zaten kullanıyor musun? ayarlar → güncellemeler’den güncelle ya da yeni paketi
         eskisinin üzerine kur.</p>
       <p><a href="https://github.com/guvercin-email/guvercin-desktop/releases/latest" target="_blank" rel="noopener">yayın notları</a> · <a href="https://github.com/guvercin-email/guvercin-desktop/releases/download/v0.9.0/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a></p>
@@ -186,8 +187,8 @@ if(here==="en"&&"download.html"===""&&want==="tr"&&location.protocol.indexOf("ht
   <div>
     <p class="folio"><span class="folio__n">04</span><span class="folio__t">ilk açılış</span></p>
     <h2 class="mt-s">üç adımda hesabını ekle</h2>
-    <ol class="steps"><li>“Google ile devam et”i seç ya da e-posta adresini yaz</li><li>tarayıcında onayla ya da IMAP ve SMTP bilgilerini gir — guvercin bunları senin için bulmayı dener</li><li>ilk eşitlemeyi bekle. sonrasında postan çevrimdışıyken de elinin altında.</li></ol>
-    <p>istediğin kadar hesap ekleyebilirsin; her biri kendi yerel veritabanını tutar.</p>
+    <ol class="steps"><li>“Google ile devam et” ya da Microsoft’u seç, veya e-posta adresini yaz</li><li>tarayıcında onayla ya da IMAP ve SMTP bilgilerini gir — guvercin bunları senin için bulmayı dener</li><li>ilk eşitlemeyi bekle — ya da taşıma sihirbazıyla Thunderbird, Apple Mail, Gmail Takeout, Outlook veya Proton’dan aktar.</li></ol>
+    <p>istediğin kadar hesap ekleyebilirsin; her biri kendi şifreli yerel veritabanını tutar ve hepsi birleşik gelen kutusunda buluşur.</p>
   </div>
 </div>
 </div>
@@ -196,7 +197,7 @@ if(here==="en"&&"download.html"===""&&want==="tr"&&location.protocol.indexOf("ht
 
 <section class="band">
 <div class="wrap">
-<div class="sheet">
+<div class="sheet prose-sheet">
   <div class="sheet__margin"><p class="folio"><span class="folio__n">05</span><span class="folio__t">kaynaktan</span></p></div>
   <div class="sheet__body">
 
@@ -221,7 +222,7 @@ npm run app:build</code></pre></div>
     <div class="letter airmail">
       <div class="letter__body">
         <h2 id="closing-title">gelen kutunu geri almaya hazır mısın?</h2>
-        <p class="lede">ücretsiz, kaynağı açık ve uygulama hiçbir zaman eve telefon açmaz.</p>
+        <p class="lede">ücretsiz, kaynağı açık ve uygulama dışarıya hiçbir veri göndermez.</p>
         <div class="actions">
   <a class="btn btn--primary btn--lg" href="download.html" data-os-button="long">guvercin'i indir</a><a class="btn btn--ink btn--lg" href="https://github.com/guvercin-email/guvercin-desktop" target="_blank" rel="noopener">kaynağı oku</a>
   <p class="actions__note">macOS · Windows · Linux — sürüm 0.9.0</p>

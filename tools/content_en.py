@@ -70,22 +70,22 @@ JSONLD = """<script type="application/ld+json">
 STAGE_TABS = [
     ("mail", "mail",
      "the guvercin mail view: a folder tree on the left, a message list in the middle and the open message on the right",
-     "the mail view — folders, a message list and the reading pane, side by side."),
+     "the V6 mail view — classic ribbon, unified inbox, three list densities and the reading pane side by side."),
     ("calendar", "calendar",
      "a month view of the built-in calendar with several coloured events",
-     "the calendar sits beside your mail, not in another tab. CalDAV and Google Calendar sync."),
+     "the calendar sits beside your mail, not in another tab — with CalDAV, Google Calendar sync and natural-language quick-add."),
     ("contacts", "contacts",
      "the contacts view with a searchable list and a contact detail panel",
-     "an address book that lives on your disk, with vCard import and Google Contacts sync."),
+     "an address book on your disk, with contact timelines, vCard import and Google Contacts sync."),
     ("tasks", "tasks",
      "three task lists shown side by side with checkboxes, some items completed",
-     "task lists next to the email that created them."),
+     "task lists next to the email that created them, with natural-language quick-add and Google Tasks sync."),
     ("composer", "composer",
      "a popped-out compose window with a formatting ribbon, address fields and two attached files",
-     "a rich-text composer that pops out into its own window. drafts save locally."),
+     "a rich-text composer that pops out into its own window, with schedule send, insert free slots and encrypted draft recovery."),
     ("offline", "offline",
      "the network panel reporting the internet as offline, with the message list still readable behind it",
-     "no connection? mail, attachments and search keep working from the local copy."),
+     "no connection? mail, attachments and local search keep working, with a sync &amp; health doctor when you reconnect."),
 ]
 
 INDEX = f"""<main id="main">
@@ -119,16 +119,20 @@ INDEX = f"""<main id="main">
     <h2 class="band__head">one window for the things email touches</h2>
     {contents([
         ("all your accounts, one place",
-         "as many IMAP and SMTP accounts as you like, switched with Ctrl/Cmd+1–9 — or sign in to "
-         "Google or Microsoft / Outlook with one click.", "features.html#mail"),
+         "a redesigned unified inbox across as many IMAP and SMTP accounts as you like — switch with "
+         "Ctrl/Cmd+1–9, sign in to Google or Microsoft with one click, or bring old mail over with "
+         "the migration wizard.", "features.html#mail"),
         ("more than mail",
-         "a calendar, an address book and task lists, in the same window as your inbox.",
+         "a calendar, an address book with contact timelines, and task lists — with "
+         "natural-language quick-add and insert free slots while you write.",
          "features.html#calendar"),
         ("private by design",
-         "SQLCipher-encrypted local storage, remote images blocked until you ask, encrypted "
-         ".guvercin-backup exports. nothing is ever uploaded to us.", "features.html#privacy"),
+         "SQLCipher-encrypted local storage and draft recovery, offline tracker blocking and link "
+         "cleaning, S/MIME and OpenPGP, and encrypted .guvercin-backup exports. nothing is ever "
+         "uploaded to us.", "features.html#privacy"),
         ("yours to keep",
-         "source-available and free for good. no subscription, no paid tier, nothing to upgrade to.",
+         "source-available and free for good, in 64 languages. no subscription, no paid tier, "
+         "nothing to upgrade to.",
          "license.html"),
     ])}'''))}
 
@@ -136,11 +140,12 @@ INDEX = f"""<main id="main">
   <div>
     {folio("02", "offline")}
     <h2 class="mt-s">email that behaves like a desktop app</h2>
-    <p>conversation threading across folders, IMAP IDLE push, an attachments hub, “waiting for”
-      follow-ups, MBOX and .eml import, and live mail rules with a dry-run preview.</p>
+    <p>a V6 interface with 51 redrawn icons, the classic ribbon menu, three list densities,
+      conversation threading across folders, IMAP IDLE push, schedule send, and live mail rules
+      with a dry-run preview.</p>
     <p>search runs against the local database, so it works on a train with no signal too — next
-      to OpenPGP key management, full encrypted backups and optional, localhost-only AI through
-      Ollama.</p>
+      to a sync &amp; health doctor, S/MIME and OpenPGP, full encrypted backups and optional,
+      localhost-only AI through Ollama.</p>
     <p>{btn("features.html", "see everything it does", "quiet")}</p>
   </div>
   <div class="reveal">{window("offline", "the network panel open over the mail view, reporting the internet as offline while the message list stays readable from the local copy", "guvercin — offline")}</div>
@@ -151,8 +156,9 @@ INDEX = f"""<main id="main">
     <div class="prose mt-m">
       <p>there is no guvercin cloud. the app connects from your computer straight to your own
         provider, and everything it keeps — messages, drafts, attachments, events, contacts, tasks —
-        stays in a local database on your disk. no telemetry, no crash reporting, no advertising,
-        and no account to create in the first place.</p>
+        stays in a SQLCipher-encrypted database on your disk. tracker pixels are blocked offline,
+        tracking parameters are stripped from links, and there is no telemetry, no crash reporting,
+        no advertising and no account to create.</p>
       <p>we have nothing to sell, because we never receive anything.</p>
       <p>{btn("privacy.html", "read the privacy policy", "quiet")}</p>
     </div>'''), tone="cream")}
@@ -213,17 +219,17 @@ DOWNLOAD = f"""<main id="main">
     <article class="release">
       <p class="meta release__date">v{VERSION} · {RELEASE_YEAR}</p>
       <h2>what’s new in {VERSION}</h2>
-      <p>a refreshed V6 interface with 51 redrawn icons and the classic ribbon menu back, a
-        redesigned <strong>unified inbox</strong>, <strong>three list densities</strong>,
+      <p>a refreshed V6 interface with 51 redrawn icons and the classic ribbon menu back, alongside
+        a redesigned <strong>unified inbox</strong>, <strong>three list densities</strong>,
         <strong>schedule send</strong>, <strong>insert free slots</strong> while composing,
         <strong>contact timelines</strong>, natural-language quick-add for calendar and tasks, a
         guided <strong>mail migration wizard</strong> (Thunderbird, Apple Mail, Gmail Takeout,
         Outlook / Proton) and a <strong>sync &amp; health doctor</strong>.</p>
-      <p>also hardened: duplicate-send protection, offline tracker-pixel blocking and tracking-link
-        cleaning, encrypted draft recovery, least-privilege permissions per window, faster startup
-        with smaller bundles, better local AI (8K context, cancellation, local hybrid search),
-        Turkish-Q and international keyboard shortcuts, and full translation parity across 64
-        languages.</p>
+      <p>under the hood: duplicate-send protection, offline tracker-pixel blocking and tracking-link
+        cleaning, SQLCipher encrypted cache and draft recovery, S/MIME and OpenPGP support,
+        least-privilege permissions per window, faster startup with smaller bundles, improved local
+        AI with Ollama (8K context, cancellation, local hybrid search), Turkish-Q and international
+        keyboard shortcuts, and full translation parity across 64 languages.</p>
       <p>already using guvercin? update from settings → updates, or install the new package over
         the old one.</p>
       <p>{ext(LATEST_RELEASE, "release notes")} · {ext(f"{ASSET_BASE}/{SHA256SUMS}", SHA256SUMS)}</p>
@@ -261,10 +267,10 @@ DOWNLOAD = f"""<main id="main">
   <div>
     {folio("04", "first run")}
     <h2 class="mt-s">add your account in three steps</h2>
-    {steps(["choose “continue with Google” or type your email address",
+    {steps(["choose “continue with Google” or Microsoft, or type your email address",
             "confirm in your browser, or fill in your IMAP and SMTP details — guvercin tries to detect them for you",
-            "wait for the first sync. after that, your mail is there offline too."])}
-    <p>add as many accounts as you like; each keeps its own local database.</p>
+            "wait for the first sync — or run the migration wizard to import from Thunderbird, Apple Mail, Gmail Takeout, Outlook or Proton."])}
+    <p>add as many accounts as you like; each keeps its own encrypted local database, and all of them meet in the unified inbox.</p>
   </div>
 </div>''', tone="deep")}
 
@@ -297,69 +303,77 @@ def chapter(n, anchor, label, title, shot_name, alt, paragraphs, bullets=None, e
 CHAPTERS = [
     ("mail", "mail", "an inbox that behaves", "mail",
      "the mail view with the folder tree, message list and reading pane side by side",
-     ["several IMAP and SMTP accounts side by side, each with its own local database, "
-      "notifications for all of them, and Ctrl/Cmd+1–9 to switch. full IMAP folder management: "
-      "create, rename, delete and reorder folders, with custom label order and unread counts.",
-      "conversation view with automatic quote folding, an adjustable reading pane, and a theme and "
-      "font size per account. search — including structured advanced search — keeps working "
-      "offline."],
+     ["a V6 interface with 51 redrawn icons, the classic ribbon menu, a redesigned unified inbox "
+      "and three list densities. keep as many IMAP and SMTP accounts as you like side by side, each "
+      "with its own local database, notifications for all of them, and Ctrl/Cmd+1–9 to switch.",
+      "full IMAP folder management, conversation view with automatic quote folding, an adjustable "
+      "reading pane, and a theme and font size per account. search — including structured advanced "
+      "search — keeps working offline."],
      ["live mail rules with a dry-run preview, plus local spam and sender blocking",
-      "folder management straight from the sidebar",
-      "open .eml files directly; export messages as .eml or raw RFC822",
-      "print a message"]),
-    ("sign-in", "sign-in", "one click for Google, plain IMAP for everyone else", "signin",
+      "guided migration wizard for Thunderbird, Apple Mail, Gmail Takeout, Outlook and Proton",
+      "open .eml and MBOX files directly; export messages as .eml or raw RFC822",
+      "attachments hub, “waiting for” follow-ups and message printing"]),
+    ("sign-in", "sign-in", "one click for Google and Microsoft, plain IMAP for everyone else", "signin",
      "the add-an-account dialog offering Google sign-in above a manual email and password form",
-     ["a guided setup walks you through your first account. “continue with Google” runs an OAuth2 "
-      "(XOAUTH2) PKCE flow in your system browser, so your password is never typed into guvercin.",
+     ["a guided setup walks you through your first account. Google and Microsoft / Outlook sign-in "
+      "run an OAuth2 (XOAUTH2) PKCE flow in your system browser, so your password is never typed "
+      "into guvercin.",
       "for everything else, guvercin probes your provider’s servers from your address and lets you "
       "override host, port and encryption by hand: Gmail, Outlook and Hotmail, Yandex, iCloud, "
-      "Fastmail, self-hosted."], None),
+      "Fastmail, or your own server."], None),
     ("composer", "composer", "write properly", "composer",
      "a popped-out compose window with a formatting ribbon, address fields and two attached files",
      ["reply in place with inline quick reply, or open the rich-text editor with a formatting "
-      "ribbon, drag-and-drop attachments and a pop-out window. drafts save locally; queued sends "
-      "wait in the outbox.",
-      "right-click any file and choose “send with guvercin” to start a message with it attached — "
-      "registered automatically on Windows and Linux. on macOS, drag the file onto the window or "
-      "use Open With."], None),
+      "ribbon, drag-and-drop attachments and a pop-out window. use schedule send to pick when a "
+      "message leaves, or insert free slots straight from your calendar while you write.",
+      "drafts save locally with encrypted draft recovery, duplicate-send protection guards against "
+      "double clicks, and queued sends wait in the outbox. right-click any file and choose “send "
+      "with guvercin” on Windows and Linux, or drag it onto the window on macOS."], None),
     ("calendar", "calendar", "your week, in the same window", "calendar",
      "a month view of the built-in calendar with several coloured events",
      ["several calendars per account, CalDAV sync against your own server, Google Calendar sync, "
-      "and .ics import and export.",
+      "and .ics import and export. add events in plain words with natural-language quick-add, and "
+      "drop open times straight into an email with insert free slots.",
       "it sits beside your mail rather than in another tab, which is the whole point."], None),
     ("contacts", "contacts", "an address book that is actually yours", "contacts",
      "the contacts view with a searchable list and a contact detail panel",
-     ["contact lists and groups, vCard import and export, and Google Contacts sync.",
+     ["contact lists and groups, contact timelines showing your message history with each person, "
+      "vCard import and export, and Google Contacts sync.",
       "sender avatars resolve as a message opens, and addresses autocomplete while you write."], None),
     ("tasks", "tasks", "todos next to your mail", "tasks",
      "three task lists shown side by side with checkboxes, some items completed",
-     ["several task lists, one-tap clearing of finished items, and Google Tasks sync — so the "
-      "thing you meant to do about that email lives beside the email."], None),
+     ["several task lists, natural-language quick-add, one-tap clearing of finished items, and "
+      "Google Tasks sync — so the thing you meant to do about that email lives beside the email."], None),
     ("offline", "offline", "a plane-friendly mail client", "offline",
      "the network panel reporting the internet as offline, with the message list still readable behind it",
-     ["mailboxes sync into a local database, so mail, attachments, inline images and search all "
-      "work without a connection.",
-      "outgoing mail waits safely in the outbox and everything you did offline is replayed when "
-      "you are back. trigger a full or per-mailbox sync whenever you like."], None),
+     ["mailboxes sync into a local database, so mail, attachments, inline images and local hybrid "
+      "search all work without a connection. outgoing mail waits safely in the outbox and replays "
+      "when you are back.",
+      "a built-in sync &amp; health doctor helps inspect and repair sync issues, and optional local "
+      "AI runs strictly against localhost Ollama (8K context, cancellable) — never a cloud API."], None),
     ("appearance", "appearance", "make it yours", "appearance",
      "the appearance settings with light, dark and follow-system theme cards above a font picker",
-     ["light, dark, or follow the system — and custom themes you can import from a file. 64 "
-      "interface languages ship with the app, all contributed through the repository.",
-      "guvercin ships with Hanken Grotesk and lets you change the reading font per account."],
+     ["V6 styling with 51 redrawn icons, the classic ribbon menu, three list densities, light or "
+      "dark themes, follow-system mode and custom themes imported from a file. 64 interface "
+      "languages ship with full translation parity.",
+      "guvercin ships with Hanken Grotesk and lets you change the reading font and size per account."],
      None),
     ("keyboard", "keyboard", "every shortcut is yours to change", "keyboard",
      "the shortcuts settings listing mail and navigation shortcuts with keycaps and toggles",
      ["single-key actions (J/K to move, E to archive, S to star), go-to chords (G then I/S/D/T for "
-      "inbox, sent, drafts and trash) and Ctrl/Cmd+1–9 to switch accounts.",
+      "inbox, sent, drafts and trash), Ctrl/Cmd+1–9 to switch accounts, and proper support for "
+      "Turkish-Q and international keyboard layouts.",
       "shortcuts are grouped into mail, navigation and tabs, view and layout, compose and "
       "application — and every one can be rebound or switched off."], None),
     ("privacy", "privacy", "designed so we never see anything", "privacy",
      "the encryption setting, with stored data encrypted using AES-256 through SQLCipher and XChaCha20, switched on",
-     ["every database is SQLCipher-encrypted and cached files are sealed with XChaCha20-Poly1305. "
-      "that cannot be switched off, and the operating system’s credential store holds the key. "
-      "export and restore your whole profile as an encrypted .guvercin-backup file.",
-      "remote images stay unloaded until you ask, so opening a message tells the sender nothing. "
-      "there is no telemetry, no crash reporting and no advertising anywhere in the app."], None),
+     ["every database is SQLCipher-encrypted and cached files and recovered drafts are sealed with "
+      "XChaCha20-Poly1305. that cannot be switched off, and the operating system’s credential store "
+      "holds the key. S/MIME and OpenPGP signing and encryption are built in, alongside encrypted "
+      ".guvercin-backup profile exports.",
+      "remote images stay unloaded until you ask, tracker pixels are blocked offline and tracking "
+      "parameters are cleaned from links. windows run with least-privilege permissions, and there "
+      "is no telemetry, no crash reporting and no advertising anywhere in the app."], None),
 ]
 
 KEYCAPS = [
@@ -386,7 +400,7 @@ FEATURES_BODY = "".join(
 
 FEATURES = f"""<main id="main">
 
-{intro("features", "everything guvercin does",
+{intro("features", f"everything {hl('guvercin')} does",
        "a mail client, a calendar, an address book and a task list — in one native window, on your own machine. every picture below is the real " + VERSION + " app.")}
 
 {band(sheet(FEATURES_INDEX, FEATURES_BODY, cls="sheet--sticky"))}
@@ -400,8 +414,8 @@ FEATURES = f"""<main id="main">
 
 # ======================================================== open-source.html ==
 ROADMAP = [
-    ("unified cross-account search", "shipped", "shipped"),
-    ("OpenPGP WKD, key manager &amp; GPG decrypt / verify", "shipped", "shipped"),
+    ("unified inbox &amp; cross-account search", "shipped", "shipped"),
+    ("OpenPGP (WKD, key manager, GPG) &amp; S/MIME", "shipped", "shipped"),
     ("Microsoft / Outlook OAuth2", "shipped", "shipped"),
     ("signed Tauri auto-updater", "shipped", "shipped"),
     ("signed and notarized builds", "in progress", "doing"),
@@ -410,7 +424,7 @@ ROADMAP = [
 
 OPEN_SOURCE = f"""<main id="main">
 
-{intro("source", "source-available, because it is your mail",
+{intro("source", f"{hl('source-available')}, because it is your mail",
        "email is the most personal archive most people own — password resets, contracts, the thread where you agreed the price, letters from people who are gone. software that reads an archive like that should be readable itself.")}
 
 {band(f'''<div class="repo-label">
@@ -429,7 +443,7 @@ OPEN_SOURCE = f"""<main id="main">
     {defs([("Tauri", "the native shell. one small window instead of a browser bundled per app."),
            ("Rust", "the mail engine — IMAP, SMTP and sync. memory safety matters when you parse other people’s messages."),
            ("React", "the interface. a familiar layer, so a fix does not need a new UI toolkit first."),
-           ("SQLite", "local storage. your mail ends up in a file you own, on a disk you own.")])}'''),
+           ("SQLite", "SQLCipher-encrypted local storage. your mail ends up in a file you own, on a disk you own.")])}'''),
   tone="deep")}
 
 {band(sheet(folio("02", "contribute"), f'''
@@ -479,8 +493,8 @@ FAQ_GROUPS = [
           "upgrade to. you cannot resell it, but you can use it as much as you like."]),
         ("which email providers work?",
          ["any provider that speaks IMAP and SMTP — Gmail, Outlook and Hotmail, Yandex, iCloud, "
-          "Fastmail, your university, your own server. Google accounts can sign in with a single "
-          "click."]),
+          "Fastmail, your university, your own server. Google and Microsoft accounts can sign in "
+          "with a single click."]),
         ("does guvercin give me an email address?",
          ["no. it is a client for the mailboxes you already have, not a mail provider."]),
         ("what does “guvercin” mean?",
@@ -491,18 +505,21 @@ FAQ_GROUPS = [
     ]),
     ("privacy &amp; security", [
         ("where is my mail stored?",
-         ["in a local database on your own computer. nothing reaches our servers, because there "
-          "are no servers."]),
+         ["in a SQLCipher-encrypted local database on your own computer. nothing reaches our "
+          "servers, because there are no servers."]),
         ("do you collect analytics?",
          ["the desktop app collects no usage or crash telemetry. this website uses Google Analytics "
           "4 to count page views, and only if you allow it in the consent banner."]),
         ("is my password safe?",
          ["credentials and OAuth tokens live in the SQLCipher-encrypted local database, never in "
-          "plain text, and the operating system’s credential store holds the key. with Google "
-          "sign-in, the app never sees your password at all."]),
+          "plain text, and the operating system’s credential store holds the key. with Google or "
+          "Microsoft sign-in, the app never sees your password at all."]),
         ("can senders tell that I opened their email?",
-         ["no — remote images are held back until you choose to load them, so opening a message "
-          "sends the sender nothing. that is what defeats a tracking pixel."]),
+         ["no — remote images stay unloaded until you ask, tracker pixels are blocked offline, and "
+          "tracking parameters are stripped from links before you open them."]),
+        ("does the local AI send my mail to the cloud?",
+         ["no. AI features are optional and talk only to a local Ollama instance on your own "
+          "machine. if you never turn it on, nothing runs."]),
         ("what happens to my data if I uninstall?",
          ["settings offers a proper uninstall that asks whether your local data should be erased "
           "or kept for a future reinstall."]),
@@ -511,6 +528,9 @@ FAQ_GROUPS = [
         ("does it work offline?",
          ["yes. synced mail, attachments and search work with no connection, and anything you do "
           "is replayed when you reconnect."]),
+        ("can I move my mail from another app?",
+         ["yes. the built-in migration wizard guides you through importing from Thunderbird, Apple "
+          "Mail, Gmail Takeout, Outlook and Proton, or you can import MBOX and .eml files directly."]),
         ("macOS says the developer cannot be verified.",
          ["after the first launch attempt, use System Settings → Privacy &amp; Security → Open "
           "Anyway."]),
@@ -546,7 +566,7 @@ FAQ_BODY = "".join(
 
 FAQ = f"""<main id="main">
 
-{intro("faq", "questions &amp; answers",
+{intro("faq", f"questions &amp; {hl('answers')}",
        "the things people ask before and after they install it. if yours is not here, write to us — a person reads that address.")}
 
 {band(FAQ_BODY)}
@@ -566,7 +586,7 @@ FAQ = f"""<main id="main">
 # ============================================================ contact.html ==
 CONTACT = f"""<main id="main">
 
-{intro("contact", "get in touch",
+{intro("contact", f"get in {hl('touch')}",
        "a small independent project, reachable by actual email. expect a reply within a few days rather than a few minutes.")}
 
 {band(sheet(folio("01", "addresses"), f'''
@@ -606,7 +626,7 @@ PRIVACY_TOC = [
 
 PRIVACY = f"""<main id="main">
 
-{intro("privacy", "privacy policy",
+{intro("privacy", f"{hl('privacy')} policy",
        "the short version: guvercin has no servers, so there is nothing for us to collect. this page explains that in more detail.",
        '<p class="meta">last updated 11 December 2026</p>')}
 
@@ -619,7 +639,8 @@ PRIVACY = f"""<main id="main">
 
     <h2 id="app">the app</h2>
     <p>guvercin runs entirely on your own computer. your messages, drafts, attachments, calendar
-      events, contacts and tasks are stored in a local database on your device. your account
+      events, contacts and tasks are stored in a SQLCipher-encrypted local database on your device,
+      with cached files and recovered drafts sealed using XChaCha20-Poly1305. your account
       credentials and OAuth tokens are stored inside that encrypted database, never in plain text,
       and the operating system’s credential store holds the database key. we operate no servers,
       no accounts and no cloud storage — your data is never uploaded to us, because there is
@@ -629,9 +650,11 @@ PRIVACY = f"""<main id="main">
     <p>when you add an account, the app connects directly from your computer to your own email,
       calendar or contacts provider (for example Gmail, Outlook, Yandex, or your own IMAP/SMTP or
       CalDAV server). those connections are governed by that provider’s privacy policy. remote
-      images inside messages are not loaded until you choose to load them, and sender avatars may
-      be requested from third-party services; both can be turned off in settings. opening a link in
-      an email opens it in your own browser.</p>
+      images inside messages are not loaded until you choose to load them, tracker pixels are
+      blocked offline and tracking parameters are stripped from links locally. optional AI features
+      connect only to a local Ollama instance on your own machine. sender avatars may be requested
+      from third-party services and can be turned off in settings. opening a link in an email opens
+      it in your own browser.</p>
 
     <h2 id="analytics">analytics and telemetry</h2>
     <p>the app collects no analytics, no usage statistics and no crash telemetry, and it contains
@@ -677,7 +700,7 @@ PRIVACY = f"""<main id="main">
 # ============================================================ license.html ==
 LICENSE = f"""<main id="main">
 
-{intro("license", "license",
+{intro("license", hl("license"),
        "free to use, free to read, free to modify — not for resale.")}
 
 {band(sheet(folio("", "in short"), f'''<div class="prose legal">
@@ -717,7 +740,7 @@ NOTFOUND = f"""<main id="main">
       {stamp("return to sender", "lg")}
       <div>
         {folio("404", "address unknown")}
-        <h1 class="mt-s">this page flew off</h1>
+        <h1 class="mt-s">this page {hl("flew off")}</h1>
         <p class="lede">the pigeon could not find that address. it happens.</p>
         {actions(btn("index.html", "go home", "primary", "lg"),
                  btn("download.html", "download guvercin", "ink", "lg"))}
@@ -732,7 +755,7 @@ NOTFOUND = f"""<main id="main">
 PAGES = [
     ("index.html",
      "guvercin — free &amp; source-available desktop email client for macOS, Windows and Linux",
-     "A free, source-available email client for macOS, Windows and Linux. Keep your mail, calendar, contacts and tasks in one app, on your own computer.",
+     "a free, source-available email client for macOS, Windows and Linux. keep your mail, calendar, contacts and tasks in one app, on your own computer.",
      "index.html", INDEX, JSONLD, True),
     ("download.html",
      "download guvercin — macOS, Windows and Linux",
@@ -771,7 +794,7 @@ PAGES = [
      "license.html", LICENSE, "", False),
     ("404.html",
      "page not found — guvercin",
-     "that page does not exist on guvercin.email. head back to the home page, or download the free "
-     "and source-available guvercin email client for macOS, Windows and Linux.",
+     "that page does not exist on guvercin.email. head back home, or download the free, "
+     "source-available guvercin email client for macOS, Windows and Linux.",
      "404.html", NOTFOUND, '<meta name="robots" content="noindex">\n', False),
 ]

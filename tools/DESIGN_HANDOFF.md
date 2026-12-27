@@ -143,3 +143,34 @@ Playwright at 375 / 768 / 1440 in light and dark: no horizontal overflow, no JS 
 external requests (GA stays off until consent), and axe wcag2a/aa reports 0 violations on
 the home, download and faq pages. Tabs, keyboard, captions and the en/tr toggle were
 exercised on `/tr/`.
+
+---
+
+## 8. Stage 2 (Gemini) Notes — copy & editorial pass
+
+- **All 9 EN and 9 TR pages refined** in `tools/content_en.py` and `tools/content_tr.py` with
+  zero changes to Claude's CSS classes, HTML structure, or `tools/common.py` helpers.
+- **v0.9.0 feature coverage aligned across the whole site** (home stage captions & bands,
+  download release letter & first-run steps, all 10 chapters on `features.html`, `open-source.html`
+  roadmap & stack, `faq.html`, and `privacy.html`): V6 interface with 51 redrawn icons, classic
+  ribbon menu, unified inbox, three list densities, schedule send, insert free slots, contact
+  timelines, natural-language quick-add, guided migration wizard (Thunderbird, Apple Mail, Gmail
+  Takeout, Outlook / Proton), sync & health doctor, offline tracker-pixel blocking & link
+  cleaning, SQLCipher encrypted cache & XChaCha20-Poly1305 draft recovery, S/MIME & OpenPGP,
+  localhost-only Ollama AI (8K context, cancellable), Turkish-Q & international shortcuts, and
+  64 languages.
+- **Voice & Turkish polish**: fixed the literal calque in TR closing CTA (`eve telefon açmaz` →
+  `dışarıya hiçbir veri göndermez`), smoothed TR phrasing on FAQ/contact, lowercased sentence-case
+  meta descriptions on EN/TR `index.html`, and trimmed EN `404.html` description from 165 to 150
+  chars. Every page now has one `hl()` swipe on its `h1` key word, and TR `download.html` band 05
+  now matches EN's `cls="prose-sheet"`.
+- **Verified**: `python3 tools/build_pages.py` prints zero `<-- CHECK` warnings (all 18
+  descriptions 141–160 chars), zero `Güvercin`/`Guvercin` matches across HTML/Python/JS, zero
+  exclamation marks or hype buzzwords, all v0.9.0 download + `SHA256SUMS.txt` links intact, and
+  100% EN/TR structural parity.
+- **Notes for Stage 3 (OpenAI GPT-6.3 Astra)**:
+  - All interactive hooks (`[data-shot-stage]`, `[data-shot-tab]`, `[data-feature-index]`,
+    `[data-os-button]`, `[data-os-row]`, `[data-lang-link]`, `.copy-btn`, `[data-consent-reset]`)
+    are untouched and ready for JS polish (e.g., scroll-spy on `[data-feature-index]`, adjacent
+    panel image preloading, and optionally lowercasing the consent banner strings in `main.js`).
+  - Please keep `guvercin` strictly lowercase in any new JS strings or `aria-label` updates.

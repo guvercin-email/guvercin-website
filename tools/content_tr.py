@@ -27,7 +27,7 @@ S = {
     "download": "indir",
     "try_nav": "çevrimiçi dene",
     "cta_h2": "gelen kutunu geri almaya hazır mısın?",
-    "cta_p": "ücretsiz, kaynağı açık ve uygulama hiçbir zaman eve telefon açmaz.",
+    "cta_p": "ücretsiz, kaynağı açık ve uygulama dışarıya hiçbir veri göndermez.",
     "cta_primary": "guvercin'i indir",
     "cta_secondary": "kaynağı oku",
     "cta_try": "istersen önce tarayıcında dene.",
@@ -54,22 +54,22 @@ JSONLD = ""  # the structured data block lives on the English home page only
 STAGE_TABS = [
     ("mail", "posta",
      "guvercin posta görünümü: solda klasör ağacı, ortada ileti listesi, sağda açık ileti",
-     "posta görünümü — klasörler, ileti listesi ve okuma bölmesi yan yana."),
+     "V6 posta görünümü — klasik şerit menü, birleşik gelen kutusu, üç liste yoğunluğu ve okuma bölmesi yan yana."),
     ("calendar", "takvim",
      "yerleşik takvimin renkli etkinlikler içeren ay görünümü",
-     "takvim başka bir sekmede değil, postanın yanında. CalDAV ve Google Takvim eşitlemesi."),
+     "takvim başka bir sekmede değil, postanın yanında — CalDAV, Google Takvim eşitlemesi ve doğal dille hızlı eklemeyle."),
     ("contacts", "kişiler",
      "aranabilir liste ve kişi detay panelinin bulunduğu kişiler görünümü",
-     "diskinde duran bir adres defteri; vCard içe aktarımı ve Google Kişiler eşitlemesiyle."),
+     "diskinde duran bir adres defteri; kişi zaman çizelgeleri, vCard içe aktarımı ve Google Kişiler eşitlemesiyle."),
     ("tasks", "görevler",
      "yan yana üç görev listesi, kimi maddeler tamamlanmış",
-     "görev listeleri, onları doğuran e-postanın hemen yanında."),
+     "görev listeleri, onları doğuran e-postanın hemen yanında; doğal dille hızlı ekleme ve Google Görevler eşitlemesiyle."),
     ("composer", "yazma",
      "biçimlendirme şeridi, adres alanları ve iki ekli dosyası olan ayrı pencerede yazma ekranı",
-     "kendi penceresine açılabilen zengin metin editörü. taslaklar yerelde kaydedilir."),
+     "kendi penceresine açılabilen zengin metin editörü; zamanla gönder, müsait saat ekle ve şifreli taslak kurtarmayla."),
     ("offline", "çevrimdışı",
      "internetin çevrimdışı olduğunu bildiren ağ paneli, arkasında ileti listesi hâlâ okunabilir durumda",
-     "bağlantı yok mu? posta, ekler ve arama yerel kopyadan çalışmaya devam eder."),
+     "bağlantı yok mu? posta, ekler ve yerel arama çalışmaya devam eder; yeniden bağlandığında eşitleme &amp; sağlık doktoru yanında."),
 ]
 
 INDEX = f"""<main id="main">
@@ -103,16 +103,20 @@ INDEX = f"""<main id="main">
     <h2 class="band__head">e-postanın dokunduğu her şey için tek pencere</h2>
     {contents([
         ("bütün hesapların tek yerde",
-         "istediğin kadar IMAP ve SMTP hesabı, Ctrl/Cmd+1–9 ile anında geçiş — ya da tek tıkla "
-         "Google veya Microsoft / Outlook ile giriş.", "features.html#mail"),
+         "istediğin kadar IMAP ve SMTP hesabı için baştan tasarlanan birleşik gelen kutusu — "
+         "Ctrl/Cmd+1–9 ile anında geç, tek tıkla Google veya Microsoft ile giriş yap ya da taşıma "
+         "sihirbazıyla eski postalarını getir.", "features.html#mail"),
         ("postadan fazlası",
-         "gelen kutunla aynı pencerede bir takvim, bir adres defteri ve görev listeleri.",
+         "bir takvim, kişi zaman çizelgeli bir adres defteri ve görev listeleri — doğal dille hızlı "
+         "ekleme ve yazarken müsait saat eklemeyle.",
          "features.html#calendar"),
         ("tasarımı gereği özel",
-         "SQLCipher ile şifreli yerel depolama, sen istemeden yüklenmeyen uzak görseller, şifreli "
-         ".guvercin-backup yedekleri. hiçbir şey bize yüklenmez.", "features.html#privacy"),
+         "SQLCipher ile şifreli yerel depolama ve taslak kurtarma, çevrimdışı takip engelleme ve "
+         "bağlantı temizleme, S/MIME ve OpenPGP, şifreli .guvercin-backup yedekleri. hiçbir şey "
+         "bize yüklenmez.", "features.html#privacy"),
         ("senin kalır",
-         "kaynağı açık ve hep ücretsiz. abonelik yok, ücretli sürüm yok, yükseltilecek bir şey yok.",
+         "kaynağı açık, 64 dilde ve hep ücretsiz. abonelik yok, ücretli sürüm yok, yükseltilecek "
+         "bir şey yok.",
          "license.html"),
     ])}'''))}
 
@@ -120,12 +124,12 @@ INDEX = f"""<main id="main">
   <div>
     {folio("02", "çevrimdışı")}
     <h2 class="mt-s">masaüstü uygulaması gibi davranan e-posta</h2>
-    <p>klasörler arası konuşma dizileri, IMAP IDLE anlık eşitleme, ekler merkezi, “yanıt
-      beklenenler” takibi, MBOX ve .eml içe aktarımı ve deneme önizlemeli canlı e-posta
-      kuralları.</p>
-    <p>arama yerel veritabanında çalışır; yani sinyalin olmadığı bir trende de çalışır — OpenPGP
-      anahtar yönetimi, tam şifreli yedekler ve isteğe bağlı, yalnızca yerelde çalışan Ollama
-      yapay zekâsıyla birlikte.</p>
+    <p>sıfırdan çizilmiş 51 ikonlu V6 arayüzü, klasik şerit menü, üç liste yoğunluğu, klasörler
+      arası konuşma dizileri, IMAP IDLE anlık eşitleme, zamanla gönder ve deneme önizlemeli canlı
+      e-posta kuralları.</p>
+    <p>arama yerel veritabanında çalışır; yani sinyalin olmadığı bir trende de çalışır — eşitleme
+      &amp; sağlık doktoru, S/MIME ve OpenPGP, tam şifreli yedekler ve isteğe bağlı, yalnızca
+      yerelde çalışan Ollama yapay zekâsıyla birlikte.</p>
     <p>{btn("features.html", "yaptığı her şeyi gör", "quiet")}</p>
   </div>
   <div class="reveal">{window("offline", "posta görünümünün üzerinde açılan ağ paneli internetin çevrimdışı olduğunu bildiriyor, ileti listesi yerel kopyadan okunmaya devam ediyor", "guvercin — çevrimdışı")}</div>
@@ -136,8 +140,9 @@ INDEX = f"""<main id="main">
     <div class="prose mt-m">
       <p>bir guvercin bulutu yok. uygulama bilgisayarından doğrudan kendi sağlayıcına bağlanır ve
         tuttuğu her şey — iletiler, taslaklar, ekler, etkinlikler, kişiler, görevler — diskindeki
-        yerel bir veritabanında durur. telemetri yok, çökme raporu yok, reklam yok ve zaten
-        açılacak bir hesap da yok.</p>
+        SQLCipher ile şifreli bir veritabanında durur. izleme pikselleri çevrimdışı engellenir,
+        bağlantılardaki takip parametreleri temizlenir; telemetri yok, çökme raporu yok, reklam yok
+        ve açılacak bir hesap da yok.</p>
       <p>satacak bir şeyimiz yok, çünkü hiçbir şey almıyoruz.</p>
       <p>{btn("privacy.html", "gizlilik politikasını oku", "quiet")}</p>
     </div>'''), tone="cream")}
@@ -199,16 +204,17 @@ DOWNLOAD = f"""<main id="main">
     <article class="release">
       <p class="meta release__date">v{VERSION} · {RELEASE_YEAR}</p>
       <h2>{VERSION} sürümünde neler yeni?</h2>
-      <p>sıfırdan çizilmiş 51 ikonlu yenilenen V6 arayüzü ve geri gelen klasik şerit menü, baştan
-        tasarlanan <strong>birleşik gelen kutusu</strong>, <strong>üç liste yoğunluğu</strong>,
+      <p>sıfırdan çizilmiş 51 ikonlu yenilenen V6 arayüzü ve geri gelen klasik şerit menünün yanında
+        baştan tasarlanan <strong>birleşik gelen kutusu</strong>, <strong>üç liste yoğunluğu</strong>,
         <strong>zamanla gönder</strong>, yazarken <strong>müsait saat ekle</strong>,
         <strong>kişi zaman çizelgesi</strong>, takvim ve görevler için doğal dille hızlı ekleme,
         rehberli <strong>e-posta taşıma sihirbazı</strong> (Thunderbird, Apple Mail, Gmail Takeout,
         Outlook / Proton) ve <strong>eşitleme &amp; sağlık doktoru</strong>.</p>
-      <p>güçlendirilenler: çift gönderim kilidi, çevrimdışı izleme pikseli engelleme ve takip
-        bağlantısı temizleme, şifreli taslak kurtarma, pencere başına en az yetki, daha küçük
-        paketlerle daha hızlı açılış, geliştirilmiş yerel yapay zekâ (8K bağlam, iptal, yerel hibrit
-        arama), Türkçe-Q ve uluslararası klavye kısayolları ve 64 dilde tam çeviri eşitliği.</p>
+      <p>kaputun altında: çift gönderim kilidi, çevrimdışı izleme pikseli engelleme ve takip
+        bağlantısı temizleme, SQLCipher ile şifreli önbellek ve taslak kurtarma, S/MIME ve OpenPGP
+        desteği, pencere başına en az yetki, daha küçük paketlerle daha hızlı açılış, Ollama ile
+        geliştirilmiş yerel yapay zekâ (8K bağlam, iptal, yerel hibrit arama), Türkçe-Q ve
+        uluslararası klavye kısayolları ve 64 dilde tam çeviri eşitliği.</p>
       <p>guvercin’i zaten kullanıyor musun? ayarlar → güncellemeler’den güncelle ya da yeni paketi
         eskisinin üzerine kur.</p>
       <p>{ext(LATEST_RELEASE, "yayın notları")} · {ext(f"{ASSET_BASE}/{SHA256SUMS}", SHA256SUMS)}</p>
@@ -246,10 +252,10 @@ DOWNLOAD = f"""<main id="main">
   <div>
     {folio("04", "ilk açılış")}
     <h2 class="mt-s">üç adımda hesabını ekle</h2>
-    {steps(["“Google ile devam et”i seç ya da e-posta adresini yaz",
+    {steps(["“Google ile devam et” ya da Microsoft’u seç, veya e-posta adresini yaz",
             "tarayıcında onayla ya da IMAP ve SMTP bilgilerini gir — guvercin bunları senin için bulmayı dener",
-            "ilk eşitlemeyi bekle. sonrasında postan çevrimdışıyken de elinin altında."])}
-    <p>istediğin kadar hesap ekleyebilirsin; her biri kendi yerel veritabanını tutar.</p>
+            "ilk eşitlemeyi bekle — ya da taşıma sihirbazıyla Thunderbird, Apple Mail, Gmail Takeout, Outlook veya Proton’dan aktar."])}
+    <p>istediğin kadar hesap ekleyebilirsin; her biri kendi şifreli yerel veritabanını tutar ve hepsi birleşik gelen kutusunda buluşur.</p>
   </div>
 </div>''', tone="deep")}
 
@@ -259,7 +265,7 @@ DOWNLOAD = f"""<main id="main">
     {code_block(f"git clone {REPO}.git" + chr(10) + "cd guvercin-desktop" + chr(10) + "npm install" + chr(10) + "npm run app:build", "build-commands", "kopyala")}
     <p class="small">platformun için Rust ve Tauri ön gereksinimleri gerekecek —
       {ext(README, "depodaki README")} hepsini sayıyor. {ext(RELEASES, "bütün değişiklik günlüğü")}.</p>
-    <p>bir sorun mu var? <a href="mailto:support@guvercin.email">support@guvercin.email</a> adresine yaz — hepsini okuyoruz.</p>'''))}
+    <p>bir sorun mu var? <a href="mailto:support@guvercin.email">support@guvercin.email</a> adresine yaz — hepsini okuyoruz.</p>''', cls="prose-sheet"))}
 
 </main>
 """
@@ -282,68 +288,81 @@ def chapter(n, anchor, label, title, shot_name, alt, paragraphs, bullets=None, e
 CHAPTERS = [
     ("mail", "posta", "uslu duran bir gelen kutusu", "mail",
      "klasör ağacı, ileti listesi ve okuma bölmesinin yan yana durduğu e-posta görünümü",
-     ["birden fazla IMAP ve SMTP hesabı yan yana, her biri kendi yerel veritabanıyla; hepsi için "
-      "bildirimler ve Ctrl/Cmd+1–9 ile geçiş. tam IMAP klasör yönetimi: klasör oluştur, yeniden "
-      "adlandır, sil ve sırala; etiket sırası ve okunmamış sayıları da senin elinde.",
-      "otomatik alıntı katlamalı sohbet görünümü, ayarlanabilir okuma bölmesi, hesap başına tema "
-      "ve yazı boyutu. arama — yapılandırılmış gelişmiş arama dahil — çevrimdışıyken de çalışır."],
+     ["sıfırdan çizilmiş 51 ikonlu V6 arayüzü, klasik şerit menü, baştan tasarlanan birleşik gelen "
+      "kutusu ve üç liste yoğunluğu. istediğin kadar IMAP ve SMTP hesabını yan yana tut; her biri "
+      "kendi yerel veritabanıyla çalışır, hepsi için bildirim alırsın ve Ctrl/Cmd+1–9 ile geçersin.",
+      "tam IMAP klasör yönetimi, otomatik alıntı katlamalı sohbet görünümü, ayarlanabilir okuma "
+      "bölmesi, hesap başına tema ve yazı boyutu. arama — yapılandırılmış gelişmiş arama dahil — "
+      "çevrimdışıyken de çalışır."],
      ["deneme önizlemeli canlı e-posta kuralları, yerel spam ve gönderen engelleme",
-      "kenar çubuğundan doğrudan klasör yönetimi",
-      ".eml dosyalarını doğrudan aç; iletileri .eml ya da ham RFC822 olarak dışa aktar",
-      "iletiyi yazdır"]),
-    ("sign-in", "giriş", "Google için tek tık, diğer herkes için düz IMAP", "signin",
+      "Thunderbird, Apple Mail, Gmail Takeout, Outlook ve Proton için rehberli taşıma sihirbazı",
+      ".eml ve MBOX dosyalarını doğrudan aç; iletileri .eml ya da ham RFC822 olarak dışa aktar",
+      "ekler merkezi, “yanıt beklenenler” takibi ve ileti yazdırma"]),
+    ("sign-in", "giriş", "Google ve Microsoft için tek tık, diğer herkes için düz IMAP", "signin",
      "elle e-posta ve parola girişinin üstünde Google ile giriş sunan hesap ekleme penceresi",
-     ["rehberli kurulum ilk hesabında sana eşlik eder. “Google ile devam et”, sistem tarayıcında "
-      "bir OAuth2 (XOAUTH2) PKCE akışı çalıştırır; yani parolan guvercin'e hiç yazılmaz.",
+     ["rehberli kurulum ilk hesabında sana eşlik eder. Google ve Microsoft / Outlook girişleri "
+      "sistem tarayıcında bir OAuth2 (XOAUTH2) PKCE akışı çalıştırır; yani parolan guvercin'e "
+      "hiç yazılmaz.",
       "diğer her şey için guvercin adresinden yola çıkıp sağlayıcının sunucularını yoklar; sunucu, "
       "port ve şifrelemeyi elle değiştirebilirsin: Gmail, Outlook ve Hotmail, Yandex, iCloud, "
-      "Fastmail, kendi sunucun."], None),
+      "Fastmail ya da kendi sunucun."], None),
     ("composer", "yazma", "düzgün yaz", "composer",
      "biçimlendirme şeridi, adres alanları ve iki ekli dosyası olan ayrı pencerede yazma ekranı",
      ["satır içi hızlı yanıtla konunun içinde yanıtla ya da biçimlendirme şeritli zengin metin "
-      "editörünü, sürükle bırak ekleri ve ayrı pencereyi kullan. taslaklar yerelde kaydedilir; "
-      "bekleyen gönderimler giden kutusunda bekler.",
-      "herhangi bir dosyaya sağ tıklayıp “guvercin ile gönder”i seç, dosya ekli bir ileti açılsın "
-      "— Windows ve Linux'ta otomatik kaydedilir. macOS'te dosyayı pencereye sürükle ya da "
-      "Birlikte Aç'ı kullan."], None),
+      "editörünü, sürükle bırak ekleri ve ayrı pencereyi kullan. zamanla gönder ile iletinin ne "
+      "zaman çıkacağını seç, yazarken takviminden müsait saat ekle.",
+      "taslaklar şifreli taslak kurtarmayla yerelde saklanır, çift gönderim kilidi yanlışlıkla iki "
+      "kez göndermeyi önler, bekleyenler giden kutusunda sırasını bekler. Windows ve Linux'ta "
+      "herhangi bir dosyaya sağ tıklayıp “guvercin ile gönder”i seç; macOS'te dosyayı pencereye "
+      "sürükle."], None),
     ("calendar", "takvim", "haftan, aynı pencerede", "calendar",
      "yerleşik takvimin renkli etkinlikler içeren ay görünümü",
      ["hesap başına birden fazla takvim, kendi sunucuna CalDAV eşitlemesi, Google Takvim "
-      "eşitlemesi ve .ics içe/dışa aktarımı.",
+      "eşitlemesi ve .ics içe/dışa aktarımı. doğal dille hızlı eklemeyle aklındakini doğrudan yaz, "
+      "müsait saat ekle ile açık aralıkları yazdığın e-postaya bırak.",
       "başka bir sekmede değil, postanın yanında durur; bütün mesele de bu."], None),
     ("contacts", "kişiler", "gerçekten senin olan bir adres defteri", "contacts",
      "aranabilir liste ve kişi detay panelinin bulunduğu kişiler görünümü",
-     ["kişi listeleri ve gruplar, vCard içe/dışa aktarımı ve Google Kişiler eşitlemesi.",
+     ["kişi listeleri ve gruplar, her kişiyle yazışma geçmişini gösteren kişi zaman çizelgeleri, "
+      "vCard içe/dışa aktarımı ve Google Kişiler eşitlemesi.",
       "gönderen avatarları ileti açılırken çözülür, adresler sen yazarken tamamlanır."], None),
     ("tasks", "görevler", "postanın yanında yapılacaklar", "tasks",
      "yan yana üç görev listesi, kimi maddeler tamamlanmış",
-     ["birden fazla görev listesi, bitenleri tek dokunuşla temizleme ve Google Görevler eşitlemesi "
-      "— o e-postayla ilgili yapman gereken şey, e-postanın yanında durur."], None),
+     ["birden fazla görev listesi, doğal dille hızlı ekleme, bitenleri tek dokunuşla temizleme ve "
+      "Google Görevler eşitlemesi — o e-postayla ilgili yapman gereken şey, e-postanın yanında "
+      "durur."], None),
     ("offline", "çevrimdışı", "uçakta da çalışan bir e-posta uygulaması", "offline",
      "internetin çevrimdışı olduğunu bildiren ağ paneli, arkasında ileti listesi hâlâ okunabilir durumda",
-     ["posta kutuları yerel bir veritabanına eşitlenir; posta, ekler, satır içi görseller ve "
-      "arama bağlantı olmadan da çalışır.",
-      "giden posta giden kutusunda güvenle bekler, çevrimdışıyken yaptığın her şey döndüğünde "
-      "tekrar oynatılır. istediğin an tam ya da klasör bazında eşitleme başlatabilirsin."], None),
+     ["posta kutuları yerel bir veritabanına eşitlenir; posta, ekler, satır içi görseller ve yerel "
+      "hibrit arama bağlantı olmadan da çalışır. giden posta giden kutusunda güvenle bekler, "
+      "döndüğünde tekrar oynatılır.",
+      "yerleşik eşitleme &amp; sağlık doktoru eşitleme sorunlarını inceleyip onarır; isteğe bağlı "
+      "yerel yapay zekâ yalnızca bilgisayarındaki Ollama ile konuşur (8K bağlam, iptal edilebilir) "
+      "— hiçbir bulut API'sine gitmez."], None),
     ("appearance", "görünüm", "kendine göre ayarla", "appearance",
      "açık, koyu ve sistemi izle tema kartlarının altında yazı tipi seçicisini gösteren görünüm ayarları",
-     ["açık, koyu ya da sistemi izle — ve dosyadan içe aktarabildiğin özel temalar. uygulamayla "
-      "64 arayüz dili geliyor; hepsi depo üzerinden katkıyla geldi.",
-      "guvercin Hanken Grotesk ile gelir ve okuma yazı tipini hesap başına değiştirmene izin verir."],
+     ["51 yeni ikonlu V6 görünümü, klasik şerit menü, üç liste yoğunluğu, açık veya koyu tema, "
+      "sistemi izle modu ve dosyadan içe aktarabildiğin özel temalar. 64 arayüz dili tam çeviri "
+      "eşitliğiyle birlikte gelir.",
+      "guvercin Hanken Grotesk ile gelir; okuma yazı tipini ve boyutunu hesap başına "
+      "değiştirebilirsin."],
      None),
     ("keyboard", "klavye", "her kısayol senin, değiştirebilirsin", "keyboard",
      "tuş görselleri ve anahtarlarıyla e-posta ve gezinme kısayollarını listeleyen kısayol ayarları",
      ["tek tuşluk işlemler (J/K ile gez, E ile arşivle, S ile yıldızla), G ardından I/S/D/T ile "
-      "gelen kutusu, gönderilenler, taslaklar ve çöp kutusuna atla, Ctrl/Cmd+1–9 ile hesap değiştir.",
+      "gelen kutusu, gönderilenler, taslaklar ve çöp kutusuna atla, Ctrl/Cmd+1–9 ile hesap "
+      "değiştir; Türkçe-Q ve uluslararası klavye düzenleri tam desteklenir.",
       "kısayollar posta, gezinme ve sekmeler, görünüm ve yerleşim, yazma ve uygulama diye "
       "gruplanır — her biri yeniden atanabilir ya da kapatılabilir."], None),
     ("privacy", "gizlilik", "hiçbir şey görmeyelim diye tasarlandı", "privacy",
      "saklanan verinin SQLCipher ve XChaCha20 üzerinden AES-256 ile şifrelendiğini gösteren, açık konumdaki şifreleme ayarı",
-     ["her veritabanı SQLCipher ile şifrelidir, önbellekteki dosyalar XChaCha20-Poly1305 ile "
-      "mühürlenir. bu kapatılamaz; anahtar işletim sisteminin anahtarlığında durur. bütün profilini "
-      "şifreli bir .guvercin-backup dosyası olarak dışa aktarıp geri yükleyebilirsin.",
-      "uzak görseller sen istemeden yüklenmez; yani bir iletiyi açmak gönderene hiçbir şey "
-      "söylemez. uygulamanın hiçbir yerinde telemetri, çökme raporu ya da reklam yok."], None),
+     ["her veritabanı SQLCipher ile şifrelidir; önbellekteki dosyalar ve kurtarılan taslaklar "
+      "XChaCha20-Poly1305 ile mühürlenir. bu kapatılamaz; anahtar işletim sisteminin "
+      "anahtarlığında durur. S/MIME ve OpenPGP imzalama ve şifreleme yerleşiktir; bütün profilini "
+      "şifreli .guvercin-backup olarak dışa aktarabilirsin.",
+      "uzak görseller sen istemeden yüklenmez, izleme pikselleri çevrimdışı engellenir ve "
+      "bağlantılardaki takip parametreleri temizlenir. pencereler en az yetkiyle çalışır; "
+      "uygulamanın hiçbir yerinde telemetri, çökme raporu ya da reklam yok."], None),
 ]
 
 KEYCAPS = [
@@ -370,7 +389,7 @@ FEATURES_BODY = "".join(
 
 FEATURES = f"""<main id="main">
 
-{intro("özellikler", "guvercin'in yaptığı her şey",
+{intro("özellikler", f"{hl('guvercin')}'in yaptığı her şey",
        "bir posta uygulaması, bir takvim, bir adres defteri ve bir görev listesi — tek bir yerel pencerede, kendi makinende. aşağıdaki her görüntü gerçek " + VERSION + " uygulamasından.")}
 
 {band(sheet(FEATURES_INDEX, FEATURES_BODY, cls="sheet--sticky"))}
@@ -384,8 +403,8 @@ FEATURES = f"""<main id="main">
 
 # ======================================================== open-source.html ==
 ROADMAP = [
-    ("hesaplar arası birleşik arama", "yayınlandı", "shipped"),
-    ("OpenPGP WKD, anahtar yöneticisi ve GPG şifre çözme / doğrulama", "yayınlandı", "shipped"),
+    ("birleşik gelen kutusu ve hesaplar arası arama", "yayınlandı", "shipped"),
+    ("OpenPGP (WKD, anahtar yöneticisi, GPG) ve S/MIME", "yayınlandı", "shipped"),
     ("Microsoft / Outlook OAuth2", "yayınlandı", "shipped"),
     ("imzalı Tauri otomatik güncelleyici", "yayınlandı", "shipped"),
     ("imzalı ve noter onaylı paketler", "üzerinde çalışılıyor", "doing"),
@@ -394,7 +413,7 @@ ROADMAP = [
 
 OPEN_SOURCE = f"""<main id="main">
 
-{intro("kaynak", "kaynağı açık, çünkü bu senin postan",
+{intro("kaynak", f"{hl('kaynağı açık')}, çünkü bu senin postan",
        "e-posta, çoğu insanın sahip olduğu en kişisel arşivdir — parola sıfırlamaları, sözleşmeler, fiyatta anlaştığın konuşma, artık aramızda olmayan insanlardan mektuplar. böyle bir arşivi okuyan yazılımın kendisi de okunabilir olmalı.")}
 
 {band(f'''<div class="repo-label">
@@ -413,7 +432,7 @@ OPEN_SOURCE = f"""<main id="main">
     {defs([("Tauri", "yerel kabuk. uygulama başına paketlenmiş bir tarayıcı yerine tek küçük bir pencere."),
            ("Rust", "posta motoru — IMAP, SMTP ve eşitleme. başkalarının iletilerini ayrıştırırken bellek güvenliği önemlidir."),
            ("React", "arayüz. tanıdık bir katman; bir düzeltme için önce yeni bir arayüz kiti öğrenmek gerekmez."),
-           ("SQLite", "yerel depolama. postan senin sahibi olduğun bir diskte, senin olan bir dosyada durur.")])}'''),
+           ("SQLite", "SQLCipher ile şifreli yerel depolama. postan senin sahibi olduğun bir diskte, senin olan bir dosyada durur.")])}'''),
   tone="deep")}
 
 {band(sheet(folio("02", "katkı"), f'''
@@ -462,19 +481,19 @@ FAQ_GROUPS = [
           "yok. yeniden satamazsın, ama istediğin kadar kullanabilirsin."]),
         ("hangi e-posta sağlayıcıları çalışıyor?",
          ["IMAP ve SMTP konuşan her sağlayıcı — Gmail, Outlook ve Hotmail, Yandex, iCloud, Fastmail, "
-          "üniversiten, kendi sunucun. Google hesapları tek tıkla giriş yapabilir."]),
+          "üniversiten, kendi sunucun. Google ve Microsoft hesapları tek tıkla giriş yapabilir."]),
         ("guvercin bana bir e-posta adresi veriyor mu?",
          ["hayır. zaten sahip olduğun posta kutuları için bir istemci, bir posta sağlayıcısı değil."]),
         ("“guvercin” ne demek?",
          ["Türkçede posta taşıyan kuşun adı. marka da buradan geliyor."]),
-        ("ne kadar bitmiş durumda?",
+        ("geliştirme ne aşamada?",
          [f"sürüm {VERSION} erken bir sürüm. yapan insanlar her gün kullanıyor, ama pürüzler bekle ve "
           "lütfen bildir."]),
     ]),
     ("gizlilik ve güvenlik", [
         ("postam nerede saklanıyor?",
-         ["kendi bilgisayarındaki yerel bir veritabanında. hiçbir şey sunucularımıza ulaşmaz, çünkü "
-          "sunucu diye bir şey yok."]),
+         ["kendi bilgisayarındaki SQLCipher ile şifreli, yerel bir veritabanında. hiçbir şey "
+          "sunucularımıza ulaşmaz, çünkü sunucu diye bir şey yok."]),
         ("analitik topluyor musunuz?",
          ["masaüstü uygulaması kullanım veya çökme verisi toplamaz. bu site, yalnızca onay "
           "penceresinde izin verirsen sayfa görüntülemelerini saymak için Google Analytics 4 "
@@ -482,10 +501,13 @@ FAQ_GROUPS = [
         ("parolam güvende mi?",
          ["kimlik bilgileri ve OAuth jetonları SQLCipher ile şifreli yerel veritabanında tutulur, "
           "hiçbir zaman düz metin olarak değil; anahtar işletim sisteminin anahtarlığında durur. "
-          "Google girişinde uygulama parolanı hiç görmez."]),
+          "Google ya da Microsoft girişinde uygulama parolanı hiç görmez."]),
         ("gönderenler e-postalarını açtığımı anlayabilir mi?",
-         ["hayır — uzak görseller sen yüklemeyi seçene kadar tutulur, dolayısıyla bir iletiyi açmak "
-          "gönderene hiçbir şey göndermez. takip pikselini etkisiz kılan da budur."]),
+         ["hayır — uzak görseller sen yüklemeyi seçene kadar tutulur, izleme pikselleri çevrimdışı "
+          "engellenir ve bağlantılardaki takip parametreleri sen açmadan temizlenir."]),
+        ("yerel yapay zekâ postamı buluta gönderiyor mu?",
+         ["hayır. yapay zekâ özellikleri isteğe bağlıdır ve yalnızca kendi bilgisayarındaki yerel "
+          "Ollama örneğiyle konuşur. hiç açmazsan hiçbir şey çalışmaz."]),
         ("uygulamayı kaldırırsam verilerime ne olur?",
          ["ayarlarda düzgün bir kaldırma akışı var; yerel verinin silinmesini mi, ileride yeniden "
           "kurulum için saklanmasını mı istediğini sorar."]),
@@ -494,6 +516,10 @@ FAQ_GROUPS = [
         ("çevrimdışı çalışıyor mu?",
          ["evet. eşitlenmiş posta, ekler ve arama bağlantı olmadan çalışır; yaptığın her şey yeniden "
           "bağlandığında tekrar oynatılır."]),
+        ("postamı başka bir uygulamadan taşıyabilir miyim?",
+         ["evet. yerleşik taşıma sihirbazı Thunderbird, Apple Mail, Gmail Takeout, Outlook ve "
+          "Proton'dan aktarımda adım adım rehberlik eder; istersen MBOX ve .eml dosyalarını da "
+          "doğrudan içe aktarabilirsin."]),
         ("macOS geliştiricinin doğrulanamadığını söylüyor.",
          ["ilk açma denemesinden sonra Sistem Ayarları → Gizlilik ve Güvenlik → Yine de Aç yolunu "
           "izle."]),
@@ -529,7 +555,7 @@ FAQ_BODY = "".join(
 
 FAQ = f"""<main id="main">
 
-{intro("sss", "sorular ve yanıtlar",
+{intro("sss", f"sorular ve {hl('yanıtlar')}",
        "insanların kurmadan önce ve kurduktan sonra sorduğu şeyler. sorun burada yoksa bize yaz — o adresi bir insan okuyor.")}
 
 {band(FAQ_BODY)}
@@ -549,8 +575,8 @@ FAQ = f"""<main id="main">
 # ============================================================ contact.html ==
 CONTACT = f"""<main id="main">
 
-{intro("iletişim", "bize ulaş",
-       "küçük, bağımsız bir proje, gerçek e-postayla ulaşılabilir. birkaç dakika değil, birkaç gün içinde yanıt bekle.")}
+{intro("iletişim", f"bize {hl('ulaş')}",
+       "küçük, bağımsız bir proje; gerçek e-postayla ulaşabilirsin. birkaç dakika değil, birkaç gün içinde yanıt bekle.")}
 
 {band(sheet(folio("01", "adresler"), f'''
     <h2 class="visually-hidden">bize ulaşma yolları</h2>
@@ -589,7 +615,7 @@ PRIVACY_TOC = [
 
 PRIVACY = f"""<main id="main">
 
-{intro("gizlilik", "gizlilik politikası",
+{intro("gizlilik", f"{hl('gizlilik')} politikası",
        "kısacası: guvercin'in sunucusu yok, dolayısıyla toplayabileceğimiz bir şey de yok. bu sayfa bunu ayrıntılı anlatıyor.",
        '<p class="meta">son güncelleme 11 Aralık 2026</p>')}
 
@@ -602,19 +628,22 @@ PRIVACY = f"""<main id="main">
 
     <h2 id="app">uygulama</h2>
     <p>guvercin tamamen kendi bilgisayarında çalışır. iletilerin, taslakların, eklerin, takvim
-      etkinliklerin, kişilerin ve görevlerin cihazındaki yerel bir veritabanında saklanır. hesap
-      kimlik bilgilerin ve OAuth jetonların da hiçbir zaman düz metin olarak değil, bu şifreli
-      veritabanının içinde tutulur; veritabanı anahtarı işletim sisteminin anahtarlığında durur.
-      hiçbir sunucu, hesap ya da bulut depolama işletmiyoruz — verilerin bize hiçbir zaman
-      yüklenmez, çünkü gidebileceği bir yer yok.</p>
+      etkinliklerin, kişilerin ve görevlerin cihazındaki SQLCipher ile şifreli yerel bir
+      veritabanında saklanır; önbellekteki dosyalar ve kurtarılan taslaklar XChaCha20-Poly1305 ile
+      mühürlenir. hesap kimlik bilgilerin ve OAuth jetonların da hiçbir zaman düz metin olarak
+      değil, bu şifreli veritabanının içinde tutulur; veritabanı anahtarı işletim sisteminin
+      anahtarlığında durur. hiçbir sunucu, hesap ya da bulut depolama işletmiyoruz — verilerin bize
+      hiçbir zaman yüklenmez, çünkü gidebileceği bir yer yok.</p>
 
     <h2 id="third-parties">üçüncü taraflar</h2>
     <p>bir hesap eklediğinde uygulama, bilgisayarından doğrudan kendi e-posta, takvim veya kişi
       sağlayıcına bağlanır (örneğin Gmail, Outlook, Yandex ya da kendi IMAP/SMTP veya CalDAV
       sunucun). bu bağlantılar ilgili sağlayıcının gizlilik politikasına tabidir. iletilerin
-      içindeki uzak görseller sen yüklemeyi seçene kadar hiç çekilmez; gönderen avatarları üçüncü
-      taraf servislerden istenebilir. ikisi de ayarlardan kapatılabilir. bir e-postadaki bağlantıyı
-      açmak onu kendi tarayıcında açar.</p>
+      içindeki uzak görseller sen yüklemeyi seçene kadar hiç çekilmez; izleme pikselleri çevrimdışı
+      engellenir ve bağlantılardaki takip parametreleri yerelde temizlenir. isteğe bağlı yapay zekâ
+      özellikleri yalnızca kendi bilgisayarındaki yerel Ollama örneğine bağlanır. gönderen
+      avatarları üçüncü taraf servislerden istenebilir ve ayarlardan kapatılabilir. bir e-postadaki
+      bağlantıyı açmak onu kendi tarayıcında açar.</p>
 
     <h2 id="analytics">analitik ve telemetri</h2>
     <p>uygulama hiçbir analitik, kullanım istatistiği veya çökme telemetrisi toplamaz ve içinde
@@ -661,7 +690,7 @@ PRIVACY = f"""<main id="main">
 # ============================================================ license.html ==
 LICENSE = f"""<main id="main">
 
-{intro("lisans", "lisans",
+{intro("lisans", hl("lisans"),
        "kullanması serbest, okuması serbest, değiştirmesi serbest — satması değil.")}
 
 {band(sheet(folio("", "kısaca"), f'''<div class="prose legal">
@@ -702,7 +731,7 @@ NOTFOUND = f"""<main id="main">
       {stamp("göndericiye iade", "lg")}
       <div>
         {folio("404", "adres bulunamadı")}
-        <h1 class="mt-s">bu sayfa uçup gitmiş</h1>
+        <h1 class="mt-s">bu sayfa {hl("uçup gitmiş")}</h1>
         <p class="lede">kuş o adresi bulamadı. olur böyle şeyler.</p>
         {actions(btn("index.html", "ana sayfaya dön", "primary", "lg"),
                  btn("download.html", "guvercin'i indir", "ink", "lg"))}
@@ -717,7 +746,7 @@ NOTFOUND = f"""<main id="main">
 PAGES = [
     ("index.html",
      "guvercin — macOS, Windows ve Linux için ücretsiz e-posta uygulaması",
-     "macOS, Windows ve Linux için ücretsiz, kaynağı açık e-posta uygulaması. Posta, takvim, kişiler ve görevler tek uygulamada, kendi bilgisayarında kalır.",
+     "macOS, Windows ve Linux için ücretsiz, kaynağı açık e-posta uygulaması. posta, takvim, kişiler ve görevler tek uygulamada, kendi bilgisayarında kalır.",
      "index.html", INDEX, JSONLD, True),
     ("download.html",
      "guvercin'i indir — macOS, Windows ve Linux",

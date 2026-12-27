@@ -87,7 +87,7 @@ if(here==="en"&&"features.html"===""&&want==="tr"&&location.protocol.indexOf("ht
     <div class="sheet">
       <div class="sheet__margin"><p class="folio"><span class="folio__t">features</span></p></div>
       <div class="sheet__body">
-        <h1 class="intro__title">everything guvercin does</h1>
+        <h1 class="intro__title">everything <span class="hl">guvercin</span> does</h1>
         <p class="lede">a mail client, a calendar, an address book and a task list — in one native window, on your own machine. every picture below is the real 0.9.0 app.</p>
         
       </div>
@@ -104,18 +104,18 @@ if(here==="en"&&"features.html"===""&&want==="tr"&&location.protocol.indexOf("ht
 <article class="chapter" id="mail">
   <div class="chapter__head">
     <div><p class="folio"><span class="folio__n">01</span><span class="folio__t">mail</span></p><h2 class="mt-s">an inbox that behaves</h2></div>
-    <div class="chapter__text"><p>several IMAP and SMTP accounts side by side, each with its own local database, notifications for all of them, and Ctrl/Cmd+1–9 to switch. full IMAP folder management: create, rename, delete and reorder folders, with custom label order and unread counts.</p><p>conversation view with automatic quote folding, an adjustable reading pane, and a theme and font size per account. search — including structured advanced search — keeps working offline.</p></div>
+    <div class="chapter__text"><p>a V6 interface with 51 redrawn icons, the classic ribbon menu, a redesigned unified inbox and three list densities. keep as many IMAP and SMTP accounts as you like side by side, each with its own local database, notifications for all of them, and Ctrl/Cmd+1–9 to switch.</p><p>full IMAP folder management, conversation view with automatic quote folding, an adjustable reading pane, and a theme and font size per account. search — including structured advanced search — keeps working offline.</p></div>
   </div>
   <div class="reveal"><div class="window">
   <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — mail</span></div>
   <div class="window__view"><div class="shots"><img class="shot shot--light" src="assets/img/shot-mail-light.webp" width="1600" height="1000" alt="the mail view with the folder tree, message list and reading pane side by side" loading="lazy" decoding="async"><img class="shot shot--dark" src="assets/img/shot-mail-dark.webp" width="1600" height="1000" alt="the mail view with the folder tree, message list and reading pane side by side" loading="lazy" decoding="async"></div></div>
 </div></div>
-  <ul class="ruled"><li>live mail rules with a dry-run preview, plus local spam and sender blocking</li><li>folder management straight from the sidebar</li><li>open .eml files directly; export messages as .eml or raw RFC822</li><li>print a message</li></ul>
+  <ul class="ruled"><li>live mail rules with a dry-run preview, plus local spam and sender blocking</li><li>guided migration wizard for Thunderbird, Apple Mail, Gmail Takeout, Outlook and Proton</li><li>open .eml and MBOX files directly; export messages as .eml or raw RFC822</li><li>attachments hub, “waiting for” follow-ups and message printing</li></ul>
 </article>
 <article class="chapter" id="sign-in">
   <div class="chapter__head">
-    <div><p class="folio"><span class="folio__n">02</span><span class="folio__t">sign-in</span></p><h2 class="mt-s">one click for Google, plain IMAP for everyone else</h2></div>
-    <div class="chapter__text"><p>a guided setup walks you through your first account. “continue with Google” runs an OAuth2 (XOAUTH2) PKCE flow in your system browser, so your password is never typed into guvercin.</p><p>for everything else, guvercin probes your provider’s servers from your address and lets you override host, port and encryption by hand: Gmail, Outlook and Hotmail, Yandex, iCloud, Fastmail, self-hosted.</p></div>
+    <div><p class="folio"><span class="folio__n">02</span><span class="folio__t">sign-in</span></p><h2 class="mt-s">one click for Google and Microsoft, plain IMAP for everyone else</h2></div>
+    <div class="chapter__text"><p>a guided setup walks you through your first account. Google and Microsoft / Outlook sign-in run an OAuth2 (XOAUTH2) PKCE flow in your system browser, so your password is never typed into guvercin.</p><p>for everything else, guvercin probes your provider’s servers from your address and lets you override host, port and encryption by hand: Gmail, Outlook and Hotmail, Yandex, iCloud, Fastmail, or your own server.</p></div>
   </div>
   <div class="reveal"><div class="window">
   <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — sign-in</span></div>
@@ -126,7 +126,7 @@ if(here==="en"&&"features.html"===""&&want==="tr"&&location.protocol.indexOf("ht
 <article class="chapter" id="composer">
   <div class="chapter__head">
     <div><p class="folio"><span class="folio__n">03</span><span class="folio__t">composer</span></p><h2 class="mt-s">write properly</h2></div>
-    <div class="chapter__text"><p>reply in place with inline quick reply, or open the rich-text editor with a formatting ribbon, drag-and-drop attachments and a pop-out window. drafts save locally; queued sends wait in the outbox.</p><p>right-click any file and choose “send with guvercin” to start a message with it attached — registered automatically on Windows and Linux. on macOS, drag the file onto the window or use Open With.</p></div>
+    <div class="chapter__text"><p>reply in place with inline quick reply, or open the rich-text editor with a formatting ribbon, drag-and-drop attachments and a pop-out window. use schedule send to pick when a message leaves, or insert free slots straight from your calendar while you write.</p><p>drafts save locally with encrypted draft recovery, duplicate-send protection guards against double clicks, and queued sends wait in the outbox. right-click any file and choose “send with guvercin” on Windows and Linux, or drag it onto the window on macOS.</p></div>
   </div>
   <div class="reveal"><div class="window">
   <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — composer</span></div>
@@ -137,7 +137,7 @@ if(here==="en"&&"features.html"===""&&want==="tr"&&location.protocol.indexOf("ht
 <article class="chapter" id="calendar">
   <div class="chapter__head">
     <div><p class="folio"><span class="folio__n">04</span><span class="folio__t">calendar</span></p><h2 class="mt-s">your week, in the same window</h2></div>
-    <div class="chapter__text"><p>several calendars per account, CalDAV sync against your own server, Google Calendar sync, and .ics import and export.</p><p>it sits beside your mail rather than in another tab, which is the whole point.</p></div>
+    <div class="chapter__text"><p>several calendars per account, CalDAV sync against your own server, Google Calendar sync, and .ics import and export. add events in plain words with natural-language quick-add, and drop open times straight into an email with insert free slots.</p><p>it sits beside your mail rather than in another tab, which is the whole point.</p></div>
   </div>
   <div class="reveal"><div class="window">
   <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — calendar</span></div>
@@ -148,7 +148,7 @@ if(here==="en"&&"features.html"===""&&want==="tr"&&location.protocol.indexOf("ht
 <article class="chapter" id="contacts">
   <div class="chapter__head">
     <div><p class="folio"><span class="folio__n">05</span><span class="folio__t">contacts</span></p><h2 class="mt-s">an address book that is actually yours</h2></div>
-    <div class="chapter__text"><p>contact lists and groups, vCard import and export, and Google Contacts sync.</p><p>sender avatars resolve as a message opens, and addresses autocomplete while you write.</p></div>
+    <div class="chapter__text"><p>contact lists and groups, contact timelines showing your message history with each person, vCard import and export, and Google Contacts sync.</p><p>sender avatars resolve as a message opens, and addresses autocomplete while you write.</p></div>
   </div>
   <div class="reveal"><div class="window">
   <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — contacts</span></div>
@@ -159,7 +159,7 @@ if(here==="en"&&"features.html"===""&&want==="tr"&&location.protocol.indexOf("ht
 <article class="chapter" id="tasks">
   <div class="chapter__head">
     <div><p class="folio"><span class="folio__n">06</span><span class="folio__t">tasks</span></p><h2 class="mt-s">todos next to your mail</h2></div>
-    <div class="chapter__text"><p>several task lists, one-tap clearing of finished items, and Google Tasks sync — so the thing you meant to do about that email lives beside the email.</p></div>
+    <div class="chapter__text"><p>several task lists, natural-language quick-add, one-tap clearing of finished items, and Google Tasks sync — so the thing you meant to do about that email lives beside the email.</p></div>
   </div>
   <div class="reveal"><div class="window">
   <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — tasks</span></div>
@@ -170,7 +170,7 @@ if(here==="en"&&"features.html"===""&&want==="tr"&&location.protocol.indexOf("ht
 <article class="chapter" id="offline">
   <div class="chapter__head">
     <div><p class="folio"><span class="folio__n">07</span><span class="folio__t">offline</span></p><h2 class="mt-s">a plane-friendly mail client</h2></div>
-    <div class="chapter__text"><p>mailboxes sync into a local database, so mail, attachments, inline images and search all work without a connection.</p><p>outgoing mail waits safely in the outbox and everything you did offline is replayed when you are back. trigger a full or per-mailbox sync whenever you like.</p></div>
+    <div class="chapter__text"><p>mailboxes sync into a local database, so mail, attachments, inline images and local hybrid search all work without a connection. outgoing mail waits safely in the outbox and replays when you are back.</p><p>a built-in sync &amp; health doctor helps inspect and repair sync issues, and optional local AI runs strictly against localhost Ollama (8K context, cancellable) — never a cloud API.</p></div>
   </div>
   <div class="reveal"><div class="window">
   <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — offline</span></div>
@@ -181,7 +181,7 @@ if(here==="en"&&"features.html"===""&&want==="tr"&&location.protocol.indexOf("ht
 <article class="chapter" id="appearance">
   <div class="chapter__head">
     <div><p class="folio"><span class="folio__n">08</span><span class="folio__t">appearance</span></p><h2 class="mt-s">make it yours</h2></div>
-    <div class="chapter__text"><p>light, dark, or follow the system — and custom themes you can import from a file. 64 interface languages ship with the app, all contributed through the repository.</p><p>guvercin ships with Hanken Grotesk and lets you change the reading font per account.</p></div>
+    <div class="chapter__text"><p>V6 styling with 51 redrawn icons, the classic ribbon menu, three list densities, light or dark themes, follow-system mode and custom themes imported from a file. 64 interface languages ship with full translation parity.</p><p>guvercin ships with Hanken Grotesk and lets you change the reading font and size per account.</p></div>
   </div>
   <div class="reveal"><div class="window">
   <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — appearance</span></div>
@@ -192,7 +192,7 @@ if(here==="en"&&"features.html"===""&&want==="tr"&&location.protocol.indexOf("ht
 <article class="chapter" id="keyboard">
   <div class="chapter__head">
     <div><p class="folio"><span class="folio__n">09</span><span class="folio__t">keyboard</span></p><h2 class="mt-s">every shortcut is yours to change</h2></div>
-    <div class="chapter__text"><p>single-key actions (J/K to move, E to archive, S to star), go-to chords (G then I/S/D/T for inbox, sent, drafts and trash) and Ctrl/Cmd+1–9 to switch accounts.</p><p>shortcuts are grouped into mail, navigation and tabs, view and layout, compose and application — and every one can be rebound or switched off.</p></div>
+    <div class="chapter__text"><p>single-key actions (J/K to move, E to archive, S to star), go-to chords (G then I/S/D/T for inbox, sent, drafts and trash), Ctrl/Cmd+1–9 to switch accounts, and proper support for Turkish-Q and international keyboard layouts.</p><p>shortcuts are grouped into mail, navigation and tabs, view and layout, compose and application — and every one can be rebound or switched off.</p></div>
   </div>
   <div class="reveal"><div class="window">
   <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — keyboard</span></div>
@@ -203,7 +203,7 @@ if(here==="en"&&"features.html"===""&&want==="tr"&&location.protocol.indexOf("ht
 <article class="chapter" id="privacy">
   <div class="chapter__head">
     <div><p class="folio"><span class="folio__n">10</span><span class="folio__t">privacy</span></p><h2 class="mt-s">designed so we never see anything</h2></div>
-    <div class="chapter__text"><p>every database is SQLCipher-encrypted and cached files are sealed with XChaCha20-Poly1305. that cannot be switched off, and the operating system’s credential store holds the key. export and restore your whole profile as an encrypted .guvercin-backup file.</p><p>remote images stay unloaded until you ask, so opening a message tells the sender nothing. there is no telemetry, no crash reporting and no advertising anywhere in the app.</p></div>
+    <div class="chapter__text"><p>every database is SQLCipher-encrypted and cached files and recovered drafts are sealed with XChaCha20-Poly1305. that cannot be switched off, and the operating system’s credential store holds the key. S/MIME and OpenPGP signing and encryption are built in, alongside encrypted .guvercin-backup profile exports.</p><p>remote images stay unloaded until you ask, tracker pixels are blocked offline and tracking parameters are cleaned from links. windows run with least-privilege permissions, and there is no telemetry, no crash reporting and no advertising anywhere in the app.</p></div>
   </div>
   <div class="reveal"><div class="window">
   <div class="window__bar"><span class="window__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">guvercin — privacy</span></div>
