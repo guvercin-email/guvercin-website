@@ -218,17 +218,15 @@ DOWNLOAD = f"""<main id="main">
     <article class="release">
       <p class="meta release__date">v{VERSION} · {RELEASE_YEAR}</p>
       <h2>what’s new in {VERSION}</h2>
-      <p>a refreshed V6 interface with 51 redrawn icons and the classic ribbon menu back, alongside
-        a redesigned <strong>unified inbox</strong>, <strong>three list densities</strong>,
-        <strong>schedule send</strong>, <strong>insert free slots</strong> while composing,
-        <strong>contact timelines</strong>, natural-language quick-add for calendar and tasks, a
-        guided <strong>mail migration wizard</strong> (Thunderbird, Apple Mail, Gmail Takeout,
-        Outlook / Proton) and a <strong>sync &amp; health doctor</strong>.</p>
-      <p>under the hood: duplicate-send protection, offline tracker-pixel blocking and tracking-link
-        cleaning, SQLCipher encrypted cache and draft recovery, S/MIME and OpenPGP support,
-        least-privilege permissions per window, faster startup with smaller bundles, improved local
-        AI with Ollama (8K context, cancellation, local hybrid search), Turkish-Q and international
-        keyboard shortcuts, and full translation parity across 64 languages.</p>
+      <p><strong>focus reading mode</strong> (press <code>Z</code> to hide sidebars without
+        reloading the message), <strong>compose <code>/</code> slash commands</strong> for snippets,
+        templates, signatures and free calendar slots, a transparent <strong>sender checks</strong>
+        card (SPF, DKIM, DMARC and ARC), <strong>1-hour account notification mute</strong>, smart
+        snooze and search date presets, sender and size filters in the attachments hub, and
+        25 daily-craft improvements across mail, calendar, contacts and tasks.</p>
+      <p>safer composing and privacy: Bcc addresses never enter recipient history, external-domain
+        and typo warnings before sending, link-cleaning explanations, quick-reply starter chips,
+        and full translation parity across all 64 languages.</p>
       <p>already using guvercin? update from settings → updates, or install the new package over
         the old one.</p>
       <p>{ext(LATEST_RELEASE, "release notes")} · {ext(f"{ASSET_BASE}/{SHA256SUMS}", SHA256SUMS)}</p>

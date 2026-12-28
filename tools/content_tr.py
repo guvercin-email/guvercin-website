@@ -203,17 +203,15 @@ DOWNLOAD = f"""<main id="main">
     <article class="release">
       <p class="meta release__date">v{VERSION} · {RELEASE_YEAR}</p>
       <h2>{VERSION} sürümünde neler yeni?</h2>
-      <p>sıfırdan çizilmiş 51 ikonlu yenilenen V6 arayüzü ve geri gelen klasik şerit menünün yanında
-        baştan tasarlanan <strong>birleşik gelen kutusu</strong>, <strong>üç liste yoğunluğu</strong>,
-        <strong>zamanla gönder</strong>, yazarken <strong>müsait saat ekle</strong>,
-        <strong>kişi zaman çizelgesi</strong>, takvim ve görevler için doğal dille hızlı ekleme,
-        rehberli <strong>e-posta taşıma sihirbazı</strong> (Thunderbird, Apple Mail, Gmail Takeout,
-        Outlook / Proton) ve <strong>eşitleme &amp; sağlık doktoru</strong>.</p>
-      <p>kaputun altında: çift gönderim kilidi, çevrimdışı izleme pikseli engelleme ve takip
-        bağlantısı temizleme, SQLCipher ile şifreli önbellek ve taslak kurtarma, S/MIME ve OpenPGP
-        desteği, pencere başına en az yetki, daha küçük paketlerle daha hızlı açılış, Ollama ile
-        geliştirilmiş yerel yapay zekâ (8K bağlam, iptal, yerel hibrit arama), Türkçe-Q ve
-        uluslararası klavye kısayolları ve 64 dilde tam çeviri eşitliği.</p>
+      <p><strong>odaklı okuma modu</strong> (<code>Z</code> tuşuyla iletiyi yenilemeden kenar
+        çubuklarını gizle), yazarken metin parçaları, şablonlar, imzalar ve müsait takvim saatleri
+        için <strong><code>/</code> komut menüsü</strong>, şeffaf <strong>gönderen kontrolleri</strong>
+        kartı (SPF, DKIM, DMARC ve ARC), <strong>hesap bildirimlerini 1 saat susturma</strong>,
+        akıllı erteleme ve tarih kısayolları, ekler merkezinde gönderen/boyut filtreleri ve posta,
+        takvim, kişiler ile görevler genelinde 25 günlük konfor iyileştirmesi.</p>
+      <p>daha güvenli yazma ve gizlilik: Bcc adresleri alıcı geçmişine kaydedilmez, gönderim öncesi
+        dış alan adı ve yazım hatası uyarıları, bağlantı temizleme açıklamaları, satır içi hızlı
+        yanıt çipleri ve 64 dilin tamamında eksiksiz çeviri eşitliği.</p>
       <p>guvercin’i zaten kullanıyor musun? ayarlar → güncellemeler’den güncelle ya da yeni paketi
         eskisinin üzerine kur.</p>
       <p>{ext(LATEST_RELEASE, "yayın notları")} · {ext(f"{ASSET_BASE}/{SHA256SUMS}", SHA256SUMS)}</p>
